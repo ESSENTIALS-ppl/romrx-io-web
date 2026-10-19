@@ -30,6 +30,9 @@ import { setHipFlexScoredAtMs } from '../lib/hipFlexCutoverState'
 import { jointDisplayRowsForAssessment, mobilityRawScoreForAssessment, mobilityScoreForAssessment } from '../lib/mobilityBands'
 import * as jh from '../lib/jointHistory'
 
+// Survey card B is a separate feature. Keep it off here so this FG-08 test stays the same in a build that sets VITE_SURVEY_CARD_B=on.
+vi.stubEnv('VITE_SURVEY_CARD_B', '')
+
 function mk(id: string, assessed_at: string, created_at: string, f: number) {
   const v = (t: number) => Math.round(t * f * 10) / 10
   return {
