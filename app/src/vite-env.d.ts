@@ -15,6 +15,8 @@ interface ImportMetaEnv {
   readonly VITE_DIRECTIONS_PREVIEW?: string
   /** 'exercises_base' = read the Base view (only after migration 20261130230000 is applied). Unset = public.exercises. */
   readonly VITE_EXERCISES_SOURCE?: string
+  /** 'on' turns on survey card B on My Body (default off; Sunday Oct 25 batch, after the client_feedback 'survey' migration). */
+  readonly VITE_SURVEY_CARD_B?: string
 }
 
 interface ImportMeta {
