@@ -56,7 +56,7 @@ describe('P1-11 what changed', () => {
     expect(c.jointLine('Hip ER', 80.4, 91.6)).toBe('Hip ER: 80% to 92% of your Base target')
   })
   it('retest hand-off wiring', () => {
-    expect(src('pages/ResultsPreview.tsx')).toContain('WHAT_CHANGED_COPY && justAssessed ? WHAT_CHANGED_PATH : TODAY_PATH')
+    expect(src('pages/ResultsPreview.tsx')).toContain('setupPathFor(WHAT_CHANGED_COPY ? WHAT_CHANGED_PATH : TODAY_PATH)')
     expect(src('pages/Assessment.tsx')).toContain("sessionStorage.setItem(JUST_ASSESSED_KEY, '1')")
   })
   it('lowerNote (2157 addendum) shows under the Body score only when it went down', () => {

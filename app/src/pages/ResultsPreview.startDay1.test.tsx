@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
-// Win-back change 3: "Start day 1" on the results screen. The free assessment gives results only and the Protocol comes
-// with Base, so a user without Base goes into the existing Base checkout (same body as Unlock), never to My Protocol.
+// Win-back change 3 (Grant 4:34 PM ET): "Start day 1" on the results screen. Users without Base do not see the button;
+// the existing Unlock button stays as is and still goes to checkout. Users who already have Base (base_status active)
+// see Start day 1, which opens Protocol day 1 directly with no checkout.
 // Change 1 wiring: an active Base user straight after an assessment goes to the after-assessment screen first.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { act } from 'react'
@@ -94,41 +95,42 @@ async function render() {
 }
 const btn = () => host.querySelector('[data-testid="results-start-day1"]') as HTMLButtonElement | null
 
-describe('win-back change 3: Start day 1 gating', () => {
+describe('win-back change 3: Start day 1 gating (Grant 4:34 PM ET)', () => {
+  const unlockBtn = () => Array.from(host.querySelectorAll('button')).find(b => b.textContent?.includes('Unlock My Dashboard'))
+
   for (const status of ['none', 'inactive', 'canceled', 'past_due']) {
-    it(`base_status ${status}: one Start day 1 button that goes into the existing Base checkout, not the Protocol`, async () => {
+    it(`without Base (base_status ${status}): no Start day 1 button; Unlock stays and still goes to checkout`, async () => {
       S.__baseStatus = status
       await render()
-      expect(host.querySelectorAll('[data-testid="results-start-day1"]')).toHaveLength(1)
-      expect(btn()!.textContent).toBe('Start day 1')
-      await act(async () => { btn()!.click() }); await settle()
+      expect(host.querySelectorAll('[data-testid="results-start-day1"]')).toHaveLength(0)
+      expect(host.textContent).not.toContain('Start day 1')
+      const unlock = unlockBtn()
+      expect(unlock).toBeTruthy()
+      expect(unlock!.textContent).toMatch(/Unlock My Dashboard \(\$60\/yr\)/)
+      await act(async () => { unlock!.click() }); await settle()
       const co = fetchCalls.filter(c => c.url.includes('/functions/v1/create-checkout-session'))
       expect(co).toHaveLength(1)
       expect(co[0].body).toEqual({ mode: 'base', user_id: 'u1', email: 'user@example.com' })
       expect(hrefs).toEqual(['https://checkout.stripe.com/test'])
-      expect(host.querySelector('[data-testid="where"]')).toBeNull() // never routed to /dashboard/my-protocol
+      expect(host.querySelector('[data-testid="where"]')).toBeNull()
     })
   }
 
-  it('Start day 1 sends the same checkout body as the existing Unlock button', async () => {
+  it('with Base (base_status active), not just after an assessment: Start day 1 shows, Unlock does not, and the button opens Protocol day 1 with no checkout', async () => {
+    S.__baseStatus = 'active'; S.__justAssessed = false
     await render()
+    expect(host.querySelectorAll('[data-testid="results-start-day1"]')).toHaveLength(1)
+    expect(btn()!.textContent).toBe('Start day 1')
+    expect(unlockBtn()).toBeUndefined()
     await act(async () => { btn()!.click() }); await settle()
-    const unlock = Array.from(host.querySelectorAll('button')).find(b => b.textContent?.includes('Unlock My Dashboard'))!
-    await act(async () => { unlock.click() }); await settle()
-    const co = fetchCalls.filter(c => c.url.includes('create-checkout-session'))
-    expect(co).toHaveLength(2)
-    expect(co[0].body).toEqual(co[1].body)
+    expect(fetchCalls.filter(c => c.url.includes('create-checkout-session'))).toHaveLength(0)
+    expect(hrefs).toEqual([])
+    expect(host.querySelector('[data-testid="where"]')!.textContent).toBe('/dashboard/my-protocol')
   })
 
   it('active Base user straight after an assessment: the after-assessment screen first, then What changed', async () => {
     S.__baseStatus = 'active'; S.__justAssessed = true
     await render()
     expect(host.querySelector('[data-testid="where"]')!.textContent).toBe('/onboarding/next-steps?next=%2Fdashboard%2Fwhat-changed')
-  })
-
-  it('active Base user NOT straight after an assessment: today as before (no extra screen)', async () => {
-    S.__baseStatus = 'active'; S.__justAssessed = false
-    await render()
-    expect(host.querySelector('[data-testid="where"]')!.textContent).toBe('/dashboard/my-protocol')
   })
 })

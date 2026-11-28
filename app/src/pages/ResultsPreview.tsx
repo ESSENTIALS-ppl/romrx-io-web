@@ -30,7 +30,7 @@ import { WHAT_CHANGED_COPY, WHAT_CHANGED_PATH, takeJustAssessed } from '../lib/w
 import { skipQuick } from '../lib/assessmentReads'
 import { ResultsSurvey } from '../components/ResultsSurvey'
 import { SHOW_RESULTS_SURVEY } from '../lib/resultsSurvey'
-import { setupPathFor, startDay1Target } from '../lib/winback'
+import { setupPathFor, hasBaseAccess, shouldShowStartDay1 } from '../lib/winback'
 import { WINBACK_COPY } from '../lib/winbackCopy'
 
 // P1-03: after the results (unlock, or an active user finishing an assessment) the next screen is today's session.
@@ -134,13 +134,13 @@ export function ResultsPreview() {
 
       // Only 'active' unlocks the dashboard. Set by Stripe webhook OR
       // activate-beta-base during free beta. Never set client-side (incident 2026-06-10).
-      if (userRow?.base_status === 'active') {
-        // P1-11 + P1-03: straight after a retest an active user sees what changed; otherwise the Today card (P1-03)
-        // Win-back change 1: straight after an assessment, the reminder / push / calendar screen comes first, then the same target
-        if (justAssessed) { navigate(setupPathFor(WHAT_CHANGED_COPY ? WHAT_CHANGED_PATH : TODAY_PATH), { replace: true }); return }
-        navigate(WHAT_CHANGED_COPY && justAssessed ? WHAT_CHANGED_PATH : TODAY_PATH, { replace: true })
-        return
+      // Win-back change 1: straight after an assessment, the reminder / push / calendar screen comes first,
+      // then What changed (P1-11, after a retest) or the Today card (P1-03).
+      if (userRow?.base_status === 'active' && justAssessed) {
+        navigate(setupPathFor(WHAT_CHANGED_COPY ? WHAT_CHANGED_PATH : TODAY_PATH), { replace: true }); return
       }
+      // Grant 4:34 PM ET: a Base user who is not straight after an assessment stays on results so they can
+      // tap Start day 1, which opens Protocol day 1 directly (no checkout, no auto-redirect).
       setBaseStatus(typeof userRow?.base_status === 'string' ? userRow.base_status : null)
 
       // Load latest assessment
@@ -202,14 +202,15 @@ export function ResultsPreview() {
     }
   }
 
-  // Win-back change 3: "Start day 1". Results only on the free assessment; the Protocol comes with Base. Only an active
-  // Base user goes to today's session; everyone else goes into the existing Base checkout (the same path as Unlock).
+  // Win-back change 3 (Grant 4:34 PM ET): "Start day 1" only for users who already have Base
+  // (hasBaseAccess: base_status === 'active'). It opens Protocol day 1 directly, with no checkout.
+  // Users without Base do not see this button; the existing Unlock button stays as is.
   const handleStartDay1 = () => {
-    const target = startDay1Target(baseStatus)
-    track('results_start_day1_clicked', { target })
-    if (target === 'today') navigate(TODAY_PATH)
-    else void handleUnlock()
+    if (!hasBaseAccess(baseStatus)) return
+    track('results_start_day1_clicked', { target: 'today' })
+    navigate(TODAY_PATH)
   }
+  const showStartDay1 = shouldShowStartDay1(baseStatus)
 
   if (loading) return <Spinner />
 
@@ -275,17 +276,20 @@ export function ResultsPreview() {
           </div>
         )}
 
-        {/* Win-back change 3: one Start day 1 button (Kai L31) */}
+        {/* Win-back change 3 (Grant 4:34 PM ET): Start day 1 only for users who already have Base */}
+        {showStartDay1 && (
         <button
           type="button"
           onClick={handleStartDay1}
-          disabled={paying}
           data-testid="results-start-day1"
-          className="w-full py-4 bg-cobalt text-white font-display font-bold text-base rounded-card hover:bg-cobalt/90 transition-colors disabled:opacity-60"
+          className="w-full py-4 bg-cobalt text-white font-display font-bold text-base rounded-card hover:bg-cobalt/90 transition-colors"
         >
           {WINBACK_COPY.startDay1}
         </button>
+        )}
 
+        {/* Teaser, Unlock, and the card line: users without Base only. Unlock stays exactly as is. */}
+        {!showStartDay1 && (<>
         {/* Teaser - locked content */}
         <div className="bg-white/5 rounded-card border border-cobalt/20 p-5 space-y-3 relative overflow-hidden">
           <div className="absolute inset-0 bg-cobalt-ink/60 backdrop-blur-sm flex items-center justify-center z-10 rounded-card">
@@ -329,13 +333,16 @@ export function ResultsPreview() {
             <Unlock size={18} /> Unlock My Dashboard ($60/yr)
           </>}
         </button>
+        </>)}
 
         {/* P1-01: one-tap reminder opt-in on the results screen (signed-in only) */}
         {user && <ReminderOptIn userId={user.id} placement="results" dark />}
 
+        {!showStartDay1 && (
         <p className="text-center text-xs text-white/30">
           {CARD_LINE_SHORT}
         </p>
+        )}
 
         {/* P1-18b: short optional survey, last on the screen; renders nothing while SHOW_RESULTS_SURVEY is false; never for a quick re-check */}
         {SHOW_RESULTS_SURVEY && user && <ResultsSurvey userId={user.id} assessment={assessment as { id?: unknown; check_kind?: unknown }} />}

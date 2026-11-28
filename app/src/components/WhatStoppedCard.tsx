@@ -1,5 +1,6 @@
 // Win-back change 5: one-tap "What stopped you?" (Kai L33) with an Other box. Shown with the welcome-back card.
-// Storage: WHAT_STOPPED_STORE in lib/winback.ts. Default 'none' = nothing is written (no table fits; Avery ask in the receipt).
+// Storage: WHAT_STOPPED_STORE in lib/winback.ts. Grant 4:34 PM ET: the flag stays 'none' (off) in this build, so nothing
+// is written. When flipped to 'product_events', only the reason code is logged; the Other text is never sent. No new table.
 import { useState } from 'react'
 import { track } from '../lib/track'
 import {

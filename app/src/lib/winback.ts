@@ -39,11 +39,17 @@ export function shouldShowIphoneA2hsCard(ua: string, standalone: boolean, dismis
 }
 
 // ── Change 3: Start day 1 on the results screen ──
-// The free assessment gives results only; the Protocol comes with Base. Only base_status 'active' opens the Protocol
-// (same rule as ProtectedRoute). Everyone else goes into the existing Base checkout (the Unlock button's path).
-export type StartDay1Target = 'today' | 'base_checkout'
-export function startDay1Target(baseStatus: string | null | undefined): StartDay1Target {
-  return baseStatus === 'active' ? 'today' : 'base_checkout'
+// Grant 4:34 PM ET: users without Base do not see Start day 1; the existing Unlock button stays as is.
+// Start day 1 shows only for users who already have Base (legacy or trial), using the existing entitlement
+// check: users.base_status === 'active', the same rule as ProtectedRoute (set by the Stripe webhook or
+// activate-beta-base during free beta; never set client-side). The button opens Protocol day 1 (My Protocol)
+// directly, with no checkout.
+export function hasBaseAccess(baseStatus: string | null | undefined): boolean {
+  return baseStatus === 'active'
+}
+
+export function shouldShowStartDay1(baseStatus: string | null | undefined): boolean {
+  return hasBaseAccess(baseStatus)
 }
 
 // ── Change 4: welcome-back card at login ──
@@ -94,11 +100,9 @@ export type WhatStoppedReason = typeof WHAT_STOPPED_REASONS[number]
 export const WHAT_STOPPED_OTHER_MAX = 500
 export const whatStoppedDoneKey = (userId: string) => `romrx_hq_winback_what_stopped_done_${userId}`
 
-// Storage switch. No existing table fits (see the receipt): client_feedback is free text written only by the submit-feedback
-// function, which also emails Jim on every row; assessment_feedback and session_feedback have fixed columns for other
-// questions. So the default is 'none': the card works and thanks the user, and NOTHING is written.
-// 'product_events' (needs Avery's OK) writes only the reason code through the existing track() call; the Other text is
-// never sent there (track has a no free text rule).
+// Storage switch (Grant 4:34 PM ET): log the answer code ONLY to product_events when this flag is 'product_events'.
+// The Other text is never sent (track has a no free-text rule). The flag stays 'none' (off) in this build, so the
+// card still thanks the user and writes nothing. No new table, no migration.
 export type WhatStoppedStore = 'none' | 'product_events'
 export const WHAT_STOPPED_STORE: WhatStoppedStore = 'none'
 

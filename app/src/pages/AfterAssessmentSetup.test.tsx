@@ -116,7 +116,7 @@ describe('win-back change 1: after-assessment screen', () => {
     expect(host.textContent).toContain(PUSH_COPY.toggleHelp)
     expect(host.textContent).toContain(ADD_TO_CALENDAR_COPY.button)
     expect(host.textContent).toContain('Continue')
-    expect(host.querySelector('[data-testid="winback-setup-title"]')!.textContent).toBe('{{COPY-GAP-WB-01}}')
+    expect(host.querySelector('[data-testid="winback-setup-title"]')!.textContent).toBe("Your results are in. Here's your next step.")
     expect(toggle().getAttribute('aria-checked')).toBe('false')
   })
 
@@ -220,7 +220,7 @@ describe('win-back change 1: after-assessment screen', () => {
     const card = host.querySelector('[data-testid="a2hs-iphone-card"]')!
     expect(card.textContent).toContain('Add to Home Screen')
     expect(card.textContent).toContain('In Safari, tap the Share button, then Add to Home Screen.')
-    expect(card.querySelector('[data-testid="a2hs-why"]')!.textContent).toBe('{{COPY-GAP-WB-07}}')
+    expect(card.querySelector('[data-testid="a2hs-why"]')!.textContent).toBe('On iPhone, reminders only work after you add ROMRx to your Home Screen.')
     expect(card.textContent).not.toContain('On Android')
     expect(card.querySelector('button')).toBeNull() // a step, not a dismissable tip
     expect(requestPermission).not.toHaveBeenCalled()

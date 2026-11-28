@@ -32,7 +32,7 @@ describe('win-back change 4: welcome-back card', () => {
   it('after 10 days away: shows the last results and the next retest, CTA = today', async () => {
     await render(<WelcomeBackCard userId="u1" assessedAt={daysAgo(20)} prs={64} band={2} sessionDates={['2026-11-18']} nowMs={NOW} />)
     expect(q('welcome-back-card')).not.toBeNull()
-    expect(q('welcome-back-title')!.textContent).toBe('{{COPY-GAP-WB-02}}')
+    expect(q('welcome-back-title')!.textContent).toBe("Welcome back. Let's pick up where you left off.")
     expect(q('welcome-back-score')!.textContent).toBe(formatScoreBand(64, 2))
     expect(host.textContent).toContain('Mobility band')
     expect(q('welcome-back-retest')!.textContent).toMatch(/^Next retest: [A-Z][a-z]{2} \d{1,2}$/)
@@ -120,7 +120,7 @@ describe('win-back change 5: What stopped you? submit', () => {
     expect(T.__sb).toEqual([])
     expect(T.__tracked.some(t => t.e === 'winback_what_stopped')).toBe(false)
   })
-  it("store 'product_events' (needs Avery's OK) sends the reason code only, never the Other text", async () => {
+  it("store 'product_events' sends the reason code only, never the Other text", async () => {
     await submitForStore('product_events')({ reason: 'other', otherText: 'private words' })
     const ev = T.__tracked.find(t => t.e === 'winback_what_stopped')!
     expect(ev.p).toEqual({ reason: 'other', sport: 'base' })

@@ -1,23 +1,12 @@
 // Base win-back in-app changes (Grant, Nov 28 2026). Source plan: Kai v3, /workspace/research/winback/kai-base-winback-plan-v3.md
 // (sha256 2384ac65ca45e753c5d11ab8dd05d9def6fe987c3c190d98ad28962d6d27cbc3), section 2, lines 35-38 (v1 was 6b164846, L29-33;
-// the three quoted strings are the same in both). Kai marks all of his copy DRAFT (v3 L23: Vera checks live text, Jim OKs first).
-// Rules: Kai's words byte-exact; otherwise an EXISTING app string, verbatim; otherwise a marked copy-gap placeholder
-// ({{COPY-GAP-WB-..}}) until approved text arrives. No new customer-facing words are invented here.
+// the three quoted strings are the same in both).
+// Rules: Kai's words byte-exact; otherwise an EXISTING app string, verbatim; otherwise Grant's approved wording
+// (4:34 PM ET, Nov 28 2026), byte-exact, with straight ASCII apostrophes as written.
 import { OPT_IN_COPY } from './reminderCopy'
 import { PUSH_COPY } from './pushCopy'
 import { ADD_TO_CALENDAR_COPY } from './addToCalendar'
 import { A2HS_TIP_COPY, bodyForPlatform } from './addToHomeScreen'
-
-/** Copy-gap placeholders. Every one is listed in the receipt with its spot; dist counts them. */
-export const WB_COPY_GAPS = {
-  setupTitle: '{{COPY-GAP-WB-01}}', // change 1: heading of the after-assessment screen
-  welcomeTitle: '{{COPY-GAP-WB-02}}', // change 4: heading of the welcome-back card
-  stoppedOpt1: '{{COPY-GAP-WB-03}}', // change 5: answer 1
-  stoppedOpt2: '{{COPY-GAP-WB-04}}', // change 5: answer 2
-  stoppedOpt3: '{{COPY-GAP-WB-05}}', // change 5: answer 3
-  stoppedOpt4: '{{COPY-GAP-WB-06}}', // change 5: answer 4
-  a2hsWhy: '{{COPY-GAP-WB-07}}', // change 1/2 iPhone step: the plain line that iPhone push needs the Home Screen app (Kai v3 L35 asks for it; no customer words given)
-} as const
 
 export const WINBACK_COPY = {
   // ── Kai's words (plan section 2), byte-exact ──
@@ -49,6 +38,12 @@ export const WINBACK_COPY = {
   thanks: 'Thanks. Your answers help us decide what to work on.', // resultsSurvey.ts P1_18B_WORDS.thanks (Stacy Card 1 After)
   error: 'Something went wrong. Please try again.', // resultsSurvey.ts P1_18B_WORDS.error (existing generic line)
 
-  // ── Copy gaps (placeholders) ──
-  ...WB_COPY_GAPS,
+  // ── Grant 4:34 PM ET, Nov 28 2026, byte-exact ──
+  setupTitle: "Your results are in. Here's your next step.", // was WB-01, after-assessment screen heading
+  welcomeTitle: "Welcome back. Let's pick up where you left off.", // was WB-02, welcome-back card heading
+  stoppedOpt1: 'No time', // was WB-03
+  stoppedOpt2: 'Not sure what to do next', // was WB-04
+  stoppedOpt3: 'Forgot about it', // was WB-05
+  stoppedOpt4: 'Something else', // was WB-06
+  a2hsWhy: 'On iPhone, reminders only work after you add ROMRx to your Home Screen.', // was WB-07
 } as const

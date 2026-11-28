@@ -3,12 +3,12 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
-  isIphoneSafari, shouldShowIphoneA2hsCard, pushToggleShowsOn, startDay1Target, setupNextTarget, setupPathFor,
+  isIphoneSafari, shouldShowIphoneA2hsCard, pushToggleShowsOn, hasBaseAccess, shouldShowStartDay1, setupNextTarget, setupPathFor,
   shouldShowWelcomeBack, welcomeNextStep, lastActivityMs, retestDueAt, RETEST_DAYS, DAY_MS,
   setupMode, isIphone, shouldShowInstalledPushAsk,
   canSendWhatStopped, normalizeOtherText, whatStoppedEventProps, WHAT_STOPPED_STORE, WHAT_STOPPED_OTHER_MAX,
 } from './winback'
-import { WINBACK_COPY, WB_COPY_GAPS } from './winbackCopy'
+import { WINBACK_COPY } from './winbackCopy'
 import { P1_18B_WORDS } from './resultsSurvey'
 import { A2HS_TIP_COPY } from './addToHomeScreen'
 
@@ -84,10 +84,14 @@ describe('change 1: push toggle states and the screen target', () => {
   })
 })
 
-describe('change 3: Start day 1 gating (results only free; Protocol with Base)', () => {
-  it('only an active Base user goes to the Protocol', () => {
-    expect(startDay1Target('active')).toBe('today')
-    for (const s of ['inactive', 'none', 'past_due', 'canceled', 'trialing', '', null, undefined]) expect(startDay1Target(s as string | null | undefined)).toBe('base_checkout')
+describe('change 3: Start day 1 gating (Grant 4:34 PM ET)', () => {
+  it('Start day 1 is only for users who already have Base (existing entitlement: base_status === active)', () => {
+    expect(hasBaseAccess('active')).toBe(true)
+    expect(shouldShowStartDay1('active')).toBe(true)
+    for (const s of ['inactive', 'none', 'past_due', 'canceled', 'trialing', '', null, undefined]) {
+      expect(hasBaseAccess(s as string | null | undefined)).toBe(false)
+      expect(shouldShowStartDay1(s as string | null | undefined)).toBe(false)
+    }
   })
 })
 
@@ -120,7 +124,7 @@ describe('change 4: welcome-back card', () => {
 })
 
 describe('change 5: What stopped you?', () => {
-  it('stores nothing by default (no table fits; Avery ask)', () => {
+  it('stores nothing by default (flag off in this build)', () => {
     expect(WHAT_STOPPED_STORE).toBe('none')
   })
   it('a preset answer sends on one tap; Other needs text', () => {
@@ -162,10 +166,20 @@ describe('copy rules', () => {
     expect(src('pages/AssessmentPhases.tsx')).toContain('Continue <ChevronRight')
     expect(src('components/FeedbackWidget.tsx') + src('lib/sessionFeedback.ts')).toContain("'Send feedback'")
   })
-  it('copy gaps are marked placeholders, seven of them, never the P1 marker', () => {
-    const gaps = Object.values(WB_COPY_GAPS)
-    expect(gaps).toHaveLength(7)
-    for (const g of gaps) { expect(g).toMatch(/^\{\{COPY-GAP-WB-0[1-7]\}\}$/); expect(g).not.toMatch(/\{\{P1/) }
+  it('Grant 4:34 PM ET strings are byte-exact, and no copy-gap marker remains', () => {
+    expect(WINBACK_COPY.setupTitle).toBe("Your results are in. Here's your next step.")
+    expect(WINBACK_COPY.welcomeTitle).toBe("Welcome back. Let's pick up where you left off.")
+    expect(WINBACK_COPY.stoppedOpt1).toBe('No time')
+    expect(WINBACK_COPY.stoppedOpt2).toBe('Not sure what to do next')
+    expect(WINBACK_COPY.stoppedOpt3).toBe('Forgot about it')
+    expect(WINBACK_COPY.stoppedOpt4).toBe('Something else')
+    expect(WINBACK_COPY.a2hsWhy).toBe('On iPhone, reminders only work after you add ROMRx to your Home Screen.')
+    const files = ['lib/winbackCopy.ts', 'lib/winback.ts', 'lib/winback.test.ts', 'hooks/useWinbackPush.ts', 'components/WinbackPushToggle.tsx', 'components/InstalledPushAsk.tsx', 'components/IphoneA2hsCard.tsx', 'components/WelcomeBackCard.tsx', 'components/WelcomeBackCard.test.tsx', 'components/WhatStoppedCard.tsx', 'pages/AfterAssessmentSetup.tsx', 'pages/AfterAssessmentSetup.test.tsx', 'pages/ResultsPreview.tsx', 'pages/ResultsPreview.startDay1.test.tsx']
+    for (const f of files) {
+      const src = readFileSync(join(__dirname, '..', f), 'utf8')
+      expect(src, f).not.toContain('COPY' + '-' + 'GAP')
+      expect(src, f).not.toMatch(/\{\{P1/)
+    }
   })
   it('no coach, no aging language, no sport packs, no rep or retest changes in the new files', () => {
     const files = ['lib/winbackCopy.ts', 'lib/winback.ts', 'hooks/useWinbackPush.ts', 'components/WinbackPushToggle.tsx', 'components/InstalledPushAsk.tsx', 'components/IphoneA2hsCard.tsx', 'components/WelcomeBackCard.tsx', 'components/WhatStoppedCard.tsx', 'pages/AfterAssessmentSetup.tsx']
