@@ -19,6 +19,7 @@ import { PageHeader } from '../components/PageHeader'
 import { SectionCard } from '../components/SectionCard'
 import { Spinner } from '../components/Spinner'
 import { FeedbackWidget } from '../components/FeedbackWidget'
+import { IphoneA2hsCard } from '../components/IphoneA2hsCard'
 import { AdsMeasurementSettings } from '../components/AdsMeasurementSettings'
 import { MoodSettings } from '../components/MoodSettings'
 import { CrisisHelp } from '../components/CrisisLine'
@@ -740,6 +741,8 @@ export function Settings() {
                   </div>
                 )}
 
+                {/* Win-back change 2: iPhone Safari only, not installed: push needs the Home Screen app */}
+                {SHOW_PUSH && <IphoneA2hsCard placement="settings" />}
                 {SHOW_PUSH && (
                   <ToggleRow
                     title={PUSH_COPY.toggleTitle}

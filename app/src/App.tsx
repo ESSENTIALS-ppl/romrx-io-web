@@ -23,6 +23,7 @@ import { ROMBot } from './pages/ROMBot'
 import { ROMeter } from './pages/ROMeter'
 import { Settings } from './pages/Settings'
 import { CompleteProfile } from './pages/CompleteProfile'
+import { AfterAssessmentSetup } from './pages/AfterAssessmentSetup'
 
 import { signupSportRedirectTarget } from './lib/signupRedirect'
 import { dashboardIndexTarget } from './lib/checkoutLanding'
@@ -62,6 +63,8 @@ export default function App() {
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
 
         <Route element={<ProtectedRoute />}>
+          {/* Win-back change 1: one screen right after the assessment (Base active only, no dashboard chrome) */}
+          <Route path="/onboarding/next-steps" element={<AfterAssessmentSetup />} />
           <Route element={<Layout />}>
             <Route path="/dashboard" element={<DashboardIndex />} />
             <Route path="/dashboard/my-body" element={<MyBody />} />

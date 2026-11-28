@@ -30,6 +30,8 @@ import { WHAT_CHANGED_COPY, WHAT_CHANGED_PATH, takeJustAssessed } from '../lib/w
 import { skipQuick } from '../lib/assessmentReads'
 import { ResultsSurvey } from '../components/ResultsSurvey'
 import { SHOW_RESULTS_SURVEY } from '../lib/resultsSurvey'
+import { setupPathFor, startDay1Target } from '../lib/winback'
+import { WINBACK_COPY } from '../lib/winbackCopy'
 
 // P1-03: after the results (unlock, or an active user finishing an assessment) the next screen is today's session.
 export const TODAY_PATH = '/dashboard/my-protocol'
@@ -94,6 +96,7 @@ export function ResultsPreview() {
   const [loading, setLoading] = useState(true)
   const [paying, setPaying] = useState(false)
   const [error, setError] = useState('')
+  const [baseStatus, setBaseStatus] = useState<string | null>(null)
 
   // Pending sport from signup metadata (raw_user_meta_data.add_sport) or URL ?add=
   // URL wins if both are present so a shared results link can override.
@@ -133,9 +136,12 @@ export function ResultsPreview() {
       // activate-beta-base during free beta. Never set client-side (incident 2026-06-10).
       if (userRow?.base_status === 'active') {
         // P1-11 + P1-03: straight after a retest an active user sees what changed; otherwise the Today card (P1-03)
+        // Win-back change 1: straight after an assessment, the reminder / push / calendar screen comes first, then the same target
+        if (justAssessed) { navigate(setupPathFor(WHAT_CHANGED_COPY ? WHAT_CHANGED_PATH : TODAY_PATH), { replace: true }); return }
         navigate(WHAT_CHANGED_COPY && justAssessed ? WHAT_CHANGED_PATH : TODAY_PATH, { replace: true })
         return
       }
+      setBaseStatus(typeof userRow?.base_status === 'string' ? userRow.base_status : null)
 
       // Load latest assessment
       // The row can land a moment after submit redirects here, so retry briefly before showing "No assessment found".
@@ -194,6 +200,15 @@ export function ResultsPreview() {
     } finally {
       setPaying(false)
     }
+  }
+
+  // Win-back change 3: "Start day 1". Results only on the free assessment; the Protocol comes with Base. Only an active
+  // Base user goes to today's session; everyone else goes into the existing Base checkout (the same path as Unlock).
+  const handleStartDay1 = () => {
+    const target = startDay1Target(baseStatus)
+    track('results_start_day1_clicked', { target })
+    if (target === 'today') navigate(TODAY_PATH)
+    else void handleUnlock()
   }
 
   if (loading) return <Spinner />
@@ -259,6 +274,17 @@ export function ResultsPreview() {
             <p className="text-xs text-white/40 pt-1">Left/right gaps are worth tracking as you retest.</p>
           </div>
         )}
+
+        {/* Win-back change 3: one Start day 1 button (Kai L31) */}
+        <button
+          type="button"
+          onClick={handleStartDay1}
+          disabled={paying}
+          data-testid="results-start-day1"
+          className="w-full py-4 bg-cobalt text-white font-display font-bold text-base rounded-card hover:bg-cobalt/90 transition-colors disabled:opacity-60"
+        >
+          {WINBACK_COPY.startDay1}
+        </button>
 
         {/* Teaser - locked content */}
         <div className="bg-white/5 rounded-card border border-cobalt/20 p-5 space-y-3 relative overflow-hidden">

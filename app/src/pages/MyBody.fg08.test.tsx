@@ -138,7 +138,10 @@ describe('FG-08 My Body page', () => {
     expect(total.now).toBe(chip.now) // both measured from the same latest score
     // The dial is the only Body score number on the page.
     expect(host.querySelector('[data-started-vs-now]')!.textContent).not.toMatch(/\/100/)
-    expect((host.textContent!.match(/\d+\/100/g) ?? [])).toEqual(['89/100'])
+    // Win-back change 4 (Nov 28): the welcome-back card repeats the last result on purpose; outside it the dial is still the only one.
+    const outsideWelcome = host.cloneNode(true) as HTMLElement
+    outsideWelcome.querySelector('[data-testid="welcome-back-card"]')?.remove()
+    expect((outsideWelcome.textContent!.match(/\d+\/100/g) ?? [])).toEqual(['89/100'])
     spy.mockRestore()
   })
 })

@@ -33,6 +33,7 @@ import { JointTrend, StartedVsNowTable, assessmentDate } from '../components/MyB
 import { AlertTriangle, Activity, TrendingUp, Flame, CheckCircle2, Clock, Calendar } from 'lucide-react'
 import { computeStreak } from '../lib/localDate'
 import { ProgressCalendar } from '../components/ProgressCalendar'
+import { WelcomeBackCard } from '../components/WelcomeBackCard'
 
 // Local helper: BJJ's lib/utils.ts had formatJoint(); HQ's lib/ is locked, so
 // we keep a small local copy here instead of touching app/src/lib/.
@@ -200,6 +201,11 @@ export function MyBody() {
         title="My Body"
         subtitle={`Assessed ${new Date(assessment.assessed_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}`}
       />
+
+      {/* Win-back changes 4 and 5: welcome-back card (last results, next step) and the What stopped you? question */}
+      {user?.id && (
+        <WelcomeBackCard userId={user.id} assessedAt={assessment.assessed_at} prs={prs} band={overallBand} sessionDates={sessionDates} />
+      )}
 
       {/* ROMood average: visually separate, never feeds the body score (Stacy conditions). */}
       <Link to="/dashboard/mood" className="btn-secondary text-sm inline-block" data-testid="mybody-quick-mood">{ROMOOD_QUICK_COPY.myBodyButton}</Link>
