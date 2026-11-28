@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { WHAT_CHANGED_COPY, WHAT_CHANGED_ADDENDUM, showLowerNote, compareAssessments, fullAssessmentsNewestFirst, SAME_BAND_PCT } from './whatChanged'
-import { mobilityScoreForAssessment, type JointScoreRow } from './mobilityBands'
+import { mobilityScoreForAssessment, mobilityRawScoreForAssessment, bodyScoreChange, type JointScoreRow } from './mobilityBands'
 import { baseLumbarRemoved } from './lumbarFlag'
 
 const src = (f: string) => readFileSync(join(process.cwd(), 'src', f), 'utf8')
@@ -36,9 +36,10 @@ describe('P1-11 what changed', () => {
       { joint_key: 'lumbar_flex', score: 1, left_value: 50, right_value: null },
     ]
     const c = compareAssessments(prev, latest, null, scores)
-    // My Body: prs = mobilityScoreForAssessment(assessment, jointScores); previousPrs = mobilityScoreForAssessment(previousAssessment)
+    // Displayed Body score is the dial (latest + its joint_scores). Change comes from bodyScoreChange.
     expect(c.overall.now).toBe(mobilityScoreForAssessment(latest, scores))
-    expect(c.overall.before).toBe(mobilityScoreForAssessment(prev))
+    expect(c.overall.before).toBe(bodyScoreChange(prev, latest).before)
+    expect(c.overall.delta).toBe(bodyScoreChange(prev, latest).delta)
     expect(c.overall.now).not.toBe(mobilityScoreForAssessment(latest)) // the rows matter, so the page must pass them
     if (baseLumbarRemoved()) expect([...c.improved, ...c.same, ...c.lower].some(j => j.key.startsWith('lumbar'))).toBe(false)
   })
@@ -66,5 +67,60 @@ describe('P1-11 what changed', () => {
     expect(showLowerNote(70.2, 69.9)).toBe(false) // both round to 70: overallLine says "the same"
     const page = src('pages/WhatChanged.tsx')
     expect(page.indexOf('copy.overallLine(')).toBeLessThan(page.indexOf('WHAT_CHANGED_ADDENDUM.lowerNote'))
+    expect(page).toContain('copy.overallLine(cmp.overall.before, cmp.overall.now, cmp.overall.delta)')
+    expect(page).toContain('showLowerNote(cmp.overall.before, cmp.overall.now, cmp.overall.delta)')
+  })
+  it('ebfe4f3d-like cap collision: dial stays 89, line shows up 4, not "the same as last time"', () => {
+    // Mirror of MyBody.fg08.test.tsx (SCORE-DIAG / score-cap check): Nov 10 raw 89 / dial 89, Nov 17 raw 93 / dial 89.
+    function mk(id: string, assessed_at: string, created_at: string, f: number) {
+      const v = (t: number) => Math.round(t * f * 10) / 10
+      return {
+        id, user_id: 'u1', assessed_at, created_at,
+        hip_er_l: v(23), hip_er_r: v(23), hip_ir_l: v(24), hip_ir_r: v(24), hip_abd_l: v(40), hip_abd_r: v(40),
+        hip_flex_l: v(120), hip_flex_r: v(120), shoulder_er_l: v(85), shoulder_er_r: v(85),
+        shoulder_flex_l: v(141), shoulder_flex_r: v(141), ankle_df_l: v(6.1), ankle_df_r: v(6.1),
+        lumbar_flex: null, lumbar_ext: null, cervical_rot_l: null, cervical_rot_r: null,
+        cervical_lat_l: v(37), cervical_lat_r: v(37), cervical_flex: v(39), cervical_ext: v(48),
+        thoracic_rot: null, thoracic_rot_l: null, thoracic_rot_r: null,
+        rom_total: null, rom_percentile: null, worst_joints: null, red_flag_triggered: false, red_flag_reasons: null,
+      }
+    }
+    function ebfe(id: string, at: string, ankle: number) {
+      return { ...mk(id, at, '2026-11-24T21:12:24.540Z', 1), hip_flex_l: 60, hip_flex_r: 60, shoulder_er_l: 70, shoulder_er_r: 70, ankle_df_l: ankle, ankle_df_r: ankle }
+    }
+    const e10 = ebfe('b0d68db1', '2026-11-10T15:00:00Z', 3.8)
+    const e17 = ebfe('a9b06108', '2026-11-17T15:00:00Z', 6.1)
+    expect(mobilityRawScoreForAssessment(e10)).toBe(89)
+    expect(mobilityRawScoreForAssessment(e17)).toBe(93)
+    expect(mobilityScoreForAssessment(e10)).toBe(89)
+    expect(mobilityScoreForAssessment(e17, null)).toBe(89)
+    const change = bodyScoreChange(e10, e17)
+    expect(change).toEqual({ before: 89, now: 93, delta: 4 })
+    const c = compareAssessments(e10, e17)
+    expect(c.overall).toEqual({ before: 89, now: 89, delta: 4 })
+    const copy = WHAT_CHANGED_COPY!
+    const line = copy.overallLine(c.overall.before, c.overall.now, c.overall.delta)
+    expect(line).toBe('Body score: 89, up 4 from 89.')
+    expect(line).not.toContain('the same as last time')
+    expect(showLowerNote(c.overall.before, c.overall.now, c.overall.delta)).toBe(false)
+    // True-zero: same raw scores still use the existing "same" sentence. No new first-assessment copy (the page still redirects when there are fewer than two full assessments).
+    const zero = compareAssessments(e10, e10)
+    expect(zero.overall.delta).toBe(0)
+    expect(copy.overallLine(zero.overall.before, zero.overall.now, zero.overall.delta)).toBe('Body score: 89, the same as last time.')
+    expect(showLowerNote(zero.overall.before, zero.overall.now, zero.overall.delta)).toBe(false)
+    // Down inside the same cap: existing "down" template, lowerNote on.
+    const down = compareAssessments(e17, e10)
+    expect(down.overall).toEqual({ before: 93, now: 89, delta: -4 })
+    expect(copy.overallLine(down.overall.before, down.overall.now, down.overall.delta)).toBe('Body score: 89, down 4 from 93.')
+    expect(showLowerNote(down.overall.before, down.overall.now, down.overall.delta)).toBe(true)
+  })
+  it('compareAssessments uses bodyScoreChange, not a second scoring formula', () => {
+    const lib = src('lib/whatChanged.ts')
+    expect(lib).toContain('bodyScoreChange')
+    expect(lib).toContain("from './mobilityBands'")
+    expect(lib).not.toContain("from './jointHistory'")
+    expect(lib).toContain('const change = bodyScoreChange(previous, latest)')
+    expect(lib).toContain('overall: { before: change.before, now: mobilityScoreForAssessment(latest, latestScores), delta: change.delta }')
+    expect(lib).not.toContain('mobilityRawScoreForAssessment')
   })
 })

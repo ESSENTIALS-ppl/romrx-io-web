@@ -57,8 +57,8 @@ export function WhatChanged() {
   return (
     <div className="max-w-xl mx-auto px-4 py-6 space-y-4" data-testid="what-changed">
       <h1 className="text-xl font-bold text-cobalt-ink">{copy.title}</h1>
-      <p className="text-base font-semibold text-slate-800">{copy.overallLine(cmp.overall.before, cmp.overall.now)}</p>
-      {showLowerNote(cmp.overall.before, cmp.overall.now) && (
+      <p className="text-base font-semibold text-slate-800">{copy.overallLine(cmp.overall.before, cmp.overall.now, cmp.overall.delta)}</p>
+      {showLowerNote(cmp.overall.before, cmp.overall.now, cmp.overall.delta) && (
         <p className="text-sm text-slate-600 -mt-2" data-testid="what-changed-lower-note">{WHAT_CHANGED_ADDENDUM.lowerNote}</p>
       )}
       {section(copy.improvedHeading, cmp.improved, 'text-emerald-700')}

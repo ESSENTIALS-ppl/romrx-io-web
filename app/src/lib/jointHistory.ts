@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
-import { radarSideRowsForAssessment, jointDisplayRowsForAssessment, mobilityRawScoreForAssessment, ASSESSMENT_JOINTS, type JointScoreRow } from './mobilityBands'
+import { radarSideRowsForAssessment, jointDisplayRowsForAssessment, bodyScoreChange, ASSESSMENT_JOINTS, type JointScoreRow } from './mobilityBands'
 import { gateJointScores } from './hipFlexGate'
 import { loadHipScoredIds } from './hipFlexCutover'
 import { assessedAtMs, skipQuick, sortByAssessedAtNewestFirst } from './assessmentReads'
+
+export { bodyScoreChange }
 
 // FG-08: per-joint trend data from Avery's read-only rpcs (my_joint_history, my_joint_start_vs_now). Signed-in user only.
 // If an rpc is missing or errors, the hook returns null for it and the page keeps its own on-device trend (silent fallback, no new text).
@@ -122,17 +124,6 @@ export function buildLocalTrends<A extends AssessmentLike>(assessments: readonly
       .map((t, i) => { const r = t.rows.find(x => x.key === key); return r && r.measured && !r.unscored ? { date: t.date, pct: r.worse, i } : null })
       .filter((x): x is TrendPoint => x !== null),
   }))
-}
-
-/**
- * Score-fix + FG-08: the Body score change between two assessments, on the unclamped /100 average
- * (mobilityRawScoreForAssessment). The ONE source for the My Body "vs <date>" chip AND the Where you started /
- * Where you are now totals, so the two always agree. The dial keeps the band-clamped mobilityScoreForAssessment.
- */
-export function bodyScoreChange(earlier: object, later: object): { before: number; now: number; delta: number } {
-  const before = mobilityRawScoreForAssessment(earlier)
-  const now = mobilityRawScoreForAssessment(later)
-  return { before, now, delta: now - before }
 }
 
 export type StartedVsNowJoint = { key: string; label: string; started: number | null; now: number | null }

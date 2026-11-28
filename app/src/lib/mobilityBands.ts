@@ -637,6 +637,18 @@ export function mobilityRawScoreForAssessment(assessment: object | null | undefi
 }
 
 /**
+ * Score-fix + FG-08: the Body score change between two assessments, on the unclamped /100 average
+ * (mobilityRawScoreForAssessment). The ONE source for the My Body "vs <date>" chip, the Where you started /
+ * Where you are now totals, and the What Changed overall line, so they always agree. The dial keeps the
+ * band-clamped mobilityScoreForAssessment.
+ */
+export function bodyScoreChange(earlier: object, later: object): { before: number; now: number; delta: number } {
+  const before = mobilityRawScoreForAssessment(earlier)
+  const now = mobilityRawScoreForAssessment(later)
+  return { before, now, delta: now - before }
+}
+
+/**
  * Rank badge (#1/#2/#3 Problem area on My Protocol) is coloured by THAT joint's
  * band (Grant's call 2026-09-24): a solid badge in the band colour. Unmeasured
  * joints fall back to neutral slate.
