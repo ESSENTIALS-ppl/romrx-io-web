@@ -117,3 +117,26 @@ export function canSendWhatStopped(reason: WhatStoppedReason | null, otherText: 
   if (reason !== 'other') return true
   return normalizeOtherText(otherText).length > 0
 }
+
+// ── Grant 4:23 PM ET (Kai plan v3 L35): on iPhone, Add to Home Screen comes first; push only once installed ──
+/** Any iPhone or iPod touch, in any browser or in the installed web app (its UA has no "Safari/"). */
+export function isIphone(ua: string): boolean {
+  return /iPhone|iPod/.test(ua)
+}
+
+export type SetupMode = 'iphone_install' | 'iphone_installed' | 'default'
+/** iPhone Safari, not installed: ask for Add to Home Screen first, no push ask (iPhone web push needs the installed app).
+ *  iPhone opened from the Home Screen: push first, then time and calendar (Kai v3 L35). Android, desktop and other
+ *  browsers: the current flow (time, push, calendar). Detected at runtime, never assumed. */
+export function setupMode(ua: string, standalone: boolean): SetupMode {
+  if (isIphone(ua) && standalone) return 'iphone_installed'
+  if (isIphoneSafari(ua) && !standalone) return 'iphone_install'
+  return 'default'
+}
+
+export const INSTALLED_PUSH_ASK_DISMISS_KEY = 'romrx_hq_winback_installed_push_ask_dismissed'
+/** The push ask on the Home Screen app's start page (My Protocol): installed iPhone only, push not on yet, not dismissed.
+ *  (iOS keeps the Home Screen app's storage apart from Safari's, so nothing can be carried over from the Safari step.) */
+export function shouldShowInstalledPushAsk(mode: SetupMode, toggleOnAtLoad: boolean, dismissed: boolean): boolean {
+  return mode === 'iphone_installed' && !toggleOnAtLoad && !dismissed
+}

@@ -46,6 +46,8 @@ import { ADD_TO_CALENDAR_COPY } from '../lib/addToCalendar'
 import { WINBACK_COPY } from '../lib/winbackCopy'
 
 const UA_IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1'
+const UA_IPHONE_INSTALLED = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148'
+const UA_DESKTOP = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
 const UA_ANDROID = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36'
 let host: HTMLDivElement; let root: Root
 let saveResponse: () => Response = () => new Response('{"ok":true}', { status: 200 })
@@ -60,9 +62,10 @@ let liveSub: typeof sub | null = null
 const getSubscription = vi.fn(async () => liveSub)
 const getRegistration = vi.fn(async (..._a: unknown[]) => ({ pushManager: { subscribe, getSubscription } }))
 let ua = UA_ANDROID
+let standalone = false
 
 beforeEach(() => {
-  G.__calls.length = 0; order.length = 0; permissionAnswer = 'granted'; liveSub = null; G.__prefRow = null; G.__upserts = []; ua = UA_ANDROID
+  G.__calls.length = 0; order.length = 0; permissionAnswer = 'granted'; liveSub = null; G.__prefRow = null; G.__upserts = []; ua = UA_ANDROID; standalone = false
   saveResponse = () => new Response('{"ok":true}', { status: 200 })
   for (const m of [fetchSpy, requestPermission, subscribe, getRegistration, getSubscription, unsubscribe]) m.mockClear()
   localStorage.clear()
@@ -74,6 +77,7 @@ beforeEach(() => {
   vi.stubGlobal('PushManager', function PushManager() {})
   Object.defineProperty(navigator, 'serviceWorker', { configurable: true, value: { getRegistration, ready: new Promise(() => {}) } })
   Object.defineProperty(navigator, 'userAgent', { configurable: true, get: () => ua })
+  window.matchMedia = ((q: string) => ({ matches: q.includes('standalone') && standalone, media: q, addEventListener() {}, removeEventListener() {} })) as never
   ;(URL as unknown as { createObjectURL: unknown }).createObjectURL = vi.fn(() => 'blob:x')
   ;(URL as unknown as { revokeObjectURL: unknown }).revokeObjectURL = vi.fn()
   host = document.createElement('div'); document.body.appendChild(host); root = createRoot(host)
@@ -101,6 +105,7 @@ async function render(next = '/dashboard/what-changed') {
 }
 const toggle = () => host.querySelector('[data-testid="winback-push-toggle"]') as HTMLButtonElement
 async function click(el: Element | null) { await act(async () => { (el as HTMLElement).click() }); await settle() }
+const sections = () => Array.from(host.querySelectorAll('[data-section]')).map(e => e.getAttribute('data-section'))
 const saveCalls = () => fetchSpy.mock.calls.filter(c => String(c[0]).includes('save-push-subscription'))
 
 describe('win-back change 1: after-assessment screen', () => {
@@ -194,17 +199,44 @@ describe('win-back change 1: after-assessment screen', () => {
     expect(host.querySelector('[data-testid="landed"]')!.textContent).toBe('what-changed')
   })
 
-  it('change 2 placement: iPhone Safari sees the Add to Home Screen card; Android does not', async () => {
+  it('Android/desktop path: current flow (time, push, calendar), no Add to Home Screen step', async () => {
     await render()
+    expect(host.querySelector('[data-testid="winback-setup"]')!.getAttribute('data-mode')).toBe('default')
+    expect(sections()).toEqual(['time', 'push', 'calendar'])
     expect(host.querySelector('[data-testid="a2hs-iphone-card"]')).toBeNull()
     act(() => root.unmount()); root = createRoot(host)
-    ua = UA_IPHONE
+    ua = UA_DESKTOP
     await render()
-    const card = host.querySelector('[data-testid="a2hs-iphone-card"]')
-    expect(card).not.toBeNull()
-    expect(card!.textContent).toContain('Add to Home Screen')
-    expect(card!.textContent).not.toContain('On Android')
-    await click(card!.querySelector('button'))
+    expect(sections()).toEqual(['time', 'push', 'calendar'])
+  })
+
+  it('iPhone Safari NOT installed: Add to Home Screen FIRST with plain steps, then time and calendar; NO push ask, no worker touched', async () => {
+    ua = UA_IPHONE
+    G.__prefRow = { push_reminders: true, reminder_time: '07:00:00' }
+    await render()
+    expect(host.querySelector('[data-testid="winback-setup"]')!.getAttribute('data-mode')).toBe('iphone_install')
+    expect(sections()).toEqual(['a2hs', 'time', 'calendar'])
+    expect(toggle()).toBeNull()
+    const card = host.querySelector('[data-testid="a2hs-iphone-card"]')!
+    expect(card.textContent).toContain('Add to Home Screen')
+    expect(card.textContent).toContain('In Safari, tap the Share button, then Add to Home Screen.')
+    expect(card.querySelector('[data-testid="a2hs-why"]')!.textContent).toBe('{{COPY-GAP-WB-07}}')
+    expect(card.textContent).not.toContain('On Android')
+    expect(card.querySelector('button')).toBeNull() // a step, not a dismissable tip
+    expect(requestPermission).not.toHaveBeenCalled()
+    expect(subscribe).not.toHaveBeenCalled()
+    expect(saveCalls()).toHaveLength(0)
+  })
+
+  it('iPhone opened from the Home Screen (installed): push FIRST, then time and calendar; tap prompts', async () => {
+    ua = UA_IPHONE_INSTALLED; standalone = true
+    await render()
+    expect(host.querySelector('[data-testid="winback-setup"]')!.getAttribute('data-mode')).toBe('iphone_installed')
+    expect(sections()).toEqual(['push', 'time', 'calendar'])
     expect(host.querySelector('[data-testid="a2hs-iphone-card"]')).toBeNull()
+    expect(requestPermission).not.toHaveBeenCalled()
+    await click(toggle())
+    expect(order).toEqual(['requestPermission', 'subscribe'])
+    expect(toggle().getAttribute('aria-checked')).toBe('true')
   })
 })

@@ -14,6 +14,7 @@ import { ReminderOptIn } from '../components/ReminderOptIn'
 import { localDateIso, localDateOfTimestamp, isCompletedToday, isUnexpectedSaveError, withoutDay } from '../lib/localDate'
 import { WEEK1_GOAL, WEEK1_COPY, week1Window, isInWeek1, week1Done, week1LocalDate, week1StartFrom, week1CountEnd } from '../lib/week1Goal'
 import { AddToHomeScreenTip } from '../components/AddToHomeScreenTip'
+import { InstalledPushAsk } from '../components/InstalledPushAsk'
 import { SESSION_LENGTH_COPY, SESSION_LENGTHS, FULL_ROUNDS_LABEL, pickMovements, pickWithSlots, planSession, readSessionLength, sessionLengthKey, type SessionLength } from '../lib/sessionLength'
 import { WeeklyGoal } from '../components/WeeklyGoal'
 import { WEEKLY_GOAL_COPY } from '../lib/weeklyGoal'
@@ -1154,6 +1155,9 @@ export function MyProtocol() {
   return (
     <div className="space-y-5">
       <PageHeader title="My Protocol" subtitle={`Based on assessment · ${dateStr}`} />
+
+      {/* Win-back (Kai v3 L35): push ask once ROMRx is opened from the iPhone Home Screen (renders nothing elsewhere) */}
+      <InstalledPushAsk />
 
       {/* Sub-tab switcher */}
       <div className="flex gap-1 p-1 rounded-card bg-slate-50 border border-cobalt/10">

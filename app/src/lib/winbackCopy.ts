@@ -1,6 +1,6 @@
-// Base win-back in-app changes (Grant, Nov 28 2026). Source plan: /workspace/research/winback/kai-base-winback-plan-v1.md
-// (sha256 6b164846eaaa9a6cc1e3e35ba8911a1fb31b2930434ec41b317b44c9be45f481), section 2. Kai marks all of his copy DRAFT
-// (plan L19: Stacy clears, Jim OKs first).
+// Base win-back in-app changes (Grant, Nov 28 2026). Source plan: Kai v3, /workspace/research/winback/kai-base-winback-plan-v3.md
+// (sha256 2384ac65ca45e753c5d11ab8dd05d9def6fe987c3c190d98ad28962d6d27cbc3), section 2, lines 35-38 (v1 was 6b164846, L29-33;
+// the three quoted strings are the same in both). Kai marks all of his copy DRAFT (v3 L23: Vera checks live text, Jim OKs first).
 // Rules: Kai's words byte-exact; otherwise an EXISTING app string, verbatim; otherwise a marked copy-gap placeholder
 // ({{COPY-GAP-WB-..}}) until approved text arrives. No new customer-facing words are invented here.
 import { OPT_IN_COPY } from './reminderCopy'
@@ -16,14 +16,15 @@ export const WB_COPY_GAPS = {
   stoppedOpt2: '{{COPY-GAP-WB-04}}', // change 5: answer 2
   stoppedOpt3: '{{COPY-GAP-WB-05}}', // change 5: answer 3
   stoppedOpt4: '{{COPY-GAP-WB-06}}', // change 5: answer 4
+  a2hsWhy: '{{COPY-GAP-WB-07}}', // change 1/2 iPhone step: the plain line that iPhone push needs the Home Screen app (Kai v3 L35 asks for it; no customer words given)
 } as const
 
 export const WINBACK_COPY = {
   // ── Kai's words (plan section 2), byte-exact ──
-  a2hsTitle: 'Add to Home Screen', // Kai L30
-  startDay1: 'Start day 1', // Kai L31
-  stoppedQuestion: 'What stopped you?', // Kai L33
-  stoppedOther: 'Other', // Kai L33 ("with an Other box"); also the existing 'Other' option in Signup.tsx:20
+  a2hsTitle: 'Add to Home Screen', // Kai v3 L35 (v1 L30)
+  startDay1: 'Start day 1', // Kai v3 L36 (v1 L31)
+  stoppedQuestion: 'What stopped you?', // Kai v3 L38 (v1 L33)
+  stoppedOther: 'Other', // Kai v3 L38 (v1 L33) ("with an Other box"); also the existing 'Other' option in Signup.tsx:20
 
   // ── Existing app strings, verbatim (source in the comment) ──
   timeLabel: OPT_IN_COPY.timeLabel, // 'Remind me at' (reminderCopy.ts, Stacy P1-01)

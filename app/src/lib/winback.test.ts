@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import {
   isIphoneSafari, shouldShowIphoneA2hsCard, pushToggleShowsOn, startDay1Target, setupNextTarget, setupPathFor,
   shouldShowWelcomeBack, welcomeNextStep, lastActivityMs, retestDueAt, RETEST_DAYS, DAY_MS,
+  setupMode, isIphone, shouldShowInstalledPushAsk,
   canSendWhatStopped, normalizeOtherText, whatStoppedEventProps, WHAT_STOPPED_STORE, WHAT_STOPPED_OTHER_MAX,
 } from './winback'
 import { WINBACK_COPY, WB_COPY_GAPS } from './winbackCopy'
@@ -38,6 +39,31 @@ describe('change 2: Add to Home Screen card is iPhone Safari only', () => {
     expect(shouldShowIphoneA2hsCard(UA.iphoneSafari, false, true)).toBe(false)
     expect(shouldShowIphoneA2hsCard(UA.android, false, false)).toBe(false)
     expect(shouldShowIphoneA2hsCard(UA.desktopChrome, false, false)).toBe(false)
+  })
+})
+
+describe('change 1/2 (Grant 4:23 PM, Kai v3 L35): iPhone asks for Add to Home Screen first, push only once installed', () => {
+  const UA_IPHONE_INSTALLED = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148'
+  it('iPhone Safari not installed -> iphone_install', () => {
+    expect(setupMode(UA.iphoneSafari, false)).toBe('iphone_install')
+  })
+  it('iPhone opened from the Home Screen -> iphone_installed (its UA has no Safari/)', () => {
+    expect(isIphone(UA_IPHONE_INSTALLED)).toBe(true)
+    expect(isIphoneSafari(UA_IPHONE_INSTALLED)).toBe(false)
+    expect(setupMode(UA_IPHONE_INSTALLED, true)).toBe('iphone_installed')
+    expect(setupMode(UA.iphoneSafari, true)).toBe('iphone_installed')
+  })
+  it('Android, desktop, iPad and other iPhone browsers -> default (current flow)', () => {
+    for (const k of ['android', 'desktopChrome', 'ipad', 'ipadDesktopMode', 'iphoneChrome', 'iphoneFacebook'] as const) expect(setupMode(UA[k], false), k).toBe('default')
+    expect(setupMode(UA.android, true)).toBe('default')
+    expect(setupMode(UA.desktopChrome, true)).toBe('default')
+  })
+  it('installed push ask: installed iPhone only, push not on, not dismissed', () => {
+    expect(shouldShowInstalledPushAsk('iphone_installed', false, false)).toBe(true)
+    expect(shouldShowInstalledPushAsk('iphone_installed', true, false)).toBe(false)
+    expect(shouldShowInstalledPushAsk('iphone_installed', false, true)).toBe(false)
+    expect(shouldShowInstalledPushAsk('iphone_install', false, false)).toBe(false)
+    expect(shouldShowInstalledPushAsk('default', false, false)).toBe(false)
   })
 })
 
@@ -111,12 +137,12 @@ describe('change 5: What stopped you?', () => {
 })
 
 describe('copy rules', () => {
-  // Kai's plan section 2 lines 29-33, byte-exact (plan sha256 6b164846...).
-  const KAI_L30 = '2. iPhone only: "Add to Home Screen" card so push works. Owner: Jules.'
-  const KAI_L31 = '3. Results screen: one "Start day 1" button. Owner: Jules.'
-  const KAI_L33 = '5. One tap "What stopped you?" question, with an Other box. Owner: Jules.'
+  // Kai's plan v3 section 2 lines 35-38, byte-exact (v3 sha256 2384ac65...).
+  const KAI_L30 = '1. After the assessment, one screen. On iPhone, lead with Add to Home Screen, then ask for push.'
+  const KAI_L31 = '2. Results screen: one "Start day 1" button. Owner: Jules.'
+  const KAI_L33 = '4. One tap "What stopped you?" question, with an Other box.'
   it("Kai's strings are byte-exact substrings of his plan lines", () => {
-    expect(KAI_L30).toContain(`"${WINBACK_COPY.a2hsTitle}"`)
+    expect(KAI_L30).toContain(`lead with ${WINBACK_COPY.a2hsTitle}, then`)
     expect(KAI_L31).toContain(`"${WINBACK_COPY.startDay1}"`)
     expect(KAI_L33).toContain(`"${WINBACK_COPY.stoppedQuestion}"`)
     expect(KAI_L33).toContain(`an ${WINBACK_COPY.stoppedOther} box`)
@@ -136,13 +162,13 @@ describe('copy rules', () => {
     expect(src('pages/AssessmentPhases.tsx')).toContain('Continue <ChevronRight')
     expect(src('components/FeedbackWidget.tsx') + src('lib/sessionFeedback.ts')).toContain("'Send feedback'")
   })
-  it('copy gaps are marked placeholders, six of them, never {{P1', () => {
+  it('copy gaps are marked placeholders, seven of them, never the P1 marker', () => {
     const gaps = Object.values(WB_COPY_GAPS)
-    expect(gaps).toHaveLength(6)
-    for (const g of gaps) { expect(g).toMatch(/^\{\{COPY-GAP-WB-0[1-6]\}\}$/); expect(g).not.toMatch(/\{\{P1/) }
+    expect(gaps).toHaveLength(7)
+    for (const g of gaps) { expect(g).toMatch(/^\{\{COPY-GAP-WB-0[1-7]\}\}$/); expect(g).not.toMatch(/\{\{P1/) }
   })
   it('no coach, no aging language, no sport packs, no rep or retest changes in the new files', () => {
-    const files = ['lib/winbackCopy.ts', 'lib/winback.ts', 'components/IphoneA2hsCard.tsx', 'components/WelcomeBackCard.tsx', 'components/WhatStoppedCard.tsx', 'pages/AfterAssessmentSetup.tsx']
+    const files = ['lib/winbackCopy.ts', 'lib/winback.ts', 'hooks/useWinbackPush.ts', 'components/WinbackPushToggle.tsx', 'components/InstalledPushAsk.tsx', 'components/IphoneA2hsCard.tsx', 'components/WelcomeBackCard.tsx', 'components/WhatStoppedCard.tsx', 'pages/AfterAssessmentSetup.tsx']
     const words = JSON.stringify(Object.values(WINBACK_COPY).map(v => (typeof v === 'function' ? v('X') : v)))
     expect(words).not.toMatch(/coach|aging|ageing|older|elderly|anti-age|senior|BJJ|bodybuilding|sport pack|3x10|reps/i)
     for (const f of files) {
