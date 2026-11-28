@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { WHAT_CHANGED_COPY, WHAT_CHANGED_ADDENDUM, showLowerNote, compareAssessments, fullAssessmentsNewestFirst, SAME_BAND_PCT } from './whatChanged'
+import { WHAT_CHANGED_COPY, WHAT_CHANGED_ADDENDUM, showLowerNote, isCapCollision, compareAssessments, fullAssessmentsNewestFirst, SAME_BAND_PCT } from './whatChanged'
 import { mobilityScoreForAssessment, mobilityRawScoreForAssessment, bodyScoreChange, type JointScoreRow } from './mobilityBands'
 import { baseLumbarRemoved } from './lumbarFlag'
 
@@ -54,6 +54,9 @@ describe('P1-11 what changed', () => {
     expect(c.overallLine(70, 75)).toBe('Body score: 75, up 5 from 70.')
     expect(c.overallLine(75, 70)).toBe('Body score: 70, down 5 from 75.')
     expect(c.overallLine(70, 70)).toBe('Body score: 70, the same as last time.')
+    // Uncapped: dials move by the same amount as bodyScoreChange, so "from X" stays.
+    expect(c.overallLine(70, 75, 5, 70)).toBe('Body score: 75, up 5 from 70.')
+    expect(c.overallLine(75, 70, -5, 75)).toBe('Body score: 70, down 5 from 75.')
     expect(c.jointLine('Hip ER', 80.4, 91.6)).toBe('Hip ER: 80% to 92% of your Base target')
   })
   it('retest hand-off wiring', () => {
@@ -67,7 +70,7 @@ describe('P1-11 what changed', () => {
     expect(showLowerNote(70.2, 69.9)).toBe(false) // both round to 70: overallLine says "the same"
     const page = src('pages/WhatChanged.tsx')
     expect(page.indexOf('copy.overallLine(')).toBeLessThan(page.indexOf('WHAT_CHANGED_ADDENDUM.lowerNote'))
-    expect(page).toContain('copy.overallLine(cmp.overall.before, cmp.overall.now, cmp.overall.delta)')
+    expect(page).toContain('copy.overallLine(cmp.overall.before, cmp.overall.now, cmp.overall.delta, cmp.overall.previousDial)')
     expect(page).toContain('showLowerNote(cmp.overall.before, cmp.overall.now, cmp.overall.delta)')
   })
   it('ebfe4f3d-like cap collision: dial stays 89, line shows up 4, not "the same as last time"', () => {
@@ -97,21 +100,25 @@ describe('P1-11 what changed', () => {
     const change = bodyScoreChange(e10, e17)
     expect(change).toEqual({ before: 89, now: 93, delta: 4 })
     const c = compareAssessments(e10, e17)
-    expect(c.overall).toEqual({ before: 89, now: 89, delta: 4 })
+    expect(c.overall).toEqual({ before: 89, now: 89, delta: 4, previousDial: 89 })
+    expect(isCapCollision(c.overall.previousDial, c.overall.now, c.overall.delta)).toBe(true)
     const copy = WHAT_CHANGED_COPY!
-    const line = copy.overallLine(c.overall.before, c.overall.now, c.overall.delta)
-    expect(line).toBe('Body score: 89, up 4 from 89.')
+    const line = copy.overallLine(c.overall.before, c.overall.now, c.overall.delta, c.overall.previousDial)
+    expect(line).toBe('Body score: 89, up 4 since last time.')
     expect(line).not.toContain('the same as last time')
+    expect(line).not.toContain('from ')
     expect(showLowerNote(c.overall.before, c.overall.now, c.overall.delta)).toBe(false)
     // True-zero: same raw scores still use the existing "same" sentence. No new first-assessment copy (the page still redirects when there are fewer than two full assessments).
     const zero = compareAssessments(e10, e10)
     expect(zero.overall.delta).toBe(0)
-    expect(copy.overallLine(zero.overall.before, zero.overall.now, zero.overall.delta)).toBe('Body score: 89, the same as last time.')
+    expect(isCapCollision(zero.overall.previousDial, zero.overall.now, zero.overall.delta)).toBe(false)
+    expect(copy.overallLine(zero.overall.before, zero.overall.now, zero.overall.delta, zero.overall.previousDial)).toBe('Body score: 89, the same as last time.')
     expect(showLowerNote(zero.overall.before, zero.overall.now, zero.overall.delta)).toBe(false)
-    // Down inside the same cap: existing "down" template, lowerNote on.
+    // Down inside the same cap: drop "from X", use "since last time"; lowerNote on.
     const down = compareAssessments(e17, e10)
-    expect(down.overall).toEqual({ before: 93, now: 89, delta: -4 })
-    expect(copy.overallLine(down.overall.before, down.overall.now, down.overall.delta)).toBe('Body score: 89, down 4 from 93.')
+    expect(down.overall).toEqual({ before: 93, now: 89, delta: -4, previousDial: 89 })
+    expect(isCapCollision(down.overall.previousDial, down.overall.now, down.overall.delta)).toBe(true)
+    expect(copy.overallLine(down.overall.before, down.overall.now, down.overall.delta, down.overall.previousDial)).toBe('Body score: 89, down 4 since last time.')
     expect(showLowerNote(down.overall.before, down.overall.now, down.overall.delta)).toBe(true)
   })
   it('compareAssessments uses bodyScoreChange, not a second scoring formula', () => {
@@ -120,7 +127,10 @@ describe('P1-11 what changed', () => {
     expect(lib).toContain("from './mobilityBands'")
     expect(lib).not.toContain("from './jointHistory'")
     expect(lib).toContain('const change = bodyScoreChange(previous, latest)')
-    expect(lib).toContain('overall: { before: change.before, now: mobilityScoreForAssessment(latest, latestScores), delta: change.delta }')
+    expect(lib).toContain('now: mobilityScoreForAssessment(latest, latestScores)')
+    expect(lib).toContain('delta: change.delta')
+    expect(lib).toContain('previousDial: mobilityScoreForAssessment(previous, prevScores)')
+    expect(lib).toContain('export function isCapCollision')
     expect(lib).not.toContain('mobilityRawScoreForAssessment')
   })
 })

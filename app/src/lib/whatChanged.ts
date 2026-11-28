@@ -6,7 +6,9 @@
 // addendum STACY-P1-JULES-SLOTS-WORDS-ADDENDUM-20261115-2157.md (byte-exact), shown under the Body score when it went down.
 // Displayed Body score is the dial: mobilityScoreForAssessment(latest, latest joint_scores). The up/down/same amount is
 // bodyScoreChange(previous, latest), the same unclamped /100 change as the My Body "vs <date>" chip and ROMBot v108, so a
-// gain inside a band is not shown as "the same as last time." "from" is bodyScoreChange().before (the previous raw score).
+// gain inside a band is not shown as "the same as last time." When the two capped dials do not move by that unclamped
+// amount (cap collision), the line is "up|down N since last time" and drops "from X." Otherwise "from" is
+// bodyScoreChange().before (the previous raw score), and true-zero stays "the same as last time."
 // The page passes the same inputs (latest joint_scores gated with gateJointScores, as useProfile does), and joint % use the
 // same rows as the bars.
 import { jointDisplayRowsForAssessment, mobilityScoreForAssessment, bodyScoreChange, type JointScoreRow } from './mobilityBands'
@@ -14,7 +16,7 @@ import { baseLumbarRemoved, isLumbarKey } from './lumbarFlag'
 
 export type WhatChangedCopy = {
   title: string
-  overallLine: (before: number, now: number, delta?: number) => string
+  overallLine: (before: number, now: number, delta?: number, previousDial?: number) => string
   improvedHeading: string
   sameHeading: string
   lowerHeading: string
@@ -23,12 +25,14 @@ export type WhatChangedCopy = {
 }
 export const WHAT_CHANGED_COPY: WhatChangedCopy | null = {
   title: 'What changed since your last assessment',
-  overallLine: (before, now, delta) => {
+  overallLine: (before, now, delta, previousDial) => {
     const b = Math.round(before), n = Math.round(now)
     const d = delta != null ? Math.round(delta) : (n - b)
-    if (d > 0) return `Body score: ${n}, up ${d} from ${b}.`
-    if (d < 0) return `Body score: ${n}, down ${-d} from ${b}.`
-    return `Body score: ${n}, the same as last time.`
+    if (d === 0) return `Body score: ${n}, the same as last time.`
+    if (previousDial != null && isCapCollision(previousDial, n, d)) {
+      return d > 0 ? `Body score: ${n}, up ${d} since last time.` : `Body score: ${n}, down ${-d} since last time.`
+    }
+    return d > 0 ? `Body score: ${n}, up ${d} from ${b}.` : `Body score: ${n}, down ${-d} from ${b}.`
   },
   improvedHeading: 'Up since last time',
   sameHeading: 'About the same',
@@ -43,6 +47,13 @@ export const WHAT_CHANGED_ADDENDUM = { lowerNote: 'Readings can change from day 
 export function showLowerNote(before: number, now: number, delta?: number): boolean {
   const d = delta != null ? Math.round(delta) : (Math.round(now) - Math.round(before))
   return d < 0
+}
+
+/** True when the unclamped bodyScoreChange delta is non-zero but the two capped dials do not move by that amount. */
+export function isCapCollision(previousDial: number, nowDial: number, delta: number): boolean {
+  const d = Math.round(delta)
+  if (d === 0) return false
+  return Math.round(nowDial) - Math.round(previousDial) !== d
 }
 export const WHAT_CHANGED_PATH = '/dashboard/what-changed'
 /** sessionStorage flag set by Assessment when it hands off to the results page; read once and cleared there. */
@@ -63,7 +74,7 @@ export const SAME_BAND_PCT = 2
 
 export type JointChange = { key: string; label: string; before: number; now: number; delta: number }
 export type Comparison = {
-  overall: { before: number; now: number; delta: number }
+  overall: { before: number; now: number; delta: number; previousDial: number }
   improved: JointChange[]
   same: JointChange[]
   lower: JointChange[]
@@ -80,12 +91,18 @@ export function fullAssessmentsNewestFirst<T extends Row>(rows: readonly T[]): T
 }
 
 /** prevScores stays null to match My Body's previous joint rows; latestScores = the latest assessment's gated joint_scores rows.
- *  overall.now is the capped dial; overall.before and overall.delta come from bodyScoreChange (unclamped). */
+ *  overall.now is the capped dial; overall.previousDial is the previous capped dial (for cap-collision wording);
+ *  overall.before and overall.delta come from bodyScoreChange (unclamped). */
 export function compareAssessments(previous: object, latest: object, prevScores?: JointScoreRow[] | null, latestScores?: JointScoreRow[] | null): Comparison {
   const before = new Map(jointDisplayRowsForAssessment(previous, prevScores).map(r => [r.key, r]))
   const change = bodyScoreChange(previous, latest)
   const out: Comparison = {
-    overall: { before: change.before, now: mobilityScoreForAssessment(latest, latestScores), delta: change.delta },
+    overall: {
+      before: change.before,
+      now: mobilityScoreForAssessment(latest, latestScores),
+      delta: change.delta,
+      previousDial: mobilityScoreForAssessment(previous, prevScores),
+    },
     improved: [], same: [], lower: [],
   }
   // Same joint list as My Body's Joint Breakdown: lumbar bars hidden while the low-back flag is on (MyBody.tsx hideLumbar).
