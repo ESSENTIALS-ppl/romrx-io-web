@@ -4,7 +4,8 @@
 // from the slot: stretch and foam roll are seconds (timed), the exercise is reps (tap when done).
 // Sides (Nov 30 2026): a movement plays Side 1 and Side 2 (Switch sides cue between) when perSide === true or, with
 // perSide undefined, when its dose or approved cue says "each side" (isEachSide). No DB column needed.
-// Other assumptions to confirm: a timed range uses its lower number, no sets value means 1 set.
+// A timed range and a sets range use the lower number (Grant 5:09 PM ET Nov 30 2026); no sets value means 1 set.
+// A hold in the exercise slot (time, no "rep") is timed too (isTimedHold).
 // Words: Stacy's STACY-P1-JULES-SLOTS-WORDS-20261115-2138.md, byte-exact (Jim yes pending). One `start` key, 'Start', for
 // both the Today card open button and the timer button: confirmed final in her addendum
 // STACY-P1-JULES-SLOTS-WORDS-ADDENDUM-20261115-2157.md ("Keep the single key. start: Start").
@@ -58,8 +59,9 @@ export type PlayerStep = {
   reps: string | null
 }
 
+// Grant 5:09 PM ET Nov 30 2026: a sets range plays the LOWER number ("2-3 sets x 30 sec" = 2 sets, "3-5 sets" = 3).
 export function parseDose(dose: string): { sets: number; reps: string | null } {
-  const m = /^(\d+) sets x (.+)$/.exec(dose.trim())
+  const m = /^(\d+)(?:\s*-\s*\d+)? sets x (.+)$/.exec(dose.trim())
   if (m) return { sets: Math.max(1, Number(m[1])), reps: m[2].trim() || null }
   const reps = dose.trim()
   return { sets: 1, reps: reps || null }
@@ -78,15 +80,27 @@ export function lowerSeconds(reps: string | null): number | null {
 // ("30 sec each side", "3 x 30 sec per leg (90 sec total)", "60-90 sec (30-45 sec each side if unilateral) daily").
 // The player reads seconds from the first "N sec" (lower end of a range) and plays Side 1 / Side 2 only when the
 // text says each side, per side or per leg (isEachSide). "if unilateral" is a maybe, so it stays one block.
-/** Seconds for a timed movement: the first "N sec" / "N-M sec" (lower number), else the bare lower number. */
+/**
+ * Seconds for a timed movement: the first "N sec" / "N-M sec" (lower number), else the bare lower number.
+ * Nov 30 2026 (Grant 5:09 PM ET): minutes count too ("2-3 min hold" = 120 sec, the lower number).
+ */
 export function timedSeconds(reps: string | null): number | null {
   if (!reps) return null
-  const m = /(\d+)\s*(?:-\s*\d+\s*)?(?:sec|second|s\b)/i.exec(reps)
+  const m = /(\d+)\s*(?:-\s*\d+\s*)?(min(?:ute)?s?\b|sec|second|s\b)/i.exec(reps)
   if (m) {
-    const n = Number(m[1])
+    const n = Number(m[1]) * (/^min/i.test(m[2]) ? 60 : 1)
     return n > 0 && n <= 600 ? n : null
   }
   return lowerSeconds(reps)
+}
+
+/**
+ * A hold in the exercise slot (Kettlebell Arm Bar "20-30 sec each side", Prone Sphinx Hold "2-3 min hold") gets the
+ * timer too (Grant 5:09 PM ET Nov 30 2026). Rule, not ids: the dose has a time (sec / min) and never says "rep".
+ */
+export function isTimedHold(reps: string | null): boolean {
+  if (!reps || /\brep/i.test(reps)) return false
+  return /\d\s*(?:-\s*\d+\s*)?(?:min(?:ute)?s?\b|secs?\b|seconds?\b|s\b)/i.test(reps)
 }
 
 /** Text that means "do it on both sides": "each side" (Jim 4:00 PM ET), plus "per side" / "per leg" (Grant 4:21 PM ET). */
@@ -107,7 +121,7 @@ export function isEachSide(dose: string | null | undefined, cue?: string | null)
 /** Sets written as "3 x 30 sec ..." when the sets column is empty (the dose is then the bare reps text). */
 function setsFromTimedText(reps: string | null): number | null {
   if (!reps) return null
-  const m = /^(\d+)\s*x\s*\d+\s*(?:sec|second)/i.exec(reps.trim())
+  const m = /^(\d+)(?:\s*-\s*\d+)?\s*x\s*\d+\s*(?:sec|second)/i.exec(reps.trim())
   return m ? Math.max(1, Math.min(10, Number(m[1]))) : null
 }
 
@@ -129,7 +143,7 @@ export function buildSteps(movements: ReadonlyArray<PlayerMovement>): PlayerStep
   const steps: PlayerStep[] = []
   movements.forEach((m, movementIndex) => {
     const parsed = parseDose(m.dose)
-    const timed = m.slot !== 'exercise'
+    const timed = m.slot !== 'exercise' || isTimedHold(parsed.reps)
     const seconds = timed ? timedSeconds(parsed.reps) : null
     const sets = timed && parsed.sets === 1 ? (setsFromTimedText(parsed.reps) ?? 1) : parsed.sets
     // Timed holds and reps movements alike: Side 1, Switch sides, Side 2, for every set.

@@ -20,6 +20,7 @@ import { WEEKLY_GOAL_COPY } from '../lib/weeklyGoal'
 import { GuidedPlayer } from '../components/GuidedPlayer'
 import { PLAYER_COPY } from '../lib/guidedPlayer'
 import { fetchDoneIds, insertDone, deleteDone, deleteDay, completionRows, checkedIds, allChecked, missingIds, uniqueIds } from '../lib/todayCompletions'
+import { EXERCISES_TABLE, baseRows } from '../lib/exerciseSource'
 import { markSessionLogged } from '../lib/sessionLoggedOnce'
 import { SoloChallenge } from '../components/SoloChallenge'
 import { QuickCheckBanner } from '../components/QuickCheckBanner'
@@ -1134,13 +1135,13 @@ export function MyProtocol() {
     if (aliases.length === 0) { setAreaLibrary({}); return }
     let cancelled = false
     supabase
-      .from('exercises')
+      .from(EXERCISES_TABLE)
       .select('id, joint_key, exercise_type, name, sets, reps, coaching_cue, video_url, sports')
       .in('joint_key', aliases)
       .contains('sports', ['general'])
       .then(({ data, error }) => {
         if (cancelled) return
-        setAreaLibrary(error ? {} : groupByJoint((data ?? []) as DbExercise[]))
+        setAreaLibrary(error ? {} : groupByJoint(baseRows((data ?? []) as DbExercise[], true)))
       })
     return () => { cancelled = true }
   }, [ranked])
@@ -1152,7 +1153,7 @@ export function MyProtocol() {
     if (savedProtocol && savedProtocol.exerciseIds.length > 0) {
       setRxLoading(true)
       supabase
-        .from('exercises')
+        .from(EXERCISES_TABLE)
         .select('id, joint_key, exercise_type, name, sets, reps, coaching_cue, video_url, sports')
         .in('id', savedProtocol.exerciseIds)
         .then(({ data, error }) => {
@@ -1160,7 +1161,7 @@ export function MyProtocol() {
             console.error('exercises load error:', error.message)
             setRxLibrary({})
           } else {
-            setRxLibrary(groupByJoint((data ?? []) as DbExercise[]))
+            setRxLibrary(groupByJoint(baseRows((data ?? []) as DbExercise[], false)))
           }
           setRxLoading(false)
         })
@@ -1170,7 +1171,7 @@ export function MyProtocol() {
     if (wantedAliases.length === 0) { setRxLoading(false); return }
     setRxLoading(true)
     supabase
-      .from('exercises')
+      .from(EXERCISES_TABLE)
       .select('id, joint_key, exercise_type, name, sets, reps, coaching_cue, video_url, sports')
       .in('joint_key', wantedAliases)
       .contains('sports', ['general'])
@@ -1179,7 +1180,7 @@ export function MyProtocol() {
           console.error('exercises load error:', error.message)
           setRxLibrary({})
         } else {
-          setRxLibrary(groupByJoint((data ?? []) as DbExercise[]))
+          setRxLibrary(groupByJoint(baseRows((data ?? []) as DbExercise[], true)))
         }
         setRxLoading(false)
       })

@@ -378,8 +378,10 @@ describe('migration 6: consent v3 (ROMBot) replaces the v2 insert policy', () =>
   const code = sql.replace(/--.*$/gm, '')
   it('sorts after migration 5 and before the cap wording migration (migration 7)', () => {
     const names = readdirSync(resolve(dir, 'migrations')).filter(n => n.endsWith('.sql')).sort()
-    expect(names[names.length - 2]).toBe(`${file}.sql`)
-    expect(names[names.length - 1]).toBe('20261028110000_romood_cap_detail_wording.sql')
+    // Nov 30 2026: 20261130214706_protocol_session_logged_once (applied, commit 19fdf02) now sorts after these two.
+    const i = names.indexOf(`${file}.sql`)
+    expect(names[i + 1]).toBe('20261028110000_romood_cap_detail_wording.sql')
+    expect(names.slice(i + 2)).toEqual(['20261130214706_protocol_session_logged_once.sql'])
     expect(names.indexOf(`${file}.sql`)).toBeGreaterThan(names.indexOf('20261027010000_romood_insert_requires_v2_consent.sql'))
   })
   it('drops the v2 policy and creates one restrictive insert policy that requires the app constant and a tick time', () => {
