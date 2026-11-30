@@ -180,7 +180,9 @@ export function GuidedPlayer({ copy, movements, completedToday, onMarkComplete, 
                   {extra.howTo}{howToOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                 </button>
                 {howToOpen && (
-                  <div className="mt-2 space-y-2 text-left">
+                  // Nov 30 2026 (Grant 5:09 PM ET, iPhone 14): a long how-to (the neck cards) scrolls inside its own box so the
+                  // timer and Next stay on screen.
+                  <div className="mt-2 space-y-2 text-left max-h-[30vh] overflow-y-auto overscroll-contain pr-1" data-testid="player-howto-body">
                     {movement.cue && <p className="text-sm text-white/85 leading-relaxed whitespace-pre-line" data-testid="player-cue">{movement.cue}</p>}
                     {movement.videoUrl && (isClipFile(movement.videoUrl)
                       ? <video src={movement.videoUrl} controls playsInline preload="none" aria-label={step.name} className="w-full aspect-square rounded-card bg-black object-cover" />
@@ -206,7 +208,7 @@ export function GuidedPlayer({ copy, movements, completedToday, onMarkComplete, 
         )}
       </div>
       {!done && (
-        <div className="flex gap-3 p-4">
+        <div className="sticky bottom-0 flex gap-3 p-4 bg-cobalt-ink">
           <button type="button" onClick={() => go(i - 1)} disabled={i === 0} className="flex-1 rounded-xl border border-white/30 py-3 font-semibold disabled:opacity-40">{copy.back}</button>
           <button type="button" onClick={() => go(i + 1)} className="flex-1 rounded-xl bg-white text-cobalt-ink py-3 font-bold">{copy.next}</button>
         </div>
