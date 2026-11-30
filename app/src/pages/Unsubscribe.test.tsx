@@ -325,12 +325,12 @@ describe('Unsubscribe confirm step, two buttons (Grant Nov 30 2026 3:51 PM ET; h
     await mountOnly(`?t=${tok('all')}`)
     expect(Array.from(host.querySelectorAll('button')).map((b) => b.textContent)).toEqual(['Unsubscribe from all ROMRx emails'])
   })
-  it('legacy ?email= link: one button with the marketing line (that path sets marketing_opt_out only); nothing on load', async () => {
+  it('legacy ?email= link: one button with the marketing and reminder line (marketing_opt_out, which those senders skip); nothing on load', async () => {
     await mountOnly('?email=a%40b.co')
     expect(fetchMock).not.toHaveBeenCalled()
     expect(Array.from(host.querySelectorAll('button')).map((b) => b.textContent)).toEqual(['Stop these emails'])
     expect(host.textContent).toContain(EMAIL_PATH_LINE)
-    expect(EMAIL_PATH_LINE).toBe('This stops ROMRx marketing emails.')
+    expect(EMAIL_PATH_LINE).toBe('This stops ROMRx marketing and reminder emails.')
   })
   it('a double tap, or a tap on the second button after the first, sends only one request', async () => {
     fetchMock.mockReturnValue(new Promise(() => {}))

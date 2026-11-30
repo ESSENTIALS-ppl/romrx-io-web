@@ -28,8 +28,8 @@ export const SCOPE_LINES: Record<string, string> = {
   lapsed: 'This stops plan day reminders.',
   digest: 'This stops the weekly progress email.',
 }
-/** Legacy ?email= links (no token): the server sets users.marketing_opt_out only. */
-export const EMAIL_PATH_LINE = 'This stops ROMRx marketing emails.'
+/** Legacy ?email= links (no token): the server sets users.marketing_opt_out, which every marketing and reminder sender skips (lifecycle-emails logic.ts, features-update-email, drips). */
+export const EMAIL_PATH_LINE = 'This stops ROMRx marketing and reminder emails.'
 /** Approved wording (Grant, Nov 30 2026 3:48 PM ET). Shown on the confirm step for every scope. */
 export const SETTINGS_LINE_BEFORE = 'Want to change reminders instead? '
 export const SETTINGS_LINK_TEXT = 'Open Settings'
