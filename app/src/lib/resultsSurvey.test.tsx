@@ -65,7 +65,7 @@ describe('P1-18b flag', () => {
   // T06 (Stacy 1518 C5): the fine print under the unlock is CARD_LINE_SHORT, the A1 trial short text exactly; 'Unlock My Dashboard' stays.
   it('T06: results fine print is the A1 trial short line', async () => {
     const { CARD_LINE_SHORT } = await import('./cardLine')
-    expect(CARD_LINE_SHORT).toBe("You add a card when you unlock ROMRx Base. ROMRx Base is free until March 1, 2027, our beta launch trial period. Then $60 a year, charged to your card on March 1, 2027 and every year after until you cancel. Cancel online anytime in Settings.")
+    expect(CARD_LINE_SHORT).toBe("You add a card when you unlock ROMRx Base. ROMRx Base is free until March 1, 2027, our beta launch trial period. Then $60, billed annually starting March 1, 2027, until you cancel. Cancel online anytime in Settings.")
     const src = readFileSync(resolve(__dirname, '../pages/ResultsPreview.tsx'), 'utf8')
     expect(src).toContain('<Unlock size={18} /> Unlock My Dashboard ($60/yr)')
     expect(src).toMatch(/\n\s+\{CARD_LINE_SHORT\}\n/)

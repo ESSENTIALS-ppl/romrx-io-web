@@ -15,5 +15,8 @@ describe('My Sport: Base box uses the approved card line only', () => {
   it('renders the card line right after the packs sentence, nothing else', () => {
     expect(src).toContain('ROMRx Base unlocks your Assessment history, ROMBot, and sport packs (Coming {PACK_LAUNCH_DATE}). {CARD_LINE_SHORT}\n')
     expect(CARD_LINE_SHORT).toContain('ROMRx Base is free until March 1, 2027, our beta launch trial period.')
+    expect(CARD_LINE_SHORT).toContain('Then $60, billed annually starting March 1, 2027, until you cancel.')
+    expect(CARD_LINE_SHORT).toContain('Cancel online anytime in Settings.')
+    expect(CARD_LINE_SHORT).not.toContain('every year after')
   })
 })
