@@ -5,10 +5,10 @@
 // - VITE_EXERCISES_SOURCE=exercises_base: reads the Base view the UNAPPLIED server migration
 //   20261130230000_base_exercise_directions creates (romrxbjj-v2 branch feat/exercise-directions-20261130). Use only
 //   after that migration is applied on Jim's yes.
-// - VITE_DIRECTIONS_PREVIEW=staging-20261130-v3: DRAFT PREVIEW ONLY. Reads public.exercises as today and swaps in the
+// - VITE_DIRECTIONS_PREVIEW=staging-20261130-v4: DRAFT PREVIEW ONLY. Reads public.exercises as today and swaps in the
 //   staged Base text in the browser (same rules as the exercises_base view). No database writes, ever.
 // The BJJ app is a different app and never loads this file.
-import staging from '../data/base-directions-staging-20261130-v3.json'
+import staging from '../data/base-directions-staging-20261130-v4.json'
 
 export type LibraryRow = {
   id: string
@@ -31,15 +31,15 @@ type StagedRow = {
   reps: string | null
 }
 
-export const PREVIEW_ID = 'staging-20261130-v3'
+export const PREVIEW_ID = 'staging-20261130-v4'
 // Read import.meta.env.VITE_* directly so Vite inlines them; with the preview flag off the staged rows are dropped
 // from the bundle (checked on the build: no staged-only text in a flag-off bundle).
-export const DIRECTIONS_PREVIEW = import.meta.env.VITE_DIRECTIONS_PREVIEW === 'staging-20261130-v3'
+export const DIRECTIONS_PREVIEW = import.meta.env.VITE_DIRECTIONS_PREVIEW === 'staging-20261130-v4'
 export const EXERCISES_TABLE: 'exercises' | 'exercises_base' =
   !DIRECTIONS_PREVIEW && import.meta.env.VITE_EXERCISES_SOURCE === 'exercises_base' ? 'exercises_base' : 'exercises'
 
 const STAGED: ReadonlyMap<string, StagedRow> = new Map(
-  import.meta.env.VITE_DIRECTIONS_PREVIEW === 'staging-20261130-v3' || import.meta.env.MODE === 'test'
+  import.meta.env.VITE_DIRECTIONS_PREVIEW === 'staging-20261130-v4' || import.meta.env.MODE === 'test'
     ? (staging as { rows: StagedRow[] }).rows.map(r => [r.exercise_id, r] as const)
     : [],
 )

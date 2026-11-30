@@ -6,7 +6,7 @@ import { parseDose, timedSeconds, isTimedHold, buildSteps, isEachSide } from './
 import { baseRows, withBaseCopy, EXERCISES_TABLE, DIRECTIONS_PREVIEW } from './exerciseSource'
 import { groupByJoint } from '../pages/MyProtocol'
 import live from './__fixtures__/baseLibrary-cues-20261130.json'
-import staging from '../data/base-directions-staging-20261130-v3.json'
+import staging from '../data/base-directions-staging-20261130-v4.json'
 
 type Row = { id: string; joint_key: string; exercise_type: string; name: string; sets: number | null; reps: string | null; coaching_cue: string | null; video_url: string | null; sports: string[] }
 const rows: Row[] = (live as Omit<Row, 'sports'>[]).map(r => ({ ...r, sports: ['bjj', 'general'] })) // live: every row is bjj + general
@@ -63,7 +63,7 @@ describe('preview overlay of the staged Base text (no DB writes)', () => {
   const before = groupByJoint(rows as never) as unknown as P
   const after = groupByJoint(baseRows(rows, true, true) as never) as unknown as P
   it('flag follows the build: unset = rows untouched; the draft build sets it; both read public.exercises', () => {
-    const on = import.meta.env.VITE_DIRECTIONS_PREVIEW === 'staging-20261130-v3'
+    const on = import.meta.env.VITE_DIRECTIONS_PREVIEW === 'staging-20261130-v4'
     expect(DIRECTIONS_PREVIEW).toBe(on)
     expect(EXERCISES_TABLE).toBe(import.meta.env.VITE_EXERCISES_SOURCE === 'exercises_base' && !on ? 'exercises_base' : 'exercises')
     if (on) expect(baseRows(rows, true).length).toBe(104)
@@ -97,6 +97,17 @@ describe('preview overlay of the staged Base text (no DB writes)', () => {
     expect(hip.cue).toBe(`${live.coaching_cue}\nSwitch sides.`)
     expect(hip.dose).toBe('10 reps each side')
     expect(shown(after).filter(m => isEachSide(m.dose, m.cue)).length).toBe(41)
+  })
+  it('v4 (Jim 6:01 PM ET): McKenzie reads exactly "10 reps" and plays 1 set of 10 reps; Hip IR twin line matches the app (Base only)', () => {
+    const mck = shown(after).find(m => m.id.startsWith('3619e4fa'))!
+    expect(mck.dose).toBe('10 reps')
+    const st = buildSteps([{ id: mck.id, name: mck.name, dose: mck.dose, slot: mck.slot, cue: mck.cue }])
+    expect(st.length).toBe(1)
+    expect(st[0].reps).toBe('10 reps')
+    expect(byId.get(S.find(r => r.exercise_id.startsWith('6935f410'))!.exercise_id)!.reps).toBe('10 reps')
+    const tw = S.find(r => r.exercise_id.startsWith('e084514e'))!
+    expect(tw.in_base_library).toBe(false)
+    expect(tw.coaching_cue).toBe('Band at ankle anchored to side. On hands and knees. Turn your foot out against the band so your hip turns in. Let band assist return.')
   })
   it('a row with no staged text keeps the shared text', () => {
     const plain = rows.find(r => !byId.has(r.id))!
