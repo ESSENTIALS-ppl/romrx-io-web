@@ -9,9 +9,9 @@ const UNSUBSCRIBE_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/unsub
 
 // Confirm step (Grant, Nov 30 2026 3:26 PM ET): the page never unsubscribes on load, so a link scanner that opens the page
 // cannot opt anyone out. It posts only when the person taps the button. The one-click List-Unsubscribe header (POST to the
-// function) is unchanged. Words below are PROPOSED (Grant clears them).
+// function) is unchanged. Button words approved by Grant (Nov 30 2026 3:36 PM ET); the heading and updates line are still PROPOSED.
 export const CONFIRM_HEADING = 'Unsubscribe from ROMRx emails?' // PROPOSED
-export const CONFIRM_BUTTON = 'Yes, unsubscribe' // PROPOSED
+export const CONFIRM_BUTTON = 'Yes, unsubscribe' // approved, Grant Nov 30 3:36 PM ET
 export const UPDATES_SCOPE_LINE = 'This stops product update emails only. Your reminders keep going.' // PROPOSED
 
 /** Display only: reads the scope named inside a signed token WITHOUT verifying it (the server verifies). null if unreadable. */

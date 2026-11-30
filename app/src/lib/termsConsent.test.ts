@@ -25,11 +25,11 @@ function memStorage() {
 }
 
 describe('versions (Stacy)', () => {
-  it('terms and waiver versions are terms-2026-12-31-v1 (Grant 4:11 PM ET Nov 24; waiver is defined as TERMS_VERSION); /legal header is Last updated November 30, 2026. Effective December 31, 2026.', () => {
+  it('terms and waiver versions are terms-2026-12-31-v1 (Grant 4:11 PM ET Nov 24; waiver is defined as TERMS_VERSION); /legal header is Last updated November 24, 2026. Effective December 31, 2026.', () => {
     expect(TERMS_VERSION).toBe('terms-2026-12-31-v1')
     expect(MEDICAL_WAIVER_VERSION).toBe(TERMS_VERSION)
     expect(read(join(ROOT, 'legal.html'))).toContain('data-terms-version="terms-2026-12-31-v1"')
-    expect(read(join(ROOT, 'legal.html'))).toContain('Last updated November 30, 2026. Effective December 31, 2026.')
+    expect(read(join(ROOT, 'legal.html'))).toContain('Last updated November 24, 2026. Effective December 31, 2026.')
     expect(SIGNUP_CONSENT_TEXT_VERSION).toBe('signup-checkbox-2026-10-05')
     expect(SIGNUP_CONSENT_SOURCE).toBe('romrx.io/app/signup')
     expect(REACCEPT_CONSENT_SOURCE).toBe('romrx.io/app/reaccept')

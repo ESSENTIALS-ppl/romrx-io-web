@@ -263,7 +263,7 @@ describe('Vera FIX 1: success wording per path', () => {
   })
 })
 
-describe('Unsubscribe confirm step (Grant Nov 30 2026, PROPOSED words)', () => {
+describe('Unsubscribe confirm step (Grant Nov 30 2026; button approved 3:36 PM ET, heading and updates line PROPOSED)', () => {
   it('opening a token link sends nothing and shows the heading and button', async () => {
     await mountOnly(`?t=${tok('all')}`)
     expect(fetchMock).not.toHaveBeenCalled()
