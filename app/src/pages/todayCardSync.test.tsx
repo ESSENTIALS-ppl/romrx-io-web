@@ -87,6 +87,16 @@ describe('Today card: one source of truth (bug 4)', () => {
     await act(async () => { d.circles()[1].click() }); await d.settle()
     expect(d.completed()).toBe(true); expect(store.protocol_sessions).toHaveLength(1)
   })
+  it('saving the day records the once-per-day session logged guard for this user and local date (persisted)', async () => {
+    const store = newStore()
+    const d = await device(store)
+    expect(localStorage.getItem(`romrx_session_logged:${USER}:2026-11-30`)).toBeNull()
+    await act(async () => { d.markBtn()!.click() }); await d.settle()
+    expect(localStorage.getItem(`romrx_session_logged:${USER}:2026-11-30`)).toBe('1')
+    await act(async () => { d.circles()[0].click() }); await d.settle() // uncheck: day un-done (kept)
+    expect(d.completed()).toBe(false)
+    expect(localStorage.getItem(`romrx_session_logged:${USER}:2026-11-30`)).toBe('1') // still logged today
+  })
   it('a day marked before this fix (day row only, no movement rows) shows every circle checked', async () => {
     const store = newStore()
     store.protocol_sessions.push({ id: 'old', user_id: USER, session_date: '2026-11-30', protocol_day: 'P2' })

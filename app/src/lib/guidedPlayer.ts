@@ -77,7 +77,7 @@ export function lowerSeconds(reps: string | null): number | null {
 // Nov 30 2026 (Jim iPhone 3:46 PM ET): the exercises table writes the unit and the side into the reps text
 // ("30 sec each side", "3 x 30 sec per leg (90 sec total)", "60-90 sec (30-45 sec each side if unilateral) daily").
 // The player reads seconds from the first "N sec" (lower end of a range) and plays Side 1 / Side 2 only when the
-// text says each/per side, leg or arm. "if unilateral" is a maybe, so it stays one block.
+// text says each side, per side or per leg (isEachSide). "if unilateral" is a maybe, so it stays one block.
 /** Seconds for a timed movement: the first "N sec" / "N-M sec" (lower number), else the bare lower number. */
 export function timedSeconds(reps: string | null): number | null {
   if (!reps) return null
@@ -89,13 +89,18 @@ export function timedSeconds(reps: string | null): number | null {
   return lowerSeconds(reps)
 }
 
+/** Text that means "do it on both sides": "each side" (Jim 4:00 PM ET), plus "per side" / "per leg" (Grant 4:21 PM ET). */
+export const EACH_SIDE_RE = /\b(?:each side|per side|per leg)\b/i
+/** "if unilateral" is a maybe (Child's Pose Lat Stretch), never a mark (Grant 4:21 PM ET: do NOT mark it). */
+export const MAYBE_SIDE_RE = /\bif unilateral\b/i
+
 /**
- * Each-side flag (Jim 4:00 PM ET Nov 30: mark a movement each-side ONLY when its existing protocol text says "each side").
- * Source: exercises.reps (the dose text) or exercises.coaching_cue. "each side if unilateral" is a maybe, not a mark.
- * "per side" / "per leg" are NOT marked under that rule (listed in the evidence for Grant's call).
+ * Each-side flag. Rule, not ids: a movement is each-side when its existing protocol text (exercises.reps, the dose
+ * text, or exercises.coaching_cue) says "each side", "per side" or "per leg", and that text does not say "if unilateral".
+ * Nov 30 2026: 36 Base movements by "each side" (Jim 4:00 PM ET) + 5 by "per side" / "per leg" (Grant 4:21 PM ET) = 41.
  */
 export function isEachSide(dose: string | null | undefined, cue?: string | null): boolean {
-  const says = (t: string | null | undefined) => !!t && /\beach side\b/i.test(t) && !/each side if unilateral/i.test(t)
+  const says = (t: string | null | undefined) => !!t && EACH_SIDE_RE.test(t) && !MAYBE_SIDE_RE.test(t)
   return says(dose) || says(cue)
 }
 

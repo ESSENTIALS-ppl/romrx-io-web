@@ -12,6 +12,7 @@
 //   - anonymous visitors get a stable anon_id in localStorage so pre-signup steps can be stitched
 //     to the account later by session_id
 import { supabase } from './supabase'
+import { claimSessionLogged } from './sessionLoggedOnce'
 
 const ANON_KEY = 'romrx.hq.anon_id'
 const SESSION_KEY = 'romrx.hq.session_id'
@@ -60,6 +61,8 @@ export function track(event: string, props: TrackProps = {}, sport?: string | nu
     void (async () => {
       const { data } = await supabase.auth.getSession()
       const userId = data.session?.user?.id ?? null
+      // Once per user per local day (Nov 30 2026); every other event passes.
+      if (!claimSessionLogged(event, userId, typeof clean.session_date === 'string' ? clean.session_date : null)) return
       const { error } = await supabase.from('product_events').insert({
         user_id: userId,
         anon_id: userId ? null : anonId(),

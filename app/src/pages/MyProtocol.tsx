@@ -20,6 +20,7 @@ import { WEEKLY_GOAL_COPY } from '../lib/weeklyGoal'
 import { GuidedPlayer } from '../components/GuidedPlayer'
 import { PLAYER_COPY } from '../lib/guidedPlayer'
 import { fetchDoneIds, insertDone, deleteDone, deleteDay, completionRows, checkedIds, allChecked, missingIds, uniqueIds } from '../lib/todayCompletions'
+import { markSessionLogged } from '../lib/sessionLoggedOnce'
 import { SoloChallenge } from '../components/SoloChallenge'
 import { QuickCheckBanner } from '../components/QuickCheckBanner'
 import { RombotCheckinCard } from '../components/RombotCheckin'
@@ -616,6 +617,7 @@ export function TodayCard({ ranked, rxLibrary, areaLibrary, assessedAt, userId, 
       protocol_day: protocolDay,
     }, { onConflict: 'user_id,session_date' }).then(({ error }) => {
       if (!error || error.code === '23505') { refreshCount(); refreshWeek1() } // 23505 = already logged today
+      if (!error || error.code === '23505') markSessionLogged(userId, todayIso) // once-per-day session logged guard (Nov 30 2026)
       if (isUnexpectedSaveError(error)) {
         // P1-05: the save did not land, so undo the optimistic "completed" (no stale tick until reload).
         setDbToday(false)
