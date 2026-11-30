@@ -11,7 +11,7 @@ interface ImportMetaEnv {
   readonly VITE_TERMS_REACCEPT_GATE?: string
   /** 'on' enables P1-26 offline cache / service worker (default off). Only the exact string on. */
   readonly VITE_P1_26_OFFLINE_CACHE?: string
-  /** 'staging-20261130-v2' = DRAFT PREVIEW ONLY: overlay the staged Base exercise directions in the browser (lib/exerciseSource.ts). */
+  /** 'staging-20261130-v3' = DRAFT PREVIEW ONLY: overlay the staged Base exercise directions in the browser (lib/exerciseSource.ts). */
   readonly VITE_DIRECTIONS_PREVIEW?: string
   /** 'exercises_base' = read the Base view (only after migration 20261130230000 is applied). Unset = public.exercises. */
   readonly VITE_EXERCISES_SOURCE?: string

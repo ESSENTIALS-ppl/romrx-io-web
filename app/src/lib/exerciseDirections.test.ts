@@ -6,7 +6,7 @@ import { parseDose, timedSeconds, isTimedHold, buildSteps, isEachSide } from './
 import { baseRows, withBaseCopy, EXERCISES_TABLE, DIRECTIONS_PREVIEW } from './exerciseSource'
 import { groupByJoint } from '../pages/MyProtocol'
 import live from './__fixtures__/baseLibrary-cues-20261130.json'
-import staging from '../data/base-directions-staging-20261130-v2.json'
+import staging from '../data/base-directions-staging-20261130-v3.json'
 
 type Row = { id: string; joint_key: string; exercise_type: string; name: string; sets: number | null; reps: string | null; coaching_cue: string | null; video_url: string | null; sports: string[] }
 const rows: Row[] = (live as Omit<Row, 'sports'>[]).map(r => ({ ...r, sports: ['bjj', 'general'] })) // live: every row is bjj + general
@@ -63,7 +63,7 @@ describe('preview overlay of the staged Base text (no DB writes)', () => {
   const before = groupByJoint(rows as never) as unknown as P
   const after = groupByJoint(baseRows(rows, true, true) as never) as unknown as P
   it('flag follows the build: unset = rows untouched; the draft build sets it; both read public.exercises', () => {
-    const on = import.meta.env.VITE_DIRECTIONS_PREVIEW === 'staging-20261130-v2'
+    const on = import.meta.env.VITE_DIRECTIONS_PREVIEW === 'staging-20261130-v3'
     expect(DIRECTIONS_PREVIEW).toBe(on)
     expect(EXERCISES_TABLE).toBe(import.meta.env.VITE_EXERCISES_SOURCE === 'exercises_base' && !on ? 'exercises_base' : 'exercises')
     if (on) expect(baseRows(rows, true).length).toBe(104)
@@ -90,6 +90,13 @@ describe('preview overlay of the staged Base text (no DB writes)', () => {
     const saved = baseRows(rows.filter(r => retiredShown.some(s => s.exercise_id === r.id)), false, true)
     expect(saved.length).toBe(retiredShown.length)
     for (const r of saved) expect(r.coaching_cue).toBe(byId.get(r.id)!.coaching_cue)
+  })
+  it('Hip IR 044c7c8f (Grant 5:37 PM ET): live wording word for word plus "Switch sides." as the last line; 41 each-side', () => {
+    const hip = shown(after).find(m => m.id.startsWith('044c7c8f'))!
+    const live = rows.find(r => r.id.startsWith('044c7c8f'))!
+    expect(hip.cue).toBe(`${live.coaching_cue}\nSwitch sides.`)
+    expect(hip.dose).toBe('10 reps each side')
+    expect(shown(after).filter(m => isEachSide(m.dose, m.cue)).length).toBe(41)
   })
   it('a row with no staged text keeps the shared text', () => {
     const plain = rows.find(r => !byId.has(r.id))!
