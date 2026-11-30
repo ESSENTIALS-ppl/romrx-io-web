@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { SHOW_MARKETING_TOGGLE } from '../lib/marketingToggle'
 
 // One-click marketing opt-out. Calls the `unsubscribe` edge function, which flips
@@ -7,11 +7,31 @@ import { SHOW_MARKETING_TOGGLE } from '../lib/marketingToggle'
 // click errored and nobody was actually opted out (Base audit 2026-09-15).
 const UNSUBSCRIBE_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/unsubscribe`
 
+// Confirm step (Grant, Nov 30 2026 3:26 PM ET): the page never unsubscribes on load, so a link scanner that opens the page
+// cannot opt anyone out. It posts only when the person taps the button. The one-click List-Unsubscribe header (POST to the
+// function) is unchanged. Words below are PROPOSED (Grant clears them).
+export const CONFIRM_HEADING = 'Unsubscribe from ROMRx emails?' // PROPOSED
+export const CONFIRM_BUTTON = 'Yes, unsubscribe' // PROPOSED
+export const UPDATES_SCOPE_LINE = 'This stops product update emails only. Your reminders keep going.' // PROPOSED
+
+/** Display only: reads the scope named inside a signed token WITHOUT verifying it (the server verifies). null if unreadable. */
+export function tokenScope(token: string | null): string | null {
+  if (!token) return null
+  try {
+    const part = token.split('.')[0]
+    const b64 = part.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((part.length + 3) % 4)
+    const p = JSON.parse(atob(b64)) as { s?: unknown }
+    return typeof p?.s === 'string' ? p.s : null
+  } catch { return null }
+}
+
 export function Unsubscribe() {
-  const [status, setStatus] = useState<'loading' | 'success' | 'error' | 'missing' | 'invalid'>('loading')
+  const [status, setStatus] = useState<'confirm' | 'loading' | 'success' | 'error' | 'missing' | 'invalid'>('confirm')
   const [email, setEmail] = useState<string | null>(null)
   // Vera FIX 1 (Nov 16): the marketing-only email sentence shows on the legacy ?email= path only, never after a token.
   const [viaToken, setViaToken] = useState(false)
+  const [scope, setScope] = useState<string | null>(null)
+  const pending = useRef<{ url: string; request: RequestInit } | null>(null)
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -26,7 +46,7 @@ export function Unsubscribe() {
     // ?email= works exactly as before. ?t= is the signed lifecycle-email token (unsubscribe v9):
     // the token goes in the query string and the body is the RFC 8058 one-click form body.
     // When both are present the token is used and the email is only shown.
-    if (token) setViaToken(true)
+    if (token) { setViaToken(true); setScope(tokenScope(token)) }
     let decoded = ''
     if (raw) {
       decoded = decodeURIComponent(raw).trim().toLowerCase()
@@ -51,8 +71,16 @@ export function Unsubscribe() {
           body: JSON.stringify({ email: decoded }),
         }
     const url = token ? `${UNSUBSCRIBE_URL}?t=${encodeURIComponent(token)}` : UNSUBSCRIBE_URL
+    // Nothing is sent here. The same request goes out only from confirm() below.
+    pending.current = { url, request }
+  }, [])
 
-    fetch(url, request)
+  const confirm = () => {
+    const p = pending.current
+    if (!p) return
+    pending.current = null
+    setStatus('loading')
+    fetch(p.url, p.request)
       .then(async (res) => {
         // Unsubscribe v9 (staged 9632328): 200 {ok:true} = done; 400 {ok:false,error:'invalid_token'} = bad link;
         // 503 {ok:false,error:'unavailable'} and anything else = error. Success needs BOTH a 2xx and body.ok === true.
@@ -69,7 +97,7 @@ export function Unsubscribe() {
         console.error('Unsubscribe error:', err)
         setStatus('error')
       })
-  }, [])
+  }
 
   return (
     <div style={styles.wrapper}>
@@ -80,6 +108,14 @@ export function Unsubscribe() {
           style={styles.logo}
           onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
         />
+
+        {status === 'confirm' && (
+          <>
+            <h1 style={styles.heading}>{CONFIRM_HEADING}</h1>
+            {scope === 'updates' && <p style={styles.body}>{UPDATES_SCOPE_LINE}</p>}
+            <button type="button" onClick={confirm} style={styles.button}>{CONFIRM_BUTTON}</button>
+          </>
+        )}
 
         {status === 'loading' && (
           <>
@@ -173,6 +209,16 @@ const styles: Record<string, React.CSSProperties> = {
     color: '#64748B',
     fontSize: '14px',
     lineHeight: 1.5,
+  },
+  button: {
+    backgroundColor: '#60A5FA',
+    color: '#0F172A',
+    border: 'none',
+    borderRadius: '10px',
+    padding: '12px 24px',
+    fontSize: '16px',
+    fontWeight: 700,
+    cursor: 'pointer',
   },
   link: {
     color: '#60A5FA',

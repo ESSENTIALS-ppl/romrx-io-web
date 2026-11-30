@@ -27,3 +27,11 @@ describe('Privacy: product update emails line', () => {
     expect(LINE.toLowerCase()).not.toContain('coach')
   })
 })
+
+describe('legal header date (Grant, Nov 30 2026 3:26 PM ET)', () => {
+  it('Last updated November 30, 2026, once; the old date is gone; effective date unchanged', () => {
+    const html = readFileSync(join(ROOT, 'legal.html'), 'utf8')
+    expect(html.split('Last updated November 30, 2026. Effective December 31, 2026.').length - 1).toBe(1)
+    expect(html).not.toContain('Last updated November 24, 2026')
+  })
+})

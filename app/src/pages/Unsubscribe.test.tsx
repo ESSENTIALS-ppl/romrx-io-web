@@ -7,7 +7,7 @@
 import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Unsubscribe } from './Unsubscribe'
+import { CONFIRM_BUTTON, CONFIRM_HEADING, tokenScope, Unsubscribe, UPDATES_SCOPE_LINE } from './Unsubscribe'
 
 ;(globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -21,7 +21,7 @@ const SECOND_SENTENCE = "Your email preferences have been updated. You may still
 const WITH_NAME_TEXT = "a@b.co has been removed from ROMRx marketing emails. Your email preferences have been updated. You may still receive account and billing notices."
 const EMAIL_LINE = "has been removed from ROMRx marketing emails."
 
-async function mount(search: string) {
+async function mountOnly(search: string) {
   window.history.pushState({}, '', `/app/unsubscribe${search}`)
   host = document.createElement('div')
   document.body.appendChild(host)
@@ -29,6 +29,18 @@ async function mount(search: string) {
   await act(async () => { root.render(createElement(Unsubscribe)) })
   await act(async () => { await Promise.resolve() })
 }
+/** Nov 30 2026 confirm step: opening the page sends nothing; the existing cases then tap "Yes, unsubscribe". */
+async function mount(search: string) {
+  await mountOnly(search)
+  expect(fetchMock).not.toHaveBeenCalled()
+  const btn = host.querySelector('button')
+  if (btn) {
+    await act(async () => { btn.click() })
+    await act(async () => { await Promise.resolve() })
+    await act(async () => { await Promise.resolve() })
+  }
+}
+const tok = (s: string) => `${btoa(JSON.stringify({ u: '00000000-0000-4000-8000-000000000000', s })).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}.sig`
 
 beforeEach(() => {
   flag.on = false
@@ -248,5 +260,62 @@ describe('Vera FIX 1: success wording per path', () => {
     expect(host.querySelector('h1')!.textContent).toBe("You're unsubscribed.")
     expect(host.querySelectorAll('p')[0].textContent!.replace(/\s+/g, ' ').trim()).toBe("Your email preferences have been updated. You may still receive account and billing notices.")
     expect(host.textContent).not.toContain(EMAIL_LINE)
+  })
+})
+
+describe('Unsubscribe confirm step (Grant Nov 30 2026, PROPOSED words)', () => {
+  it('opening a token link sends nothing and shows the heading and button', async () => {
+    await mountOnly(`?t=${tok('all')}`)
+    expect(fetchMock).not.toHaveBeenCalled()
+    expect(host.querySelector('h1')!.textContent).toBe(CONFIRM_HEADING)
+    expect(host.querySelector('button')!.textContent).toBe(CONFIRM_BUTTON)
+    expect(CONFIRM_HEADING).toBe('Unsubscribe from ROMRx emails?')
+    expect(CONFIRM_BUTTON).toBe('Yes, unsubscribe')
+    expect(host.textContent).not.toContain(UPDATES_SCOPE_LINE)
+  })
+  it('opening an ?email= link sends nothing either', async () => {
+    await mountOnly('?email=a%40b.co')
+    expect(fetchMock).not.toHaveBeenCalled()
+    expect(host.querySelector('button')).not.toBeNull()
+  })
+  it('updates scope shows the updates-only line; tapping posts once and shows the existing success message', async () => {
+    await mountOnly(`?t=${tok('updates')}`)
+    expect(UPDATES_SCOPE_LINE).toBe('This stops product update emails only. Your reminders keep going.')
+    expect(host.textContent).toContain(UPDATES_SCOPE_LINE)
+    await act(async () => { host.querySelector('button')!.click() })
+    await act(async () => { await Promise.resolve() }); await act(async () => { await Promise.resolve() })
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(fetchMock.mock.calls[0][1].body).toBe('List-Unsubscribe=One-Click')
+    expect(host.querySelector('h1')!.textContent).toBe("You're unsubscribed.")
+    expect(host.textContent).toContain(SECOND_SENTENCE)
+  })
+  it('every existing scope: same one request after the tap, no updates line', async () => {
+    for (const s of ['retest', 'protocol', 'digest', 'all', 'check7', 'check14', 'lapsed']) {
+      fetchMock.mockClear()
+      await mountOnly(`?t=${tok(s)}`)
+      expect(fetchMock).not.toHaveBeenCalled()
+      expect(host.textContent).not.toContain(UPDATES_SCOPE_LINE)
+      await act(async () => { host.querySelector('button')!.click() })
+      await act(async () => { await Promise.resolve() }); await act(async () => { await Promise.resolve() })
+      expect(fetchMock).toHaveBeenCalledTimes(1)
+      expect(String(fetchMock.mock.calls[0][0])).toContain(`?t=${encodeURIComponent(tok(s))}`)
+      act(() => root.unmount()); host.remove()
+    }
+    await mountOnly('')
+  })
+  it('a double tap sends only one request', async () => {
+    fetchMock.mockReturnValue(new Promise(() => {}))
+    await mountOnly(`?t=${tok('updates')}`)
+    const b = host.querySelector('button')!
+    await act(async () => { b.click(); b.click() })
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+  it('tokenScope reads the scope for display and returns null for junk', () => {
+    expect(tokenScope(tok('updates'))).toBe('updates')
+    expect(tokenScope('not-a-token')).toBeNull()
+    expect(tokenScope(null)).toBeNull()
+  })
+  it('no em or en dashes in the proposed words', () => {
+    expect(/[\u2013\u2014]/.test(CONFIRM_HEADING + CONFIRM_BUTTON + UPDATES_SCOPE_LINE)).toBe(false)
   })
 })
