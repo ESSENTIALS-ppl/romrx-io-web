@@ -12,7 +12,7 @@ const UNSUBSCRIBE_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/unsub
 // function) is unchanged. Button words approved by Grant (Nov 30 2026 3:36 PM ET); the heading and updates line are still PROPOSED.
 export const CONFIRM_HEADING = 'Unsubscribe from ROMRx emails?' // PROPOSED
 export const CONFIRM_BUTTON = 'Yes, unsubscribe' // approved, Grant Nov 30 3:36 PM ET
-export const UPDATES_SCOPE_LINE = 'This stops product update emails only. Your reminders keep going.' // PROPOSED
+export const UPDATES_SCOPE_LINE = 'This stops product update emails only. Your reminder settings stay the same.' // PROPOSED
 
 /** Display only: reads the scope named inside a signed token WITHOUT verifying it (the server verifies). null if unreadable. */
 export function tokenScope(token: string | null): string | null {

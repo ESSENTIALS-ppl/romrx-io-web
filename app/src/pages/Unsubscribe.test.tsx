@@ -280,7 +280,7 @@ describe('Unsubscribe confirm step (Grant Nov 30 2026; button approved 3:36 PM E
   })
   it('updates scope shows the updates-only line; tapping posts once and shows the existing success message', async () => {
     await mountOnly(`?t=${tok('updates')}`)
-    expect(UPDATES_SCOPE_LINE).toBe('This stops product update emails only. Your reminders keep going.')
+    expect(UPDATES_SCOPE_LINE).toBe('This stops product update emails only. Your reminder settings stay the same.')
     expect(host.textContent).toContain(UPDATES_SCOPE_LINE)
     await act(async () => { host.querySelector('button')!.click() })
     await act(async () => { await Promise.resolve() }); await act(async () => { await Promise.resolve() })
