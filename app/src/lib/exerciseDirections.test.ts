@@ -6,14 +6,14 @@ import { parseDose, timedSeconds, isTimedHold, buildSteps, isEachSide } from './
 import { baseRows, withBaseCopy, EXERCISES_TABLE, DIRECTIONS_PREVIEW } from './exerciseSource'
 import { groupByJoint } from '../pages/MyProtocol'
 import live from './__fixtures__/baseLibrary-cues-20261130.json'
-import staging from '../data/base-directions-staging-20261130-v4.json'
+import staging from '../data/base-directions-staging-20261130-v5.json'
 
 type Row = { id: string; joint_key: string; exercise_type: string; name: string; sets: number | null; reps: string | null; coaching_cue: string | null; video_url: string | null; sports: string[] }
 const rows: Row[] = (live as Omit<Row, 'sports'>[]).map(r => ({ ...r, sports: ['bjj', 'general'] })) // live: every row is bjj + general
 type Rx = { id: string; name: string; dose: string; cue: string }
 type P = Record<string, { exercises: Rx[]; stretches: Rx[]; foam: Rx[] }>
 const shown = (lib: P) => Object.entries(lib).flatMap(([j, p]) => ([['exercise', p.exercises], ['stretch', p.stretches], ['foam', p.foam]] as const).flatMap(([slot, l]) => l.map(m => ({ j, slot, ...m }))))
-const S = (staging as { rows: Array<{ exercise_id: string; text_override: boolean; in_base_library: boolean; coaching_cue: string | null; sets: number | null; reps: string | null }> }).rows
+const S = (staging as { rows: Array<{ exercise_id: string; text_override: boolean; in_base_library: boolean; removed_from_base?: boolean; coaching_cue: string | null; sets: number | null; reps: string | null }> }).rows
 const byId = new Map(S.map(r => [r.exercise_id, r]))
 
 describe('player: sets range plays the lower number (Grant 5:09 PM ET)', () => {
@@ -63,16 +63,22 @@ describe('preview overlay of the staged Base text (no DB writes)', () => {
   const before = groupByJoint(rows as never) as unknown as P
   const after = groupByJoint(baseRows(rows, true, true) as never) as unknown as P
   it('flag follows the build: unset = rows untouched; the draft build sets it; both read public.exercises', () => {
-    const on = import.meta.env.VITE_DIRECTIONS_PREVIEW === 'staging-20261130-v4'
+    const on = import.meta.env.VITE_DIRECTIONS_PREVIEW === 'staging-20261130-v5'
     expect(DIRECTIONS_PREVIEW).toBe(on)
     expect(EXERCISES_TABLE).toBe(import.meta.env.VITE_EXERCISES_SOURCE === 'exercises_base' && !on ? 'exercises_base' : 'exercises')
-    if (on) expect(baseRows(rows, true).length).toBe(104)
+    if (on) expect(baseRows(rows, true).length).toBe(96)
     else expect(baseRows(rows, true)).toBe(rows)
   })
-  it('0 swaps: the same 76 shown ids, now with the Base text', () => {
+  it('0 swaps: 76 shown before, 68 after = the 76 minus exactly the 8 low back moves (Jim #3), now with the Base text', () => {
     const b = shown(before), a = shown(after)
     expect(b.length).toBe(76)
-    expect(a.map(x => x.id).sort()).toEqual(b.map(x => x.id).sort())
+    expect(a.length).toBe(68)
+    const gone = b.filter(x => !a.some(y => y.id === x.id))
+    expect(gone.length).toBe(8)
+    expect(gone.every(x => /^lumbar_/.test(x.j))).toBe(true)
+    expect(a.some(x => /^lumbar_/.test(x.j))).toBe(false)
+    expect(a.map(x => x.id).sort()).toEqual(b.filter(x => !gone.includes(x)).map(x => x.id).sort())
+    expect(a.some(x => x.name === 'Supine Knee-to-Chest Stretch')).toBe(true)
     for (const m of a) {
       const s = byId.get(m.id)!
       expect(s.text_override, m.name).toBe(true)
@@ -80,9 +86,9 @@ describe('preview overlay of the staged Base text (no DB writes)', () => {
       expect(m.dose, m.name).toBe(s.sets && s.reps ? `${s.sets} sets x ${s.reps}` : (s.reps ?? ''))
     }
   })
-  it('the 45 retired twins drop out of the library read; no name is listed twice in any joint', () => {
+  it('the 45 retired twins and the 8 removed low back rows drop out of the library read; no name is listed twice in any joint', () => {
     const lib = baseRows(rows, true, true)
-    expect(lib.length).toBe(104)
+    expect(lib.length).toBe(96)
     for (const p of Object.values(after)) for (const l of [p.exercises, p.stretches, p.foam]) expect(new Set(l.map(x => x.name)).size).toBe(l.length)
   })
   it('saved-protocol read keeps retired rows (4 are shown that way) with their Base text', () => {
@@ -98,13 +104,14 @@ describe('preview overlay of the staged Base text (no DB writes)', () => {
     expect(hip.dose).toBe('10 reps each side')
     expect(shown(after).filter(m => isEachSide(m.dose, m.cue)).length).toBe(41)
   })
-  it('v4 (Jim 6:01 PM ET): McKenzie reads exactly "10 reps" and plays 1 set of 10 reps; Hip IR twin line matches the app (Base only)', () => {
-    const mck = shown(after).find(m => m.id.startsWith('3619e4fa'))!
-    expect(mck.dose).toBe('10 reps')
-    const st = buildSteps([{ id: mck.id, name: mck.name, dose: mck.dose, slot: mck.slot, cue: mck.cue }])
-    expect(st.length).toBe(1)
-    expect(st[0].reps).toBe('10 reps')
-    expect(byId.get(S.find(r => r.exercise_id.startsWith('6935f410'))!.exercise_id)!.reps).toBe('10 reps')
+  it('v5 (Jim #3, 5:13 PM CT): the 14 low back rows are gone from every Base read, saved protocols included; Hip IR twin line (Jim #4) kept', () => {
+    const removed = S.filter(r => r.removed_from_base)
+    expect(removed.length).toBe(14)
+    const ids = new Set(removed.map(r => r.exercise_id))
+    expect(baseRows(rows, true, true).some(r => ids.has(r.id))).toBe(false)
+    expect(baseRows(rows.filter(r => ids.has(r.id)), false, true)).toEqual([])
+    expect(baseRows(rows, true, true).some(r => /^lumbar_/.test(r.joint_key))).toBe(false)
+    expect(removed.every(r => !r.text_override && r.coaching_cue === null && r.reps === null)).toBe(true)
     const tw = S.find(r => r.exercise_id.startsWith('e084514e'))!
     expect(tw.in_base_library).toBe(false)
     expect(tw.coaching_cue).toBe('Band at ankle anchored to side. On hands and knees. Turn your foot out against the band so your hip turns in. Let band assist return.')
@@ -123,7 +130,7 @@ describe('preview overlay of the staged Base text (no DB writes)', () => {
       expect(steps.some(s => s.side !== null), m.name).toBe(isEachSide(m.dose, m.cue))
       report.push(`${m.name}|${m.dose}|sets ${steps[steps.length - 1].set}|${timed ? steps[0].seconds + 's' : 'reps'}|${steps.some(s => s.side) ? 'sides' : '-'}`)
     }
-    expect(report.length).toBe(76)
+    expect(report.length).toBe(68)
     expect(shown(after).filter(m => m.dose === '').length).toBe(0) // Quinn b: Cat-Cow and Jefferson Curl now have a dose
   })
 })
