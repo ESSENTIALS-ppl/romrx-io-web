@@ -7,7 +7,7 @@
 import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { CONFIRM_BUTTON, CONFIRM_HEADING, tokenScope, Unsubscribe, UPDATES_SCOPE_LINE } from './Unsubscribe'
+import { CONFIRM_BUTTON, CONFIRM_HEADING, SETTINGS_URL, tokenScope, Unsubscribe, UPDATES_SCOPE_LINE } from './Unsubscribe'
 
 ;(globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -317,5 +317,26 @@ describe('Unsubscribe confirm step (Grant Nov 30 2026; button approved 3:36 PM E
   })
   it('no em or en dashes in the proposed words', () => {
     expect(/[\u2013\u2014]/.test(CONFIRM_HEADING + CONFIRM_BUTTON + UPDATES_SCOPE_LINE)).toBe(false)
+  })
+})
+
+describe('Unsubscribe confirm step: settings line (Grant Nov 30 2026 3:48 PM ET, approved)', () => {
+  it('shows "Want to change reminders instead? Open Settings" for every scope and the ?email= path; the link opens Settings and sends nothing', async () => {
+    for (const q of ['retest', 'protocol', 'digest', 'all', 'check7', 'check14', 'lapsed', 'updates'].map((s) => `?t=${tok(s)}`).concat(['?email=a%40b.co'])) {
+      await mountOnly(q)
+      const p = Array.from(host.querySelectorAll('p')).find((e) => e.textContent!.startsWith('Want to change'))!
+      expect(p.textContent).toBe('Want to change reminders instead? Open Settings')
+      const a = p.querySelector('a')!
+      expect(a.textContent).toBe('Open Settings')
+      expect(a.getAttribute('href')).toBe('https://romrx.io/app/dashboard/settings')
+      expect(SETTINGS_URL).toBe('https://romrx.io/app/dashboard/settings')
+      expect(fetchMock).not.toHaveBeenCalled()
+      act(() => root.unmount()); host.remove()
+    }
+    await mountOnly('')
+  })
+  it('the settings line is not shown after the unsubscribe is done', async () => {
+    await mount(`?t=${tok('updates')}`)
+    expect(host.textContent).not.toContain('Want to change reminders instead?')
   })
 })

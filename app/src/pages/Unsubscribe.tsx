@@ -12,6 +12,10 @@ const UNSUBSCRIBE_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/unsub
 // function) is unchanged. Button words approved by Grant (Nov 30 2026 3:36 PM ET); the heading and updates line are still PROPOSED.
 export const CONFIRM_HEADING = 'Unsubscribe from ROMRx emails?' // PROPOSED
 export const CONFIRM_BUTTON = 'Yes, unsubscribe' // approved, Grant Nov 30 3:36 PM ET
+/** Approved wording (Grant, Nov 30 2026 3:48 PM ET). Shown on the confirm step for every scope. */
+export const SETTINGS_LINE_BEFORE = 'Want to change reminders instead? '
+export const SETTINGS_LINK_TEXT = 'Open Settings'
+export const SETTINGS_URL = 'https://romrx.io/app/dashboard/settings'
 export const UPDATES_SCOPE_LINE = 'This stops product update emails only. Your reminder settings stay the same.' // PROPOSED
 
 /** Display only: reads the scope named inside a signed token WITHOUT verifying it (the server verifies). null if unreadable. */
@@ -114,6 +118,9 @@ export function Unsubscribe() {
             <h1 style={styles.heading}>{CONFIRM_HEADING}</h1>
             {scope === 'updates' && <p style={styles.body}>{UPDATES_SCOPE_LINE}</p>}
             <button type="button" onClick={confirm} style={styles.button}>{CONFIRM_BUTTON}</button>
+            <p style={{ ...styles.note, marginTop: '24px' }}>
+              {SETTINGS_LINE_BEFORE}<a href={SETTINGS_URL} style={styles.link}>{SETTINGS_LINK_TEXT}</a>
+            </p>
           </>
         )}
 
