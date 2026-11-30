@@ -19,6 +19,7 @@ import { WeeklyGoal } from '../components/WeeklyGoal'
 import { WEEKLY_GOAL_COPY } from '../lib/weeklyGoal'
 import { GuidedPlayer } from '../components/GuidedPlayer'
 import { PLAYER_COPY } from '../lib/guidedPlayer'
+import { fetchDoneIds, insertDone, deleteDone, deleteDay, completionRows, checkedIds, allChecked, missingIds, uniqueIds } from '../lib/todayCompletions'
 import { SoloChallenge } from '../components/SoloChallenge'
 import { QuickCheckBanner } from '../components/QuickCheckBanner'
 import { RombotCheckinCard } from '../components/RombotCheckin'
@@ -393,9 +394,9 @@ function WhyStatement({ heading, body }: { heading: string; body: string }) {
 }
 
 // ---- Today movement card ---------------------------------------------------
-function TodayMovementCard({ rx, index }: { rx: Rx; index: number }) {
+// Nov 30 2026: the circle is controlled by TodayCard (one source of truth with the player and Mark Today Complete).
+function TodayMovementCard({ rx, index, checked, onToggle }: { rx: Rx; index: number; checked: boolean; onToggle: () => void }) {
   const [open, setOpen] = useState(false)
-  const [checked, setChecked] = useState(false)
   const labels = ['Movement 1', 'Movement 2', 'Movement 3']
 
   return (
@@ -405,7 +406,10 @@ function TodayMovementCard({ rx, index }: { rx: Rx; index: number }) {
     )}>
       <div className="flex items-start gap-3 px-3.5 py-3">
         <button
-          onClick={() => setChecked(c => !c)}
+          onClick={onToggle}
+          aria-pressed={checked}
+          aria-label={rx.name}
+          data-testid="movement-check"
           className="mt-0.5 shrink-0 text-cobalt hover:scale-110 transition-transform"
         >
           {checked
@@ -475,7 +479,7 @@ interface TodayCardProps {
   userId: string
   assessmentId?: string | null
 }
-function TodayCard({ ranked, rxLibrary, areaLibrary, assessedAt, userId, assessmentId }: TodayCardProps) {
+export function TodayCard({ ranked, rxLibrary, areaLibrary, assessedAt, userId, assessmentId }: TodayCardProps) {
   const todayDow = new Date().getDay()
   const todayPriorityIndex = ROTATION[todayDow]
   const todayPriority = ranked[Math.min(todayPriorityIndex, ranked.length - 1)]
@@ -567,17 +571,35 @@ function TodayCard({ ranked, rxLibrary, areaLibrary, assessedAt, userId, assessm
     return () => { document.removeEventListener('visibilitychange', check); window.removeEventListener('focus', check) }
   }, [])
 
-  const completedToday = isCompletedToday(dbToday, log.sessions, todayIso)
+  // Nov 30 2026: today's movement checkmarks come from protocol_completions (lib/todayCompletions.ts).
+  const [doneIds, setDoneIds] = useState<Set<string>>(() => new Set())
+  const loadDone = useCallback(() => {
+    if (!userId) return
+    const day = localDateIso()
+    fetchDoneIds(supabase, userId, day).then((ids) => { if (ids) setDoneIds(ids) })
+    supabase.from('protocol_sessions').select('session_date').eq('user_id', userId).eq('session_date', day).limit(1)
+      .then(({ data, error }) => { if (!error && data) setDbToday(data.length > 0) })
+  }, [userId])
+  useEffect(() => { loadDone() }, [loadDone, todayIso])
+  // Another device may have checked movements: re-read when the tab comes back.
+  useEffect(() => {
+    const onVis = () => { if (document.visibilityState === 'visible') loadDone() }
+    document.addEventListener('visibilitychange', onVis)
+    return () => document.removeEventListener('visibilitychange', onVis)
+  }, [loadDone])
 
-  const handleMarkComplete = useCallback(() => {
+  const todayJoint = todayPriority?.def.key ?? todayPriority?.def.rxKey ?? null
+  const currentMovementIds = useCallback((): string[] => {
+    const rxToday = todayPriority ? rxLibrary[todayPriority.def.rxKey] : null
+    const rxAreaToday = todayPriority ? areaLibrary?.[todayPriority.def.rxKey] ?? null : null
+    return uniqueIds(pickMovements<Rx>(rxToday, sessionLength, rxAreaToday).map(m => m.id)) // P1-19: the chosen length
+  }, [todayPriority, rxLibrary, areaLibrary, sessionLength])
+
+  /** Write the day (protocol_sessions). Same P1-05 logic as before. */
+  const writeDay = useCallback(() => {
     const todayIso = localDateIso() // P1-05: local calendar day, not the UTC day
     setTodayIso(todayIso)
     const protocolDay = `P${todayPriorityIndex + 1}`
-    // P1-22: write protocol_completions (one row per Today-card movement).
-    const joint = todayPriority?.def.key ?? todayPriority?.def.rxKey ?? null
-    const rxToday = todayPriority ? rxLibrary[todayPriority.def.rxKey] : null
-    const rxAreaToday = todayPriority ? areaLibrary?.[todayPriority.def.rxKey] ?? null : null
-    const movements: Rx[] = pickMovements<Rx>(rxToday, sessionLength, rxAreaToday) // P1-19: the movements of the chosen length (standard = the 3 as before)
     const hadTodayCached = log.sessions.includes(todayIso) // was already saved before this tap
     setLog(prev => {
       const sessions = prev.sessions.includes(todayIso)
@@ -592,7 +614,7 @@ function TodayCard({ ranked, rxLibrary, areaLibrary, assessedAt, userId, assessm
       user_id: userId,
       session_date: todayIso,
       protocol_day: protocolDay,
-    }, { onConflict: 'user_id,session_date' }).then(async ({ error }) => {
+    }, { onConflict: 'user_id,session_date' }).then(({ error }) => {
       if (!error || error.code === '23505') { refreshCount(); refreshWeek1() } // 23505 = already logged today
       if (isUnexpectedSaveError(error)) {
         // P1-05: the save did not land, so undo the optimistic "completed" (no stale tick until reload).
@@ -605,24 +627,57 @@ function TodayCard({ ranked, rxLibrary, areaLibrary, assessedAt, userId, assessm
           })
         }
       }
-      // P1-22: completions only after a session write that succeeded (as in 41b947e7).
-      if (error) return
-      // Completions are best-effort: a failure must not undo the session log.
-      try {
-        const rows = (movements.length ? movements : [null]).map((m) => ({
-          user_id: userId,
-          assessment_id: assessmentId ?? null,
-          exercise_id: m?.id ?? null,
-          joint,
-          completed_at: new Date().toISOString(),
-        }))
-        const { error: cErr } = await supabase.from('protocol_completions').insert(rows)
-        if (cErr) console.error('protocol_completions insert failed:', cErr.message)
-      } catch (e) {
-        console.error('protocol_completions insert threw:', e)
-      }
     })
-  }, [storageKey, userId, todayPriorityIndex, refreshCount, refreshWeek1, assessmentId, todayPriority, rxLibrary, areaLibrary, log.sessions, sessionLength])
+  }, [storageKey, userId, todayPriorityIndex, refreshCount, refreshWeek1, log.sessions])
+
+  /** Check movements off (rows only for ones not yet written today). */
+  const writeMovements = useCallback(async (ids: string[]) => {
+    const add = missingIds(ids, doneIds)
+    if (add.length === 0) return true
+    setDoneIds(prev => new Set([...prev, ...add]))
+    const ok = await insertDone(supabase, completionRows(userId, assessmentId, todayJoint, add))
+    if (!ok) setDoneIds(prev => { const n = new Set(prev); add.forEach(id => n.delete(id)); return n })
+    return ok
+  }, [doneIds, userId, assessmentId, todayJoint])
+
+  // Mark Today Complete: every movement checked, then the day. (P1-22's per-movement rows are now written first, so
+  // the zz_pc_protocol_session fallback trigger sees them and adds no day-only row.)
+  const handleMarkComplete = useCallback(() => {
+    const ids = currentMovementIds()
+    // Movement rows first (circles check at once, optimistic), then the day, even if a movement row failed.
+    void writeMovements(ids).finally(writeDay)
+  }, [currentMovementIds, writeMovements, writeDay])
+
+  const completedToday = isCompletedToday(dbToday, log.sessions, todayIso)
+
+  /** Check one movement; the day is written once every movement is checked. */
+  const checkMovement = useCallback((id: string) => {
+    const ids = currentMovementIds()
+    if (completedToday || doneIds.has(id)) return
+    const last = allChecked(ids, new Set([...doneIds, id]), false)
+    void writeMovements([id]).finally(() => { if (last) writeDay() })
+  }, [currentMovementIds, completedToday, doneIds, writeMovements, writeDay])
+
+  /** Uncheck one movement; a done day is un-done, and the other movements keep their checks. */
+  const uncheckMovement = useCallback(async (id: string) => {
+    const day = localDateIso()
+    const ids = currentMovementIds()
+    if (completedToday) {
+      const keep = ids.filter(x => x !== id)
+      await writeMovements(keep)
+      setDbToday(false)
+      setLog(prev => {
+        const next: SessionLog = { ...prev, sessions: withoutDay(prev.sessions, day) }
+        try { localStorage.setItem(storageKey, JSON.stringify(next)) } catch { /* ignore */ }
+        return next
+      })
+      const ok = await deleteDay(supabase, userId, day)
+      if (ok) { refreshCount(); refreshWeek1() } else setDbToday(true)
+    }
+    setDoneIds(prev => { const n = new Set(prev); n.delete(id); return n })
+    const ok = await deleteDone(supabase, userId, id, day)
+    if (!ok) loadDone()
+  }, [currentMovementIds, completedToday, writeMovements, storageKey, userId, refreshCount, refreshWeek1, loadDone])
 
   const week1 = week1Window(week1StartFrom(assessedAt))
   const showWeek1 = isInWeek1(week1LocalDate(), week1) // P1-04: the user's local day
@@ -645,11 +700,12 @@ function TodayCard({ ranked, rxLibrary, areaLibrary, assessedAt, userId, assessm
   // P1-20 + P1-19: the player plays the movements of the chosen session length, each with its slot (timed vs reps).
   // With 2 rounds the player plays the same set twice (same names and doses).
   const playerMovements = useMemo(() => {
-    // Nov 30 2026: sides come from the dose or approved cue text ("each side"); id and cue ride along.
+    // Nov 30 2026: id (to check the movement off), the approved cue and the clip ride along; sides come from the dose.
     const one = pickWithSlots<Rx>(rx, sessionLength, rxArea).map(({ item, slot }) => ({ id: item.id, name: item.name, dose: item.dose, slot, cue: item.cue, videoUrl: item.video_url }))
     return planSession<Rx>(rx, sessionLength, rxArea).rounds === 2 ? [...one, ...one] : one
   }, [rx, rxArea, sessionLength])
   const [playerOpen, setPlayerOpen] = useState(false)
+  const checkedNow = checkedIds(todayMovements.map(m => m.id), doneIds, completedToday)
 
   return (
     <div className="rounded-card border-2 border-cobalt bg-white shadow-md overflow-hidden">
@@ -741,7 +797,8 @@ function TodayCard({ ranked, rxLibrary, areaLibrary, assessedAt, userId, assessm
             )}
           </div>
           {todayMovements.map((m, i) => (
-            <TodayMovementCard key={m.id} rx={m} index={i} />
+            <TodayMovementCard key={m.id} rx={m} index={i} checked={checkedNow.has(m.id)}
+              onToggle={() => { if (checkedNow.has(m.id)) void uncheckMovement(m.id); else checkMovement(m.id) }} />
           ))}
         </div>
       )}
@@ -754,7 +811,7 @@ function TodayCard({ ranked, rxLibrary, areaLibrary, assessedAt, userId, assessm
         </div>
       )}
       {PLAYER_COPY && playerOpen && (
-        <GuidedPlayer copy={PLAYER_COPY} movements={playerMovements} completedToday={completedToday} onMarkComplete={handleMarkComplete} onClose={() => setPlayerOpen(false)} />
+        <GuidedPlayer copy={PLAYER_COPY} movements={playerMovements} completedToday={completedToday} onMarkComplete={handleMarkComplete} onMovementDone={checkMovement} onClose={() => setPlayerOpen(false)} />
       )}
 
       <div className="px-5 pb-5">

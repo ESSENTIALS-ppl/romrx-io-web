@@ -1,55 +1,74 @@
 // P1-20: full-screen guided follow-along for today's movements. Only mounted when PLAYER_COPY has words.
-// Nov 30 2026 (Jim iPhone 3:46 PM ET, bug 2): the timer counts down to 0:00 and stops (never restarts itself);
-// each-side movements show Switch sides and run side 2; then Done, then the next set or movement, stopped.
+// Nov 30 2026 (Jim iPhone 3:46 PM ET): how-to under the name (the movement's own approved cue, tap to expand, clip if
+// any); the timer counts down to 0:00 and stops (never restarts itself); each-side holds show Switch sides and run
+// side 2; start tone, 3-2-1 beeps, end tone and vibration where supported, with a saved mute toggle; finishing a
+// movement checks it off on the Today card (same records, lib/todayCompletions.ts).
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { X, CheckCircle2 } from 'lucide-react'
+import { X, ChevronDown, ChevronUp, Volume2, VolumeX, CheckCircle2 } from 'lucide-react'
 import { track } from '../lib/track'
 import { STOP_LINE } from '../lib/stopLine'
 import {
   type PlayerCopy, type PlayerStep, type PlayerMovement, buildSteps, isSwitchSides, nextUpName, formatClock,
-  onTimerEnd, COUNTDOWN_BEEPS, SWITCH_PAUSE_MS, DONE_HOLD_MS, PLAYER_EXTRA_COPY,
+  onTimerEnd, lastStepById, COUNTDOWN_BEEPS, SWITCH_PAUSE_MS, DONE_HOLD_MS, PLAYER_EXTRA_COPY,
 } from '../lib/guidedPlayer'
+import { playerCue, readPlayerMuted, writePlayerMuted, unlockPlayerAudio, type PlayerCue } from '../lib/playerSound'
 
 type Phase = 'ready' | 'running' | 'paused' | 'switch' | 'done'
 
-export function GuidedPlayer({ copy, movements, completedToday, onMarkComplete, onClose, extra = PLAYER_EXTRA_COPY }: {
+const isClipFile = (url: string) => /\.(mp4|mov|m4v|webm)(\?|#|$)/i.test(url)
+
+export function GuidedPlayer({ copy, movements, completedToday, onMarkComplete, onMovementDone, onClose, extra = PLAYER_EXTRA_COPY }: {
   copy: PlayerCopy
   movements: PlayerMovement[]
   completedToday: boolean
   onMarkComplete: () => void
+  /** Called with exercises.id once the player passes that movement's last step. */
+  onMovementDone?: (id: string) => void
   onClose: () => void
   extra?: typeof PLAYER_EXTRA_COPY
 }) {
   const steps = useMemo<PlayerStep[]>(() => buildSteps(movements), [movements])
+  const lastStep = useMemo(() => lastStepById(steps, movements), [steps, movements])
   const [i, setI] = useState(0)
   const [left, setLeft] = useState<number | null>(steps[0]?.seconds ?? null)
   const [phase, setPhase] = useState<Phase>('ready')
   const [cue, setCue] = useState(false)
+  const [howToOpen, setHowToOpen] = useState(false)
+  const [muted, setMuted] = useState<boolean>(() => readPlayerMuted())
   const done = i >= steps.length
   const step = steps[i]
+  const movement = step ? movements[step.movementIndex] : undefined
 
   const endAt = useRef<number | null>(null)
   const pending = useRef<number | null>(null)
   const lastBeep = useRef<number | null>(null)
-  // Bug 3 (sounds) lands in the next commit; this commit is the timer and sides only.
-  const sound = useCallback((_k: 'start' | 'tick' | 'end') => {}, [])
+  const mutedRef = useRef(muted)
+  mutedRef.current = muted
+  const sound = useCallback((k: PlayerCue) => { playerCue(k, mutedRef.current) }, [])
 
   useEffect(() => { track('player_opened', { steps: steps.length }) }, [steps.length])
   useEffect(() => () => { if (pending.current) window.clearTimeout(pending.current) }, [])
 
   const clearPending = () => { if (pending.current) { window.clearTimeout(pending.current); pending.current = null } }
 
+  /** Leaving step `from` forward: check the movement off if that was its last step. */
+  const passed = useCallback((from: number) => {
+    const id = lastStep.get(from)
+    if (id && onMovementDone) onMovementDone(id)
+  }, [lastStep, onMovementDone])
 
   /** Move to step n, stopped (a timer only starts on Start, or on its own for side 2). */
-  const moveTo = useCallback((n: number, _from: number) => {
+  const moveTo = useCallback((n: number, from: number) => {
     const next = Math.max(0, Math.min(steps.length, n))
+    if (next > from) for (let k = from; k < next; k++) passed(k)
     setI(next)
     setLeft(steps[next]?.seconds ?? null)
     setPhase('ready')
     endAt.current = null
     lastBeep.current = null
+    setHowToOpen(false)
     if (next >= steps.length) track('player_finished', { steps: steps.length })
-  }, [steps])
+  }, [steps, passed])
 
   const go = (n: number) => {
     clearPending()
@@ -69,6 +88,7 @@ export function GuidedPlayer({ copy, movements, completedToday, onMarkComplete, 
   }, [sound])
 
   const onStartTap = () => {
+    unlockPlayerAudio() // iOS: inside the tap, before anything async
     if (!step || step.seconds == null) return
     if (phase === 'running') {
       setPhase('paused')
@@ -120,12 +140,24 @@ export function GuidedPlayer({ copy, movements, completedToday, onMarkComplete, 
     return () => window.clearInterval(id)
   }, [phase, i, steps, sound, startTimer, moveTo])
 
+  const toggleMute = () => {
+    unlockPlayerAudio()
+    const m = !muted
+    setMuted(m)
+    writePlayerMuted(m)
+  }
+
   const upNext = step ? nextUpName(steps, i) : null
   const mainLabel = phase === 'running' ? copy.pause : (left === step?.seconds || phase === 'switch') ? copy.start : copy.resume
 
   return (
     <div className="fixed inset-0 z-50 bg-cobalt-ink text-white flex flex-col overflow-y-auto" role="dialog" aria-modal="true" data-testid="guided-player">
-      <div className="flex justify-end p-4">
+      <div className="flex justify-between items-center p-4">
+        <button type="button" onClick={toggleMute} aria-pressed={muted} data-testid="player-mute"
+          className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold hover:bg-white/10">
+          {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+          <span>{muted ? extra.soundOff : extra.soundOn}</span>
+        </button>
         <button type="button" onClick={onClose} aria-label={copy.close} className="p-2 rounded-full hover:bg-white/10"><X size={22} /></button>
       </div>
       <div className="flex-1 flex flex-col items-center justify-center px-6 text-center gap-4">
@@ -141,6 +173,22 @@ export function GuidedPlayer({ copy, movements, completedToday, onMarkComplete, 
             {cue && <p className="text-lg font-bold text-amber-300" role="status" data-testid="switch-sides">{copy.switchSides}</p>}
             <p className="text-xs uppercase tracking-widest text-white/60">{copy.setLine(step.set, step.sets)}{step.side ? ` · ${copy.side(step.side)}` : ''}</p>
             <h2 className="text-2xl font-bold leading-tight">{step.name}</h2>
+            {(movement?.cue || movement?.videoUrl) && (
+              <div className="w-full max-w-sm" data-testid="player-howto">
+                <button type="button" onClick={() => setHowToOpen(o => !o)} aria-expanded={howToOpen}
+                  className="mx-auto flex items-center gap-1 text-sm font-semibold text-white/80 underline-offset-2 hover:underline">
+                  {extra.howTo}{howToOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                </button>
+                {howToOpen && (
+                  <div className="mt-2 space-y-2 text-left">
+                    {movement.cue && <p className="text-sm text-white/85 leading-relaxed whitespace-pre-line" data-testid="player-cue">{movement.cue}</p>}
+                    {movement.videoUrl && (isClipFile(movement.videoUrl)
+                      ? <video src={movement.videoUrl} controls playsInline preload="none" aria-label={step.name} className="w-full aspect-square rounded-card bg-black object-cover" />
+                      : <a href={movement.videoUrl} target="_blank" rel="noreferrer" className="text-sm font-semibold underline underline-offset-2">{extra.watchDemo}</a>)}
+                  </div>
+                )}
+              </div>
+            )}
             {step.seconds != null
               ? <p className="text-6xl font-bold tabular-nums" aria-live="polite" data-testid="player-clock">{formatClock(left ?? step.seconds)}</p>
               : step.reps && <p className="text-xl font-semibold">{copy.repsLine(step.reps)}</p>}
