@@ -1,5 +1,5 @@
--- UNAPPLIED (Nov 30 2026, Grant 4:21 PM ET). Not in supabase/migrations, so the Supabase CLI will not push it.
--- Needs Jim's yes before anyone applies it. Revert: 20261130213000_protocol_session_logged_once.revert.sql (same folder).
+-- APPLIED 2026-11-30 ~4:47 PM ET via Supabase MCP apply_migration (Jim's yes 4:44 PM ET), version 20261130214706.
+-- Built as 20261130213000 (unapplied); the body below is exactly what was applied. Revert: supabase/reverts/20261130214706_protocol_session_logged_once.revert.sql.
 --
 -- 'protocol_session_logged' once per user per day. The event is written only by trigger zz_pe_protocol_session
 -- (AFTER INSERT ON protocol_sessions -> tg_pe_protocol_session -> log_product_event). Unchecking a movement on a done

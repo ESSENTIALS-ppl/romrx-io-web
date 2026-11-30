@@ -3,7 +3,7 @@
 // Where the event comes from: the database writes it (trigger zz_pe_protocol_session -> tg_pe_protocol_session ->
 // log_product_event) on every INSERT into protocol_sessions. Unchecking a movement on a done day deletes the day row
 // (kept on purpose), so finishing the day again inserts it again and the trigger logs a second event.
-// The real guard is the unapplied migration supabase/unapplied/20261130213000_protocol_session_logged_once.sql.
+// The real guard is the unapplied migration supabase/migrations/20261130214706_protocol_session_logged_once.sql (applied Nov 30 2026).
 // This client guard, keyed on user + local date and kept in localStorage, stops the web app itself from ever adding
 // a second one (product_events RLS lets a signed-in user insert their own events). It cannot stop the trigger.
 

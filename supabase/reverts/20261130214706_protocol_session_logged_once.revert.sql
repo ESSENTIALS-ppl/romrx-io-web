@@ -1,4 +1,4 @@
--- Manual revert for 20261130213000_protocol_session_logged_once.sql (restores the live definitions read Nov 30 2026).
+-- Manual revert for migration 20261130214706_protocol_session_logged_once (restores the definition backed up before apply, Nov 30 2026).
 drop index if exists public.product_events_session_logged_once_uidx;
 
 create or replace function public.tg_pe_protocol_session()
