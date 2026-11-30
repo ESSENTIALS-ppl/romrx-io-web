@@ -2,9 +2,8 @@
 // Steps come from today's movements in Today card order (exercise, stretch, foam roll) and the dose string the card
 // already builds ("3 sets x 30-60" or a bare reps value). The exercises table stores bare numbers, so the unit comes
 // from the slot: stretch and foam roll are seconds (timed), the exercise is reps (tap when done).
-// Sides: a movement is split into Side 1 and Side 2 (with the Switch sides cue) ONLY when it is marked perSide === true.
-// No column says that today, so every movement plays as one block and the side words stay hidden.
-// AVERY: an exercises.per_side boolean (and a seconds-vs-reps unit) turns this on; until then perSide is undefined.
+// Sides (Nov 30 2026): a movement plays Side 1 and Side 2 (Switch sides cue between) when perSide === true or, with
+// perSide undefined, when its dose or approved cue says "each side" (isEachSide). No DB column needed.
 // Other assumptions to confirm: a timed range uses its lower number, no sets value means 1 set.
 // Words: Stacy's STACY-P1-JULES-SLOTS-WORDS-20261115-2138.md, byte-exact (Jim yes pending). One `start` key, 'Start', for
 // both the Today card open button and the timer button: confirmed final in her addendum
@@ -75,21 +74,109 @@ export function lowerSeconds(reps: string | null): number | null {
   return n > 0 && n <= 600 ? n : null
 }
 
-export function buildSteps(movements: ReadonlyArray<{ name: string; dose: string; slot: MovementSlot; perSide?: boolean }>): PlayerStep[] {
+// Nov 30 2026 (Jim iPhone 3:46 PM ET): the exercises table writes the unit and the side into the reps text
+// ("30 sec each side", "3 x 30 sec per leg (90 sec total)", "60-90 sec (30-45 sec each side if unilateral) daily").
+// The player reads seconds from the first "N sec" (lower end of a range) and plays Side 1 / Side 2 only when the
+// text says each/per side, leg or arm. "if unilateral" is a maybe, so it stays one block.
+/** Seconds for a timed movement: the first "N sec" / "N-M sec" (lower number), else the bare lower number. */
+export function timedSeconds(reps: string | null): number | null {
+  if (!reps) return null
+  const m = /(\d+)\s*(?:-\s*\d+\s*)?(?:sec|second|s\b)/i.exec(reps)
+  if (m) {
+    const n = Number(m[1])
+    return n > 0 && n <= 600 ? n : null
+  }
+  return lowerSeconds(reps)
+}
+
+/**
+ * Each-side flag (Jim 4:00 PM ET Nov 30: mark a movement each-side ONLY when its existing protocol text says "each side").
+ * Source: exercises.reps (the dose text) or exercises.coaching_cue. "each side if unilateral" is a maybe, not a mark.
+ * "per side" / "per leg" are NOT marked under that rule (listed in the evidence for Grant's call).
+ */
+export function isEachSide(dose: string | null | undefined, cue?: string | null): boolean {
+  const says = (t: string | null | undefined) => !!t && /\beach side\b/i.test(t) && !/each side if unilateral/i.test(t)
+  return says(dose) || says(cue)
+}
+
+/** Sets written as "3 x 30 sec ..." when the sets column is empty (the dose is then the bare reps text). */
+function setsFromTimedText(reps: string | null): number | null {
+  if (!reps) return null
+  const m = /^(\d+)\s*x\s*\d+\s*(?:sec|second)/i.exec(reps.trim())
+  return m ? Math.max(1, Math.min(10, Number(m[1]))) : null
+}
+
+export type PlayerMovement = {
+  /** exercises.id, used to check the movement off when it is finished. */
+  id?: string
+  name: string
+  dose: string
+  slot: MovementSlot
+  /** Undefined: read from the dose and cue text (isEachSide). */
+  perSide?: boolean
+  /** exercises.coaching_cue, the same approved text the Today card shows under "How to do it". */
+  cue?: string
+  /** exercises.video_url, when there is a clip. */
+  videoUrl?: string | null
+}
+
+export function buildSteps(movements: ReadonlyArray<PlayerMovement>): PlayerStep[] {
   const steps: PlayerStep[] = []
   movements.forEach((m, movementIndex) => {
-    const { sets, reps } = parseDose(m.dose)
+    const parsed = parseDose(m.dose)
     const timed = m.slot !== 'exercise'
-    const seconds = timed ? lowerSeconds(reps) : null
-    const sides: Array<'first' | 'second' | null> = m.perSide === true ? ['first', 'second'] : [null]
+    const seconds = timed ? timedSeconds(parsed.reps) : null
+    const sets = timed && parsed.sets === 1 ? (setsFromTimedText(parsed.reps) ?? 1) : parsed.sets
+    // Timed holds and reps movements alike: Side 1, Switch sides, Side 2, for every set.
+    const perSide = (timed ? seconds != null : true) && (m.perSide ?? isEachSide(m.dose, m.cue))
+    const sides: Array<'first' | 'second' | null> = perSide ? ['first', 'second'] : [null]
     for (let set = 1; set <= sets; set++) {
       for (const side of sides) {
-        steps.push({ movementIndex, name: m.name, set, sets, side, seconds, reps: timed ? null : reps })
+        steps.push({ movementIndex, name: m.name, set, sets, side, seconds, reps: timed ? null : parsed.reps })
       }
     }
   })
   return steps
 }
+
+/** What happens when a step's timer reaches 0:00. Never restarts the same step. */
+export type TimerEnd =
+  | { kind: 'switch'; next: number } // side 1 done: show Switch sides, then side 2 runs
+  | { kind: 'done'; next: number } // hold on Done, then move to the next set or movement (stopped, not running)
+  | { kind: 'finished' } // last step of the session
+export function onTimerEnd(steps: readonly PlayerStep[], i: number): TimerEnd {
+  if (isSwitchSides(steps, i)) return { kind: 'switch', next: i + 1 }
+  if (i + 1 >= steps.length) return { kind: 'finished' }
+  return { kind: 'done', next: i + 1 }
+}
+
+/** Index of the last step of each movement id (the player checks a movement off once it passes that step). */
+export function lastStepById(steps: readonly PlayerStep[], movements: ReadonlyArray<PlayerMovement>): Map<number, string> {
+  const last = new Map<string, number>()
+  steps.forEach((s, idx) => { const id = movements[s.movementIndex]?.id; if (id) last.set(id, idx) })
+  const out = new Map<number, string>()
+  for (const [id, idx] of last) out.set(idx, id)
+  return out
+}
+
+/** Seconds left at which the 3-2-1 beep plays. */
+export const COUNTDOWN_BEEPS: readonly number[] = [3, 2, 1]
+/** How long Switch sides shows before side 2 starts, and how long Done shows before the next set or movement. */
+export const SWITCH_PAUSE_MS = 3000
+export const DONE_HOLD_MS = 2000
+
+/**
+ * Nov 30 2026 player additions. Labels only, no instructional text: the how-to is the movement's own approved
+ * exercises.coaching_cue under the label the Today card already uses ("How to do it"), and the clip link uses the
+ * Today card's "Watch demo". New words for Vera: done, soundOn, soundOff.
+ */
+export const PLAYER_EXTRA_COPY = {
+  howTo: 'How to do it',
+  watchDemo: 'Watch demo',
+  done: 'Done',
+  soundOn: 'Sound on',
+  soundOff: 'Sound off',
+} as const
 
 /** Show the switch-sides cue when the next step is the same movement and set, second side. */
 export function isSwitchSides(steps: readonly PlayerStep[], i: number): boolean {

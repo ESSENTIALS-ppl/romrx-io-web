@@ -645,7 +645,8 @@ function TodayCard({ ranked, rxLibrary, areaLibrary, assessedAt, userId, assessm
   // P1-20 + P1-19: the player plays the movements of the chosen session length, each with its slot (timed vs reps).
   // With 2 rounds the player plays the same set twice (same names and doses).
   const playerMovements = useMemo(() => {
-    const one = pickWithSlots<Rx>(rx, sessionLength, rxArea).map(({ item, slot }) => ({ name: item.name, dose: item.dose, slot }))
+    // Nov 30 2026: sides come from the dose or approved cue text ("each side"); id and cue ride along.
+    const one = pickWithSlots<Rx>(rx, sessionLength, rxArea).map(({ item, slot }) => ({ id: item.id, name: item.name, dose: item.dose, slot, cue: item.cue, videoUrl: item.video_url }))
     return planSession<Rx>(rx, sessionLength, rxArea).rounds === 2 ? [...one, ...one] : one
   }, [rx, rxArea, sessionLength])
   const [playerOpen, setPlayerOpen] = useState(false)
