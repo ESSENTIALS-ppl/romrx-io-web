@@ -7,7 +7,7 @@
 import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { CONFIRM_BUTTON, CONFIRM_HEADING, SETTINGS_URL, tokenScope, Unsubscribe, UPDATES_SCOPE_LINE } from './Unsubscribe'
+import { ALL_BUTTON, CONFIRM_HEADING, EMAIL_PATH_LINE, NOTICES_LINE, OWN_BUTTON, SCOPE_LINES, SETTINGS_URL, tokenScope, Unsubscribe } from './Unsubscribe'
 
 ;(globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -29,7 +29,7 @@ async function mountOnly(search: string) {
   await act(async () => { root.render(createElement(Unsubscribe)) })
   await act(async () => { await Promise.resolve() })
 }
-/** Nov 30 2026 confirm step: opening the page sends nothing; the existing cases then tap "Yes, unsubscribe". */
+/** Nov 30 2026 confirm step: opening the page sends nothing; the existing cases then tap the first button, "Stop these emails" (the link's own scope). */
 async function mount(search: string) {
   await mountOnly(search)
   expect(fetchMock).not.toHaveBeenCalled()
@@ -263,60 +263,86 @@ describe('Vera FIX 1: success wording per path', () => {
   })
 })
 
-describe('Unsubscribe confirm step (Grant Nov 30 2026; button approved 3:36 PM ET, heading and updates line PROPOSED)', () => {
-  it('opening a token link sends nothing and shows the heading and button', async () => {
-    await mountOnly(`?t=${tok('all')}`)
-    expect(fetchMock).not.toHaveBeenCalled()
-    expect(host.querySelector('h1')!.textContent).toBe(CONFIRM_HEADING)
-    expect(host.querySelector('button')!.textContent).toBe(CONFIRM_BUTTON)
-    expect(CONFIRM_HEADING).toBe('Unsubscribe from ROMRx emails?')
-    expect(CONFIRM_BUTTON).toBe('Yes, unsubscribe')
-    expect(host.textContent).not.toContain(UPDATES_SCOPE_LINE)
-  })
-  it('opening an ?email= link sends nothing either', async () => {
-    await mountOnly('?email=a%40b.co')
-    expect(fetchMock).not.toHaveBeenCalled()
-    expect(host.querySelector('button')).not.toBeNull()
-  })
-  it('updates scope shows the updates-only line; tapping posts once and shows the existing success message', async () => {
-    await mountOnly(`?t=${tok('updates')}`)
-    expect(UPDATES_SCOPE_LINE).toBe('This stops product update emails only. Your reminder settings stay the same.')
-    expect(host.textContent).toContain(UPDATES_SCOPE_LINE)
-    await act(async () => { host.querySelector('button')!.click() })
+describe('Unsubscribe confirm step, two buttons (Grant Nov 30 2026 3:51 PM ET; heading PROPOSED)', () => {
+  const tap = async (label: string) => {
+    const b = Array.from(host.querySelectorAll('button')).find((e) => e.textContent === label)!
+    await act(async () => { b.click() })
     await act(async () => { await Promise.resolve() }); await act(async () => { await Promise.resolve() })
-    expect(fetchMock).toHaveBeenCalledTimes(1)
-    expect(fetchMock.mock.calls[0][1].body).toBe('List-Unsubscribe=One-Click')
-    expect(host.querySelector('h1')!.textContent).toBe("You're unsubscribed.")
-    expect(host.textContent).toContain(SECOND_SENTENCE)
+  }
+  const SCOPED = ['updates', 'retest', 'check7', 'check14', 'protocol', 'lapsed', 'digest']
+  const WANT: Record<string, string> = {
+    updates: 'This stops update emails only.', retest: 'This stops check reminders.', check7: 'This stops check reminders.', check14: 'This stops check reminders.',
+    protocol: 'This stops plan day reminders.', lapsed: 'This stops plan day reminders.', digest: 'This stops the weekly progress email.',
+  }
+  it('words', () => {
+    expect([CONFIRM_HEADING, OWN_BUTTON, ALL_BUTTON, NOTICES_LINE]).toEqual(['Your ROMRx email choices', 'Stop these emails', 'Unsubscribe from all ROMRx emails', 'Account and billing notices still come.'])
+    expect(SCOPE_LINES).toEqual(WANT)
+    expect(/[\u2013\u2014]/.test([CONFIRM_HEADING, OWN_BUTTON, ALL_BUTTON, NOTICES_LINE, EMAIL_PATH_LINE, ...Object.values(SCOPE_LINES)].join(' '))).toBe(false)
   })
-  it('every existing scope: same one request after the tap, no updates line', async () => {
-    for (const s of ['retest', 'protocol', 'digest', 'all', 'check7', 'check14', 'lapsed']) {
-      fetchMock.mockClear()
+  it('every scoped link: nothing on load; heading, both buttons, its own scope line, the notices line, the settings line', async () => {
+    for (const s of SCOPED) {
       await mountOnly(`?t=${tok(s)}`)
       expect(fetchMock).not.toHaveBeenCalled()
-      expect(host.textContent).not.toContain(UPDATES_SCOPE_LINE)
-      await act(async () => { host.querySelector('button')!.click() })
-      await act(async () => { await Promise.resolve() }); await act(async () => { await Promise.resolve() })
-      expect(fetchMock).toHaveBeenCalledTimes(1)
-      expect(String(fetchMock.mock.calls[0][0])).toContain(`?t=${encodeURIComponent(tok(s))}`)
+      expect(host.querySelector('h1')!.textContent).toBe('Your ROMRx email choices')
+      expect(Array.from(host.querySelectorAll('button')).map((b) => b.textContent)).toEqual(['Stop these emails', 'Unsubscribe from all ROMRx emails'])
+      expect(host.textContent).toContain(WANT[s])
+      for (const other of new Set(Object.values(WANT))) if (other !== WANT[s]) expect(host.textContent).not.toContain(other)
+      expect(host.textContent).toContain('Account and billing notices still come.')
+      expect(host.textContent).toContain('Want to change reminders instead? Open Settings')
       act(() => root.unmount()); host.remove()
     }
     await mountOnly('')
   })
-  it('a double tap sends only one request', async () => {
+  it("'Stop these emails' sends exactly one scoped request (no all=1), same as before", async () => {
+    for (const s of SCOPED) {
+      fetchMock.mockClear()
+      await mountOnly(`?t=${tok(s)}`)
+      await tap('Stop these emails')
+      expect(fetchMock).toHaveBeenCalledTimes(1)
+      const [url, init] = fetchMock.mock.calls[0]
+      expect(String(url).endsWith(`/functions/v1/unsubscribe?t=${encodeURIComponent(tok(s))}`)).toBe(true)
+      expect(init.body).toBe('List-Unsubscribe=One-Click')
+      expect(host.querySelector('h1')!.textContent).toBe("You're unsubscribed.")
+      act(() => root.unmount()); host.remove()
+    }
+    await mountOnly('')
+  })
+  it("'Unsubscribe from all ROMRx emails' sends exactly one request with &all=1 and the one-click body", async () => {
+    for (const s of [...SCOPED, 'all']) {
+      fetchMock.mockClear()
+      await mountOnly(`?t=${tok(s)}`)
+      await tap('Unsubscribe from all ROMRx emails')
+      expect(fetchMock).toHaveBeenCalledTimes(1)
+      const [url, init] = fetchMock.mock.calls[0]
+      expect(String(url).endsWith(`/functions/v1/unsubscribe?t=${encodeURIComponent(tok(s))}&all=1`)).toBe(true)
+      expect(init.body).toBe('List-Unsubscribe=One-Click')
+      expect(host.textContent).toContain(SECOND_SENTENCE)
+      act(() => root.unmount()); host.remove()
+    }
+    await mountOnly('')
+  })
+  it("an 'all' link shows only the all button (both would do the same)", async () => {
+    await mountOnly(`?t=${tok('all')}`)
+    expect(Array.from(host.querySelectorAll('button')).map((b) => b.textContent)).toEqual(['Unsubscribe from all ROMRx emails'])
+  })
+  it('legacy ?email= link: one button with the marketing line (that path sets marketing_opt_out only); nothing on load', async () => {
+    await mountOnly('?email=a%40b.co')
+    expect(fetchMock).not.toHaveBeenCalled()
+    expect(Array.from(host.querySelectorAll('button')).map((b) => b.textContent)).toEqual(['Stop these emails'])
+    expect(host.textContent).toContain(EMAIL_PATH_LINE)
+    expect(EMAIL_PATH_LINE).toBe('This stops ROMRx marketing emails.')
+  })
+  it('a double tap, or a tap on the second button after the first, sends only one request', async () => {
     fetchMock.mockReturnValue(new Promise(() => {}))
-    await mountOnly(`?t=${tok('updates')}`)
-    const b = host.querySelector('button')!
-    await act(async () => { b.click(); b.click() })
+    await mountOnly(`?t=${tok('retest')}`)
+    const [own, all] = Array.from(host.querySelectorAll('button'))
+    await act(async () => { own.click(); own.click(); all.click() })
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })
   it('tokenScope reads the scope for display and returns null for junk', () => {
     expect(tokenScope(tok('updates'))).toBe('updates')
     expect(tokenScope('not-a-token')).toBeNull()
     expect(tokenScope(null)).toBeNull()
-  })
-  it('no em or en dashes in the proposed words', () => {
-    expect(/[\u2013\u2014]/.test(CONFIRM_HEADING + CONFIRM_BUTTON + UPDATES_SCOPE_LINE)).toBe(false)
   })
 })
 

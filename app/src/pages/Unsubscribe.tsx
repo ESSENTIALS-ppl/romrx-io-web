@@ -9,14 +9,31 @@ const UNSUBSCRIBE_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/unsub
 
 // Confirm step (Grant, Nov 30 2026 3:26 PM ET): the page never unsubscribes on load, so a link scanner that opens the page
 // cannot opt anyone out. It posts only when the person taps the button. The one-click List-Unsubscribe header (POST to the
-// function) is unchanged. Button words approved by Grant (Nov 30 2026 3:36 PM ET); the heading and updates line are still PROPOSED.
-export const CONFIRM_HEADING = 'Unsubscribe from ROMRx emails?' // PROPOSED
-export const CONFIRM_BUTTON = 'Yes, unsubscribe' // approved, Grant Nov 30 3:36 PM ET
+// function) is unchanged.
+// Two buttons (Grant, Nov 30 2026 3:51 PM ET): "Stop these emails" = the link's own scope (exactly the one-click effect);
+// "Unsubscribe from all ROMRx emails" = the same request with &all=1 (unsubscribe function: marketing_opt_out + all three reminder toggles).
+export const CONFIRM_HEADING = 'Your ROMRx email choices' // PROPOSED
+export const OWN_BUTTON = 'Stop these emails'
+export const ALL_BUTTON = 'Unsubscribe from all ROMRx emails'
+export const NOTICES_LINE = 'Account and billing notices still come.'
+/** One line per link type, matching the server writes (unsubscribe source/apply.ts + SCOPE_SETTING):
+ *  updates -> users.updates_opt_out; retest/check7/check14 -> retest_reminders (Settings "Check reminders");
+ *  protocol/lapsed -> email_reminders (Settings "Plan day reminders"); digest -> weekly_digest (Settings "Weekly progress email"). */
+export const SCOPE_LINES: Record<string, string> = {
+  updates: 'This stops update emails only.',
+  retest: 'This stops check reminders.',
+  check7: 'This stops check reminders.',
+  check14: 'This stops check reminders.',
+  protocol: 'This stops plan day reminders.',
+  lapsed: 'This stops plan day reminders.',
+  digest: 'This stops the weekly progress email.',
+}
+/** Legacy ?email= links (no token): the server sets users.marketing_opt_out only. */
+export const EMAIL_PATH_LINE = 'This stops ROMRx marketing emails.'
 /** Approved wording (Grant, Nov 30 2026 3:48 PM ET). Shown on the confirm step for every scope. */
 export const SETTINGS_LINE_BEFORE = 'Want to change reminders instead? '
 export const SETTINGS_LINK_TEXT = 'Open Settings'
 export const SETTINGS_URL = 'https://romrx.io/app/dashboard/settings'
-export const UPDATES_SCOPE_LINE = 'This stops product update emails only. Your reminder settings stay the same.' // PROPOSED
 
 /** Display only: reads the scope named inside a signed token WITHOUT verifying it (the server verifies). null if unreadable. */
 export function tokenScope(token: string | null): string | null {
@@ -35,7 +52,7 @@ export function Unsubscribe() {
   // Vera FIX 1 (Nov 16): the marketing-only email sentence shows on the legacy ?email= path only, never after a token.
   const [viaToken, setViaToken] = useState(false)
   const [scope, setScope] = useState<string | null>(null)
-  const pending = useRef<{ url: string; request: RequestInit } | null>(null)
+  const pending = useRef<{ url: string; allUrl: string | null; request: RequestInit } | null>(null)
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -76,15 +93,17 @@ export function Unsubscribe() {
         }
     const url = token ? `${UNSUBSCRIBE_URL}?t=${encodeURIComponent(token)}` : UNSUBSCRIBE_URL
     // Nothing is sent here. The same request goes out only from confirm() below.
-    pending.current = { url, request }
+    pending.current = { url, allUrl: token ? `${url}&all=1` : null, request }
   }, [])
 
-  const confirm = () => {
+  const confirm = (all: boolean) => {
     const p = pending.current
     if (!p) return
+    const target = all ? p.allUrl : p.url
+    if (!target) return
     pending.current = null
     setStatus('loading')
-    fetch(p.url, p.request)
+    fetch(target, p.request)
       .then(async (res) => {
         // Unsubscribe v9 (staged 9632328): 200 {ok:true} = done; 400 {ok:false,error:'invalid_token'} = bad link;
         // 503 {ok:false,error:'unavailable'} and anything else = error. Success needs BOTH a 2xx and body.ok === true.
@@ -116,8 +135,20 @@ export function Unsubscribe() {
         {status === 'confirm' && (
           <>
             <h1 style={styles.heading}>{CONFIRM_HEADING}</h1>
-            {scope === 'updates' && <p style={styles.body}>{UPDATES_SCOPE_LINE}</p>}
-            <button type="button" onClick={confirm} style={styles.button}>{CONFIRM_BUTTON}</button>
+            {/* An "all" link does the same thing from either button, so it shows only the all button. */}
+            {scope !== 'all' && (
+              <>
+                <button type="button" onClick={() => confirm(false)} style={styles.button}>{OWN_BUTTON}</button>
+                {!viaToken && <p style={styles.note}>{EMAIL_PATH_LINE}</p>}
+                {viaToken && scope && SCOPE_LINES[scope] && <p style={styles.note}>{SCOPE_LINES[scope]}</p>}
+              </>
+            )}
+            {viaToken && (
+              <div style={{ marginTop: '16px' }}>
+                <button type="button" onClick={() => confirm(true)} style={styles.button}>{ALL_BUTTON}</button>
+              </div>
+            )}
+            <p style={{ ...styles.note, marginTop: '16px' }}>{NOTICES_LINE}</p>
             <p style={{ ...styles.note, marginTop: '24px' }}>
               {SETTINGS_LINE_BEFORE}<a href={SETTINGS_URL} style={styles.link}>{SETTINGS_LINK_TEXT}</a>
             </p>
