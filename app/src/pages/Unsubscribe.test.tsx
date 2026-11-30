@@ -275,7 +275,7 @@ describe('Unsubscribe confirm step, two buttons (Grant Nov 30 2026 3:51 PM ET; h
     protocol: 'This stops plan day reminders.', lapsed: 'This stops plan day reminders.', digest: 'This stops the weekly progress email.',
   }
   it('words', () => {
-    expect([CONFIRM_HEADING, OWN_BUTTON, ALL_BUTTON, NOTICES_LINE]).toEqual(['Your ROMRx email choices', 'Stop these emails', 'Unsubscribe from all ROMRx emails', 'Account and billing notices still come.'])
+    expect([CONFIRM_HEADING, OWN_BUTTON, ALL_BUTTON, NOTICES_LINE]).toEqual(['Your ROMRx email choices', 'Stop these emails', 'Unsubscribe from all ROMRx emails', 'Account and billing notices, and your results after an assessment, still come.'])
     expect(SCOPE_LINES).toEqual(WANT)
     expect(/[\u2013\u2014]/.test([CONFIRM_HEADING, OWN_BUTTON, ALL_BUTTON, NOTICES_LINE, EMAIL_PATH_LINE, ...Object.values(SCOPE_LINES)].join(' '))).toBe(false)
   })
@@ -287,7 +287,7 @@ describe('Unsubscribe confirm step, two buttons (Grant Nov 30 2026 3:51 PM ET; h
       expect(Array.from(host.querySelectorAll('button')).map((b) => b.textContent)).toEqual(['Stop these emails', 'Unsubscribe from all ROMRx emails'])
       expect(host.textContent).toContain(WANT[s])
       for (const other of new Set(Object.values(WANT))) if (other !== WANT[s]) expect(host.textContent).not.toContain(other)
-      expect(host.textContent).toContain('Account and billing notices still come.')
+      expect(host.textContent).toContain('Account and billing notices, and your results after an assessment, still come.')
       expect(host.textContent).toContain('Want to change reminders instead? Open Settings')
       act(() => root.unmount()); host.remove()
     }

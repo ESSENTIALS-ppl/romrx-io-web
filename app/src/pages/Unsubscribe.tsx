@@ -15,7 +15,7 @@ const UNSUBSCRIBE_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/unsub
 export const CONFIRM_HEADING = 'Your ROMRx email choices' // PROPOSED
 export const OWN_BUTTON = 'Stop these emails'
 export const ALL_BUTTON = 'Unsubscribe from all ROMRx emails'
-export const NOTICES_LINE = 'Account and billing notices still come.'
+export const NOTICES_LINE = 'Account and billing notices, and your results after an assessment, still come.' // PROPOSED (Vera fix, Grant to clear): submit-assessment sends the results email regardless of marketing_opt_out
 /** One line per link type, matching the server writes (unsubscribe source/apply.ts + SCOPE_SETTING):
  *  updates -> users.updates_opt_out; retest/check7/check14 -> retest_reminders (Settings "Check reminders");
  *  protocol/lapsed -> email_reminders (Settings "Plan day reminders"); digest -> weekly_digest (Settings "Weekly progress email"). */
