@@ -62,10 +62,12 @@ describe('player: timed holds in the exercise slot get the timer (Grant 5:09 PM 
 describe('preview overlay of the staged Base text (no DB writes)', () => {
   const before = groupByJoint(rows as never) as unknown as P
   const after = groupByJoint(baseRows(rows, true, true) as never) as unknown as P
-  it('flag is off in tests and by default: reads public.exercises, rows untouched', () => {
-    expect(DIRECTIONS_PREVIEW).toBe(false)
-    expect(EXERCISES_TABLE).toBe('exercises')
-    expect(baseRows(rows, true)).toBe(rows)
+  it('flag follows the build: unset = rows untouched; the draft build sets it; both read public.exercises', () => {
+    const on = import.meta.env.VITE_DIRECTIONS_PREVIEW === 'staging-20261130-v2'
+    expect(DIRECTIONS_PREVIEW).toBe(on)
+    expect(EXERCISES_TABLE).toBe(import.meta.env.VITE_EXERCISES_SOURCE === 'exercises_base' && !on ? 'exercises_base' : 'exercises')
+    if (on) expect(baseRows(rows, true).length).toBe(104)
+    else expect(baseRows(rows, true)).toBe(rows)
   })
   it('0 swaps: the same 76 shown ids, now with the Base text', () => {
     const b = shown(before), a = shown(after)
