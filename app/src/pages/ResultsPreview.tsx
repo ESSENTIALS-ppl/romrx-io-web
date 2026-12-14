@@ -24,15 +24,16 @@ import { loadHipScoredIds, useHipFlexCutover } from '../lib/hipFlexCutover'
 import { gateAssessment } from '../lib/hipFlexGate'
 import { withStripeTestFlag } from '../lib/stripeTestMode'
 import { checkoutErrorMessage } from '../lib/checkoutErrors'
-import { CARD_LINE_SHORT, CARD_LINE_SHORT_NODATE } from '../lib/cardLine'
+import { CARD_LINE_SHORT } from '../lib/cardLine'
 import { ReminderOptIn } from '../components/ReminderOptIn'
 import { WHAT_CHANGED_COPY, WHAT_CHANGED_PATH, takeJustAssessed } from '../lib/whatChanged'
 import { skipQuick } from '../lib/assessmentReads'
+import { ResultsSurvey } from '../components/ResultsSurvey'
+import { SHOW_RESULTS_SURVEY } from '../lib/resultsSurvey'
 
 // P1-03: after the results (unlock, or an active user finishing an assessment) the next screen is today's session.
 export const TODAY_PATH = '/dashboard/my-protocol'
 const CHECKOUT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/create-checkout-session`
-const BETA_ACTIVATE_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/activate-beta-base`
 type PendingSport = 'bjj' | 'bodybuilding'
 
 const SPORT_LABELS: Record<PendingSport, { short: string; wordmark: string }> = {
@@ -159,56 +160,19 @@ export function ResultsPreview() {
     })()
   }, [user, authLoading, navigate, justAssessed])
 
-  const handleUnlock = async (includePendingSport: boolean) => {
+  const handleUnlock = async () => {
     track('results_unlock_clicked', {
-      include_pending_sport: includePendingSport,
+      include_pending_sport: false,
       pending_sport: pendingSport ?? null,
     })
     if (!session || !user) return
     setPaying(true)
     setError('')
     try {
-      // TEMP free Unlock (ops.feature_flags.free_unlock / FREE_UNLOCK_ENABLED):
-      // server sets base_status=active via service_role. Never client-side (incident 2026-06-10).
-      // Flag OFF → 402 checkout_required → Stripe fallthrough (paywall restored).
-      // Sport packs are NOT invented here — Base only.
-      {
-        const res = await fetch(BETA_ACTIVATE_URL, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${session.access_token}`,
-            'apikey': import.meta.env.VITE_SUPABASE_ANON_KEY,
-          },
-          body: JSON.stringify({}),
-        })
-        const data = await res.json().catch(() => ({} as Record<string, unknown>))
-        if (res.ok && (data as { ok?: boolean; base_status?: string }).ok) {
-          navigate(TODAY_PATH, { replace: true }) // P1-03: start session 1 from the results
-          return
-        }
-        // free_unlock_disabled / checkout_required → fall through to Stripe
-        const checkoutRequired = (data as { checkout_required?: boolean }).checkout_required === true
-          || (data as { error?: string }).error === 'free_unlock_disabled'
-          || (data as { error?: string }).error === 'beta_ended'
-        if (!checkoutRequired && res.status !== 402) {
-          setError((data as { message?: string; error?: string }).message
-            ?? (data as { error?: string }).error
-            ?? 'Unlock failed. Please try again.')
-          return
-        }
-      }
-
       const body: Record<string, string> = {
         mode: 'base',
         user_id: user.id,
         email: user.email ?? '',
-      }
-      // create-checkout-session v22+ accepts pending_sport / add on Base mode.
-      // Carries sport intent into Stripe metadata + success URL ?add=.
-      if (includePendingSport && pendingSport) {
-        body.pending_sport = pendingSport
-        body.add = pendingSport
       }
 
       const res = await fetch(CHECKOUT_URL, {
@@ -330,47 +294,25 @@ export function ResultsPreview() {
         {/* CTA */}
         {error && <p className="text-xs text-center text-red-400 bg-red-500/10 rounded-xl px-3 py-2">{error}</p>}
 
-        {pendingSport && sportCopy ? (
-          <div className="space-y-3">
-            <button
-              onClick={() => handleUnlock(true)}
-              disabled={paying}
-              className="w-full py-4 bg-white text-cobalt-ink font-display font-bold text-base rounded-card hover:bg-slate-100 transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
-            >
-              {paying ? 'Unlocking…' : <>
-                <Unlock size={18} /> Unlock Base + {sportCopy.short} (free through Dec 31, 2026)
-              </>}
-            </button>
-            <button
-              onClick={() => handleUnlock(false)}
-              disabled={paying}
-              className="w-full py-3 bg-transparent border border-white/25 text-white font-display font-semibold text-sm rounded-card hover:bg-white/5 transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
-            >
-              Unlock Base only (free through Dec 31, 2026)
-            </button>
-            <p className="text-center text-xs text-white/40">
-              Free through Dec 31, 2026. {CARD_LINE_SHORT} Then $60 a year unless you cancel. Cancel online anytime. {sportCopy.wordmark} is an add-on after Base.
-              Combo checkout starts Base and carries your sport intent for the next step.
-            </p>
-          </div>
-        ) : (
-          <button
-            onClick={() => handleUnlock(false)}
-            disabled={paying}
-            className="w-full py-4 bg-white text-cobalt-ink font-display font-bold text-base rounded-card hover:bg-slate-100 transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
-          >
-            {paying ? 'Unlocking…' : <>
-              <Unlock size={18} /> Unlock My Dashboard (free through Dec 31, 2026)
-            </>}
-          </button>
-        )}
+        <button
+          onClick={() => handleUnlock()}
+          disabled={paying}
+          className="w-full py-4 bg-white text-cobalt-ink font-display font-bold text-base rounded-card hover:bg-slate-100 transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
+        >
+          {paying ? 'Unlocking…' : <>
+            <Unlock size={18} /> Unlock My Dashboard ($60/yr)
+          </>}
+        </button>
 
         {/* P1-01: one-tap reminder opt-in on the results screen (signed-in only) */}
         {user && <ReminderOptIn userId={user.id} placement="results" dark />}
 
         <p className="text-center text-xs text-white/30">
-          Free through December 31, 2026. {CARD_LINE_SHORT_NODATE} You pay nothing before January 1, 2027. Then $60 a year, renewing until you cancel. Cancel online anytime.
+          {CARD_LINE_SHORT}
         </p>
+
+        {/* P1-18b: short optional survey, last on the screen; renders nothing while SHOW_RESULTS_SURVEY is false; never for a quick re-check */}
+        {SHOW_RESULTS_SURVEY && user && <ResultsSurvey userId={user.id} assessment={assessment as { id?: unknown; check_kind?: unknown }} />}
       </div>
     </div>
   )

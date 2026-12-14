@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { markPromptShown } from '../lib/promptSession'
 import { useLocation } from 'react-router-dom'
 import { Loader2 } from 'lucide-react'
 import { supabase } from '../lib/supabase'
@@ -21,7 +22,7 @@ type Status = 'idle' | 'checking' | 'needed' | 'ok'
  * person's own tap checks it. Saved through public.record_terms_reaccept (server timestamp, no IP).
  */
 export function TermsReacceptGate() {
-  const { user, loading } = useAuth()
+  const { user, loading, signOut } = useAuth()
   const { pathname, search } = useLocation()
   const [status, setStatus] = useState<Status>('idle')
   const [agreed, setAgreed] = useState(false)
@@ -42,7 +43,7 @@ export function TermsReacceptGate() {
       .from('consents')
       .select('id')
       .eq('user_id', user.id)
-      .eq('terms_version', TERMS_VERSION)
+      .in('terms_version', ['2026-10-19','terms-2026-12-31-v1'])
       .limit(1)
       .then(({ data, error: err }) => {
         if (!alive) return
@@ -52,6 +53,10 @@ export function TermsReacceptGate() {
       })
     return () => { alive = false }
   }, [enabled, loading, user])
+
+  const gateShowing = enabled && status === 'needed' && !reacceptGateSkipsPath(pathname)
+  // One prompt per session: survey card B never shows in a session where this screen showed.
+  useEffect(() => { if (gateShowing) markPromptShown('terms_reaccept') }, [gateShowing])
 
   if (!enabled || status !== 'needed' || reacceptGateSkipsPath(pathname)) return null
 
@@ -105,7 +110,7 @@ export function TermsReacceptGate() {
           Continue
         </button>
         <p className="text-center">
-          <button type="button" onClick={() => { void supabase.auth.signOut() }} className="text-xs text-slate-500 underline">
+          <button type="button" onClick={() => { void signOut() }} className="text-xs text-slate-500 underline">
             Sign out
           </button>
         </p>

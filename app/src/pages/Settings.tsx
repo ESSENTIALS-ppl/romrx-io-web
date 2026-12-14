@@ -12,7 +12,9 @@ import { toWholeHour, reminderStateFromRow, saveReminderChanges, NO_REMINDERS, t
 import { loadDeletionStatus, DELETION_STATUS_COPY, type DeletionStatus } from '../lib/deletionStatus'
 import { requestMyDataExport, saveJsonDownload, exportErrorCopy, EXPORT_BUTTON_LABEL } from '../lib/exportMyData'
 import { YOUR_DATA_COPY as YD, PLAN_LINE_INDEX, dialogLines } from '../lib/yourDataCopy'
-import { enablePush } from '../lib/pushSubscribe'
+import { enablePush, disablePush, makePushPost, hasLivePushSubscription } from '../lib/pushSubscribe'
+import { PUSH_COPY, pushMessageFor } from '../lib/pushCopy'
+import { ADD_TO_CALENDAR_COPY as CAL, fetchCalendarIcs, saveIcsDownload } from '../lib/addToCalendar'
 import { PageHeader } from '../components/PageHeader'
 import { SectionCard } from '../components/SectionCard'
 import { Spinner } from '../components/Spinner'
@@ -32,7 +34,7 @@ import {
 import { bandFull, formatScoreBand, mobilityScoreForAssessment, overallBandForAssessment, BAND_TONE, type BandScore } from '../lib/mobilityBands'
 import {
   Save, Loader2, ExternalLink, LogOut, Mail, HelpCircle, ChevronRight,
-  ClipboardList, TrendingUp, Bell, KeyRound, Trash2, MessageSquarePlus,
+  ClipboardList, TrendingUp, Bell, Calendar, KeyRound, Trash2, MessageSquarePlus,
   CheckCircle2, XCircle,
 } from 'lucide-react'
 import { AGE_BUCKETS, isAllowedAgeBucket } from '../lib/ageBuckets'
@@ -84,19 +86,28 @@ type ExtProfile = {
 // unless the database holds toggle AND server-set opt-in marker (reminderStateFromRow); nothing here opts anyone in.
 const SHOW_REMINDER_TOGGLES = true
 const SHOW_NOTIFICATIONS = true
-// FG-12: push toggle stays hidden until a push sender exists and VITE_VAPID_PUBLIC_KEY is set.
-const SHOW_PUSH = false
-// FG-13: "Export my data" stays hidden until the export-my-data function flag is on and Jim approves the wording.
-const SHOW_EXPORT_MY_DATA = false
+// FG-12 / P1-14: push toggle shown (r10, Grant Nov 17). Words: PUSH_COPY (Stacy 666e6603; deviceLimit Stacy 3f9a069f).
+// Opt-in only: the toggle starts OFF, and nothing prompts or subscribes on load. Notification.requestPermission and
+// pushManager.subscribe run only inside enablePush, which is called only from handlePushToggle(true) after a tap.
+// Needs VITE_VAPID_PUBLIC_KEY at build time; without it a tap fails quietly (no_key). Settings.pushFlag.test.tsx fails if this is false.
+const SHOW_PUSH = true
+// FG-13: "Export my data". Jim's "go on all 31" (ledger L1229); Stacy cleared the words (007f8638, 2529bbfa).
+const SHOW_EXPORT_MY_DATA = true // P1-23 unhide (Grant, Nov 16 r3). SHOW_DELETION_STATUS stays false.
 // FG-21: show the deletion request status (new copy, NEEDS JIM WORDING). Off: nothing is read or shown.
 const SHOW_DELETION_STATUS = false
+// P1-12: "Add to my calendar" (.ics download). r9 turns it on (Grant, Nov 16). Settings.calendarFlag.test.tsx fails if this is false.
+const SHOW_CALENDAR_ICS = true
+// FG-22: gender, height and weight are saved but unused. Hide the fields. The data model and saved values stay.
+const SHOW_GENDER_HEIGHT_WEIGHT = false
+// FG-23: no metric/imperial control exists in Base Settings (values are in degrees). Off so one is not added un-gated. No new copy.
+const SHOW_UNITS = false
 
 export function Settings() {
   const { user, session, signOut } = useAuth()
   const { profile, loading } = useProfile(user?.id)
   const ext = profile as unknown as ExtProfile | null
   const browserTimezone = useMemo(
-    () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC',
+    () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/New_York',
     [],
   )
 
@@ -133,8 +144,13 @@ export function Settings() {
   const [retestReminders, setRetestReminders] = useState(false)
   const [weeklyDigest, setWeeklyDigest] = useState(false)
   const [emailReminders, setEmailReminders] = useState(false)
+  // P1-14 r10: pushReminders is what the toggle shows on THIS device: ON only when the account has push_reminders = true AND this
+  // browser has a live subscription (read-only check, no prompt). pushPref is the account value the form saves (off stays account-wide).
   const [pushReminders, setPushReminders] = useState(false)
+  const [pushPref, setPushPref] = useState(false)
   const [pushMsg, setPushMsg] = useState<string | null>(null)
+  const [calendarMsg, setCalendarMsg] = useState<string | null>(null)
+  const [calendarBusy, setCalendarBusy] = useState(false)
   const [exportBusy, setExportBusy] = useState(false)
   const [exportErr, setExportErr] = useState<string | null>(null)
   const [exportDone, setExportDone] = useState(false) // P1-23: Stacy's success line after a download
@@ -211,7 +227,10 @@ export function Settings() {
           const shown = reminderStateFromRow(data)
           reminderBaseline.current = shown
           setEmailReminders(shown.protocol)
-          setPushReminders(!!data.push_reminders)
+          const savedPush = !!data.push_reminders
+          setPushPref(savedPush)
+          setPushReminders(false) // a saved true alone renders OFF
+          if (SHOW_PUSH && savedPush) void hasLivePushSubscription().then(live => setPushReminders(live))
           setReminderTime(toWholeHour((data.reminder_time ?? '07:00').slice(0, 5)))
           setRetestReminders(shown.retest)
           setWeeklyDigest(shown.digest)
@@ -283,6 +302,22 @@ export function Settings() {
     return () => { live = false }
   }, [user?.id, deleteDone])
 
+  // ── P1-12: web-only .ics download (no native calendar). Ships with calendar-ics on 47aad435. ──
+  const handleAddToCalendar = async () => {
+    if (!SHOW_CALENDAR_ICS) return // P1-12 flag off: no request to calendar-ics, no error line
+    if (!session?.access_token) { setCalendarMsg(CAL.error); return }
+    setCalendarBusy(true)
+    setCalendarMsg(null)
+    const res = await fetchCalendarIcs({
+      supabaseUrl: import.meta.env.VITE_SUPABASE_URL,
+      anonKey: import.meta.env.VITE_SUPABASE_ANON_KEY,
+      accessToken: session.access_token,
+    })
+    if (res.ok) saveIcsDownload(res.filename, res.ics)
+    else setCalendarMsg(CAL.error)
+    setCalendarBusy(false)
+  }
+
   // ── Save notifications ─────────────────────────────────────────────────
   const handleSaveNotifications = async () => {
     if (!user) return
@@ -295,7 +330,7 @@ export function Settings() {
 
     const { error: nErr } = await supabase.from('notification_preferences').upsert({
       user_id: user.id,
-      push_reminders: pushReminders,
+      push_reminders: pushPref, // account value: a device that never subscribed does not turn push off for the account
       reminder_time: toWholeHour(reminderTime), // hour only: the sender ignores minutes (Stacy note 3b)
       timezone: browserTimezone,
       updated_at: new Date().toISOString(),
@@ -350,13 +385,20 @@ export function Settings() {
     setExportBusy(false)
   }
 
-  // ── Push on/off (FG-12, hidden behind SHOW_PUSH). On = subscribe + save; off = just clear the flag (saved with the form). ──
+  // ── Push on/off (FG-12 / P1-14, hidden behind SHOW_PUSH). On = tap -> permission -> subscribe -> save-push-subscription.
+  // Off = browser unsubscribe + {unsubscribe, endpoint} to the same function, and push_reminders = false saved with the form (as before). ──
   const handlePushToggle = async (on: boolean) => {
+    if (!SHOW_PUSH) return // P1-14 flag off: no prompt, no subscribe, no request
     setPushMsg(null)
-    if (!on) { setPushReminders(false); return }
-    const res = await enablePush((name, opts) => supabase.functions.invoke(name, opts), import.meta.env.VITE_VAPID_PUBLIC_KEY)
-    if (res.ok) setPushReminders(true)
-    else { setPushReminders(false); setPushMsg('Push notifications could not be turned on.') }
+    const post = makePushPost({
+      supabaseUrl: import.meta.env.VITE_SUPABASE_URL,
+      anonKey: import.meta.env.VITE_SUPABASE_ANON_KEY,
+      getAccessToken: () => session?.access_token ?? null,
+    })
+    if (!on) { setPushReminders(false); setPushPref(false); void disablePush({ post }); return }
+    const res = await enablePush({ post, vapidPublicKey: import.meta.env.VITE_VAPID_PUBLIC_KEY })
+    if (res.ok) { setPushReminders(true); setPushPref(true) }
+    else { setPushReminders(false); setPushMsg(pushMessageFor(res.reason)) }
   }
 
   // ── Request account deletion ───────────────────────────────────────────
@@ -395,6 +437,8 @@ export function Settings() {
               <input type="text" value={fullName} onChange={e => setFullName(e.target.value)} className="input" />
             </div>
 
+            {/* FG-22: hidden. Restore by setting SHOW_GENDER_HEIGHT_WEIGHT = true. No new copy. */}
+            {SHOW_GENDER_HEIGHT_WEIGHT && (
             <div>
               <p className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">Gender <span className="normal-case font-normal text-slate-400">(optional)</span></p>
               <div className="flex gap-2 flex-wrap">
@@ -415,8 +459,9 @@ export function Settings() {
                 ))}
               </div>
             </div>
+            )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className={SHOW_GENDER_HEIGHT_WEIGHT ? 'grid grid-cols-1 sm:grid-cols-3 gap-4' : undefined}>
               <div>
                 <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Age group</label>
                 <select value={ageBucket} onChange={e => setAgeBucket(e.target.value)} className="input">
@@ -424,6 +469,8 @@ export function Settings() {
                   {AGE_BUCKETS.map(b => (<option key={b.v} value={b.v}>{b.l}</option>))}
                 </select>
               </div>
+              {SHOW_GENDER_HEIGHT_WEIGHT && (
+              <>
               <div>
                 <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Height</label>
                 <select value={heightBucket} onChange={e => setHeightBucket(e.target.value)} className="input">
@@ -438,7 +485,11 @@ export function Settings() {
                   {WEIGHT_BUCKETS.map(b => (<option key={b.v} value={b.v}>{b.l}</option>))}
                 </select>
               </div>
+              </>
+              )}
             </div>
+            {/* FG-23: no units control exists. This flag is referenced so a form cannot be added un-gated. No new copy. */}
+            {SHOW_UNITS && null}
 
             {profileErr && <p className="text-xs text-red-700 bg-red-50 rounded-card px-3 py-2">{profileErr}</p>}
             <button onClick={handleSaveProfile} disabled={profileSaving} className="btn-primary text-sm flex items-center gap-1.5">
@@ -672,10 +723,27 @@ export function Settings() {
                   </div>
                 )}
 
+                {SHOW_CALENDAR_ICS && (
+                  <div className="space-y-1 border-t border-slate-200 pt-4">
+                    <button
+                      type="button"
+                      onClick={handleAddToCalendar}
+                      disabled={calendarBusy || !session}
+                      className="w-full rounded-xl border border-cobalt/20 bg-white py-2.5 px-3 text-sm font-semibold text-cobalt-ink flex items-center justify-center gap-2 disabled:opacity-60"
+                      data-testid="add-to-calendar"
+                    >
+                      {calendarBusy ? <Loader2 size={14} className="animate-spin" /> : <Calendar size={14} />}
+                      {CAL.button}
+                    </button>
+                    <p className="text-xs text-slate-500 pl-1">{CAL.help}</p>
+                    {calendarMsg && <p className="text-xs text-red-700 bg-red-50 rounded-card px-3 py-2">{calendarMsg}</p>}
+                  </div>
+                )}
+
                 {SHOW_PUSH && (
                   <ToggleRow
-                    title="Push notifications"
-                    subtitle="Browser push alerts (must allow in your browser)"
+                    title={PUSH_COPY.toggleTitle}
+                    subtitle={PUSH_COPY.toggleHelp}
                     checked={pushReminders}
                     onChange={handlePushToggle}
                     icon={<Bell size={14} className="text-slate-500" />}

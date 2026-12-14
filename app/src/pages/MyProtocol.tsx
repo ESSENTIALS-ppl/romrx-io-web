@@ -14,13 +14,19 @@ import { ReminderOptIn } from '../components/ReminderOptIn'
 import { localDateIso, localDateOfTimestamp, isCompletedToday, isUnexpectedSaveError, withoutDay } from '../lib/localDate'
 import { WEEK1_GOAL, WEEK1_COPY, week1Window, isInWeek1, week1Done, week1LocalDate, week1StartFrom, week1CountEnd } from '../lib/week1Goal'
 import { AddToHomeScreenTip } from '../components/AddToHomeScreenTip'
-import { SESSION_LENGTH_COPY, SESSION_LENGTHS, pickMovements, pickWithSlots, readSessionLength, sessionLengthKey, type SessionLength } from '../lib/sessionLength'
+import { SESSION_LENGTH_COPY, SESSION_LENGTHS, FULL_ROUNDS_LABEL, pickMovements, pickWithSlots, planSession, readSessionLength, sessionLengthKey, type SessionLength } from '../lib/sessionLength'
 import { WeeklyGoal } from '../components/WeeklyGoal'
 import { WEEKLY_GOAL_COPY } from '../lib/weeklyGoal'
 import { GuidedPlayer } from '../components/GuidedPlayer'
 import { PLAYER_COPY } from '../lib/guidedPlayer'
+import { fetchDoneIds, insertDone, deleteDone, deleteDay, completionRows, checkedIds, allChecked, missingIds, uniqueIds } from '../lib/todayCompletions'
+import { EXERCISES_TABLE, baseRows } from '../lib/exerciseSource'
+import { markSessionLogged } from '../lib/sessionLoggedOnce'
 import { SoloChallenge } from '../components/SoloChallenge'
 import { QuickCheckBanner } from '../components/QuickCheckBanner'
+import { RombotCheckinCard } from '../components/RombotCheckin'
+import { SessionFeel } from '../components/SessionFeel'
+import { SHOW_SESSION_FEEDBACK } from '../lib/sessionFeedback'
 import {
   bandFull,
   jointBandsForAssessment,
@@ -91,7 +97,7 @@ interface SessionLog {
 }
 
 // ---- Rotation --------------------------------------------------------------
-const ROTATION: Record<number, number> = {
+export const ROTATION: Record<number, number> = {
   1: 0, 2: 1, 3: 2, 4: 0, 5: 1, 6: 2, 0: 0,
 }
 const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
@@ -238,7 +244,7 @@ function scoreJoints(assessment: Assessment, bands: Map<string, BandScore>): Sco
 // ---- DB drill loader -------------------------------------------------------
 // Some joints have both short (`hip_flex`) and long (`hip_flexion`) rows.
 // We accept both, prefer short-form rows, and always fall back to long-form.
-const JOINT_KEY_ALIASES: Record<string, string[]> = {
+export const JOINT_KEY_ALIASES: Record<string, string[]> = {
   hip_er:        ['hip_er'],
   hip_ir:        ['hip_ir'],
   hip_abd:       ['hip_abd', 'hip_abduction'],
@@ -289,7 +295,7 @@ function dedupeExercises(scoped: DbExercise[]): DbExercise[] {
   return Array.from(byKey.values())
 }
 
-function groupByJoint(rows: DbExercise[]): Record<string, Prescription> {
+export function groupByJoint(rows: DbExercise[]): Record<string, Prescription> {
   const out: Record<string, Prescription> = {}
   for (const rxKey of Object.keys(JOINT_KEY_ALIASES)) {
     const aliases = JOINT_KEY_ALIASES[rxKey]
@@ -390,9 +396,9 @@ function WhyStatement({ heading, body }: { heading: string; body: string }) {
 }
 
 // ---- Today movement card ---------------------------------------------------
-function TodayMovementCard({ rx, index }: { rx: Rx; index: number }) {
+// Nov 30 2026: the circle is controlled by TodayCard (one source of truth with the player and Mark Today Complete).
+function TodayMovementCard({ rx, index, checked, onToggle }: { rx: Rx; index: number; checked: boolean; onToggle: () => void }) {
   const [open, setOpen] = useState(false)
-  const [checked, setChecked] = useState(false)
   const labels = ['Movement 1', 'Movement 2', 'Movement 3']
 
   return (
@@ -402,7 +408,10 @@ function TodayMovementCard({ rx, index }: { rx: Rx; index: number }) {
     )}>
       <div className="flex items-start gap-3 px-3.5 py-3">
         <button
-          onClick={() => setChecked(c => !c)}
+          onClick={onToggle}
+          aria-pressed={checked}
+          aria-label={rx.name}
+          data-testid="movement-check"
           className="mt-0.5 shrink-0 text-cobalt hover:scale-110 transition-transform"
         >
           {checked
@@ -466,11 +475,13 @@ function TodayMovementCard({ rx, index }: { rx: Rx; index: number }) {
 interface TodayCardProps {
   ranked: ScoredJoint[]
   rxLibrary: Record<string, Prescription>
+  /** Length tiers: the area's whole Base library (sports 'general'), used only to add movements to Full. */
+  areaLibrary?: Record<string, Prescription>
   assessedAt: string
   userId: string
   assessmentId?: string | null
 }
-function TodayCard({ ranked, rxLibrary, assessedAt, userId, assessmentId }: TodayCardProps) {
+export function TodayCard({ ranked, rxLibrary, areaLibrary, assessedAt, userId, assessmentId }: TodayCardProps) {
   const todayDow = new Date().getDay()
   const todayPriorityIndex = ROTATION[todayDow]
   const todayPriority = ranked[Math.min(todayPriorityIndex, ranked.length - 1)]
@@ -562,16 +573,35 @@ function TodayCard({ ranked, rxLibrary, assessedAt, userId, assessmentId }: Toda
     return () => { document.removeEventListener('visibilitychange', check); window.removeEventListener('focus', check) }
   }, [])
 
-  const completedToday = isCompletedToday(dbToday, log.sessions, todayIso)
+  // Nov 30 2026: today's movement checkmarks come from protocol_completions (lib/todayCompletions.ts).
+  const [doneIds, setDoneIds] = useState<Set<string>>(() => new Set())
+  const loadDone = useCallback(() => {
+    if (!userId) return
+    const day = localDateIso()
+    fetchDoneIds(supabase, userId, day).then((ids) => { if (ids) setDoneIds(ids) })
+    supabase.from('protocol_sessions').select('session_date').eq('user_id', userId).eq('session_date', day).limit(1)
+      .then(({ data, error }) => { if (!error && data) setDbToday(data.length > 0) })
+  }, [userId])
+  useEffect(() => { loadDone() }, [loadDone, todayIso])
+  // Another device may have checked movements: re-read when the tab comes back.
+  useEffect(() => {
+    const onVis = () => { if (document.visibilityState === 'visible') loadDone() }
+    document.addEventListener('visibilitychange', onVis)
+    return () => document.removeEventListener('visibilitychange', onVis)
+  }, [loadDone])
 
-  const handleMarkComplete = useCallback(() => {
+  const todayJoint = todayPriority?.def.key ?? todayPriority?.def.rxKey ?? null
+  const currentMovementIds = useCallback((): string[] => {
+    const rxToday = todayPriority ? rxLibrary[todayPriority.def.rxKey] : null
+    const rxAreaToday = todayPriority ? areaLibrary?.[todayPriority.def.rxKey] ?? null : null
+    return uniqueIds(pickMovements<Rx>(rxToday, sessionLength, rxAreaToday).map(m => m.id)) // P1-19: the chosen length
+  }, [todayPriority, rxLibrary, areaLibrary, sessionLength])
+
+  /** Write the day (protocol_sessions). Same P1-05 logic as before. */
+  const writeDay = useCallback(() => {
     const todayIso = localDateIso() // P1-05: local calendar day, not the UTC day
     setTodayIso(todayIso)
     const protocolDay = `P${todayPriorityIndex + 1}`
-    // P1-22: write protocol_completions (one row per Today-card movement).
-    const joint = todayPriority?.def.key ?? todayPriority?.def.rxKey ?? null
-    const rxToday = todayPriority ? rxLibrary[todayPriority.def.rxKey] : null
-    const movements: Rx[] = pickMovements<Rx>(rxToday, sessionLength) // P1-19: the movements of the chosen length (standard = the 3 as before)
     const hadTodayCached = log.sessions.includes(todayIso) // was already saved before this tap
     setLog(prev => {
       const sessions = prev.sessions.includes(todayIso)
@@ -586,8 +616,9 @@ function TodayCard({ ranked, rxLibrary, assessedAt, userId, assessmentId }: Toda
       user_id: userId,
       session_date: todayIso,
       protocol_day: protocolDay,
-    }, { onConflict: 'user_id,session_date' }).then(async ({ error }) => {
+    }, { onConflict: 'user_id,session_date' }).then(({ error }) => {
       if (!error || error.code === '23505') { refreshCount(); refreshWeek1() } // 23505 = already logged today
+      if (!error || error.code === '23505') markSessionLogged(userId, todayIso) // once-per-day session logged guard (Nov 30 2026)
       if (isUnexpectedSaveError(error)) {
         // P1-05: the save did not land, so undo the optimistic "completed" (no stale tick until reload).
         setDbToday(false)
@@ -599,24 +630,57 @@ function TodayCard({ ranked, rxLibrary, assessedAt, userId, assessmentId }: Toda
           })
         }
       }
-      // P1-22: completions only after a session write that succeeded (as in 41b947e7).
-      if (error) return
-      // Completions are best-effort: a failure must not undo the session log.
-      try {
-        const rows = (movements.length ? movements : [null]).map((m) => ({
-          user_id: userId,
-          assessment_id: assessmentId ?? null,
-          exercise_id: m?.id ?? null,
-          joint,
-          completed_at: new Date().toISOString(),
-        }))
-        const { error: cErr } = await supabase.from('protocol_completions').insert(rows)
-        if (cErr) console.error('protocol_completions insert failed:', cErr.message)
-      } catch (e) {
-        console.error('protocol_completions insert threw:', e)
-      }
     })
-  }, [storageKey, userId, todayPriorityIndex, refreshCount, refreshWeek1, assessmentId, todayPriority, rxLibrary, log.sessions, sessionLength])
+  }, [storageKey, userId, todayPriorityIndex, refreshCount, refreshWeek1, log.sessions])
+
+  /** Check movements off (rows only for ones not yet written today). */
+  const writeMovements = useCallback(async (ids: string[]) => {
+    const add = missingIds(ids, doneIds)
+    if (add.length === 0) return true
+    setDoneIds(prev => new Set([...prev, ...add]))
+    const ok = await insertDone(supabase, completionRows(userId, assessmentId, todayJoint, add))
+    if (!ok) setDoneIds(prev => { const n = new Set(prev); add.forEach(id => n.delete(id)); return n })
+    return ok
+  }, [doneIds, userId, assessmentId, todayJoint])
+
+  // Mark Today Complete: every movement checked, then the day. (P1-22's per-movement rows are now written first, so
+  // the zz_pc_protocol_session fallback trigger sees them and adds no day-only row.)
+  const handleMarkComplete = useCallback(() => {
+    const ids = currentMovementIds()
+    // Movement rows first (circles check at once, optimistic), then the day, even if a movement row failed.
+    void writeMovements(ids).finally(writeDay)
+  }, [currentMovementIds, writeMovements, writeDay])
+
+  const completedToday = isCompletedToday(dbToday, log.sessions, todayIso)
+
+  /** Check one movement; the day is written once every movement is checked. */
+  const checkMovement = useCallback((id: string) => {
+    const ids = currentMovementIds()
+    if (completedToday || doneIds.has(id)) return
+    const last = allChecked(ids, new Set([...doneIds, id]), false)
+    void writeMovements([id]).finally(() => { if (last) writeDay() })
+  }, [currentMovementIds, completedToday, doneIds, writeMovements, writeDay])
+
+  /** Uncheck one movement; a done day is un-done, and the other movements keep their checks. */
+  const uncheckMovement = useCallback(async (id: string) => {
+    const day = localDateIso()
+    const ids = currentMovementIds()
+    if (completedToday) {
+      const keep = ids.filter(x => x !== id)
+      await writeMovements(keep)
+      setDbToday(false)
+      setLog(prev => {
+        const next: SessionLog = { ...prev, sessions: withoutDay(prev.sessions, day) }
+        try { localStorage.setItem(storageKey, JSON.stringify(next)) } catch { /* ignore */ }
+        return next
+      })
+      const ok = await deleteDay(supabase, userId, day)
+      if (ok) { refreshCount(); refreshWeek1() } else setDbToday(true)
+    }
+    setDoneIds(prev => { const n = new Set(prev); n.delete(id); return n })
+    const ok = await deleteDone(supabase, userId, id, day)
+    if (!ok) loadDone()
+  }, [currentMovementIds, completedToday, writeMovements, storageKey, userId, refreshCount, refreshWeek1, loadDone])
 
   const week1 = week1Window(week1StartFrom(assessedAt))
   const showWeek1 = isInWeek1(week1LocalDate(), week1) // P1-04: the user's local day
@@ -631,14 +695,20 @@ function TodayCard({ ranked, rxLibrary, assessedAt, userId, assessmentId }: Toda
   const retestDateStr = retestDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
 
   const rx = todayPriority ? rxLibrary[todayPriority.def.rxKey] : null
+  const rxArea = todayPriority ? areaLibrary?.[todayPriority.def.rxKey] ?? null : null // length tiers: Full's extra movements
   // P1-19: standard is today's card unchanged; quick and full only once the chooser has words (SESSION_LENGTH_COPY).
-  const todayMovements: Rx[] = pickMovements<Rx>(rx, sessionLength)
-  // P1-20 + P1-19: the player plays the movements of the chosen session length, each with its slot (timed vs reps)
-  const playerMovements = useMemo(
-    () => pickWithSlots<Rx>(rx, sessionLength).map(({ item, slot }) => ({ name: item.name, dose: item.dose, slot })),
-    [rx, sessionLength],
-  )
+  const todayMovements: Rx[] = pickMovements<Rx>(rx, sessionLength, rxArea)
+  // Length tiers (small pool): Full = the Standard set done 2 rounds; the card shows FULL_ROUNDS_LABEL.
+  const todayRounds = planSession<Rx>(rx, sessionLength, rxArea).rounds
+  // P1-20 + P1-19: the player plays the movements of the chosen session length, each with its slot (timed vs reps).
+  // With 2 rounds the player plays the same set twice (same names and doses).
+  const playerMovements = useMemo(() => {
+    // Nov 30 2026: id (to check the movement off), the approved cue and the clip ride along; sides come from the dose.
+    const one = pickWithSlots<Rx>(rx, sessionLength, rxArea).map(({ item, slot }) => ({ id: item.id, name: item.name, dose: item.dose, slot, cue: item.cue, videoUrl: item.video_url }))
+    return planSession<Rx>(rx, sessionLength, rxArea).rounds === 2 ? [...one, ...one] : one
+  }, [rx, rxArea, sessionLength])
   const [playerOpen, setPlayerOpen] = useState(false)
+  const checkedNow = checkedIds(todayMovements.map(m => m.id), doneIds, completedToday)
 
   return (
     <div className="rounded-card border-2 border-cobalt bg-white shadow-md overflow-hidden">
@@ -723,9 +793,15 @@ function TodayCard({ ranked, rxLibrary, assessedAt, userId, assessmentId }: Toda
 
       {todayMovements.length > 0 && (
         <div className="px-5 pb-4 space-y-2">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">Today's movements</p>
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Today's movements</p>
+            {todayRounds === 2 && (
+              <span className="text-xs bg-cobalt-light text-cobalt font-semibold px-2.5 py-0.5 rounded-full" data-rounds="2">{FULL_ROUNDS_LABEL}</span>
+            )}
+          </div>
           {todayMovements.map((m, i) => (
-            <TodayMovementCard key={m.id} rx={m} index={i} />
+            <TodayMovementCard key={m.id} rx={m} index={i} checked={checkedNow.has(m.id)}
+              onToggle={() => { if (checkedNow.has(m.id)) void uncheckMovement(m.id); else checkMovement(m.id) }} />
           ))}
         </div>
       )}
@@ -738,7 +814,7 @@ function TodayCard({ ranked, rxLibrary, assessedAt, userId, assessmentId }: Toda
         </div>
       )}
       {PLAYER_COPY && playerOpen && (
-        <GuidedPlayer copy={PLAYER_COPY} movements={playerMovements} completedToday={completedToday} onMarkComplete={handleMarkComplete} onClose={() => setPlayerOpen(false)} />
+        <GuidedPlayer copy={PLAYER_COPY} movements={playerMovements} completedToday={completedToday} onMarkComplete={handleMarkComplete} onMovementDone={checkMovement} onClose={() => setPlayerOpen(false)} />
       )}
 
       <div className="px-5 pb-5">
@@ -750,6 +826,8 @@ function TodayCard({ ranked, rxLibrary, assessedAt, userId, assessmentId }: Toda
             Completed today
           </div>
         ) : null}
+        {/* P1-18: "How did that feel?" once per session; renders nothing while SHOW_SESSION_FEEDBACK is false */}
+        {SHOW_SESSION_FEEDBACK && completedToday && <div className="mt-3 empty:hidden"><SessionFeel userId={userId} sessionDate={todayIso} refreshKey={dbSessionCount} /></div>}
         {/* P1-01: offer the reminder right after session 1 (Stacy B); hidden once opted in or dismissed */}
         {completedToday && dbSessionCount === 1 && (
           <div className="mt-3"><ReminderOptIn userId={userId} placement="after_session" /></div>
@@ -998,6 +1076,9 @@ export function MyProtocol() {
   const { assessment, jointScores, loading } = useProfile(user?.id)
   const [tab, setTab] = useState<'daily' | 'full'>('daily')
   const [rxLibrary, setRxLibrary] = useState<Record<string, Prescription>>({})
+  // Length tiers (Nov 24 2026): the saved protocol has exactly 1 exercise, 1 stretch and 1 foam roll per joint, so Full
+  // built from it alone equals Standard. Full adds the area's other movements from this read of the Base library.
+  const [areaLibrary, setAreaLibrary] = useState<Record<string, Prescription>>({})
   const [rxLoading, setRxLoading]  = useState(true)
   // FG-17: the saved protocol (public.protocols, one row per exercise, written by the server when the assessment is scored)
   // is the single source of truth, the same rows ROMBot reads. undefined = still loading, null = none saved (fall back to the old local pick).
@@ -1048,6 +1129,23 @@ export function MyProtocol() {
     return localRanked
   }, [scored, problemOrder, assessment, savedProtocol])
 
+  // Length tiers: the Base library for the ranked joints (read only, same query as the no-saved-protocol path below).
+  useEffect(() => {
+    const aliases = ranked.flatMap(r => JOINT_KEY_ALIASES[r.def.rxKey] ?? [r.def.rxKey])
+    if (aliases.length === 0) { setAreaLibrary({}); return }
+    let cancelled = false
+    supabase
+      .from(EXERCISES_TABLE)
+      .select('id, joint_key, exercise_type, name, sets, reps, coaching_cue, video_url, sports')
+      .in('joint_key', aliases)
+      .contains('sports', ['general'])
+      .then(({ data, error }) => {
+        if (cancelled) return
+        setAreaLibrary(error ? {} : groupByJoint(baseRows((data ?? []) as DbExercise[], true)))
+      })
+    return () => { cancelled = true }
+  }, [ranked])
+
   // Fetch drills for the top-3 priority joints from Supabase.
   useEffect(() => {
     if (savedProtocol === undefined) return // wait for the saved protocol lookup
@@ -1055,7 +1153,7 @@ export function MyProtocol() {
     if (savedProtocol && savedProtocol.exerciseIds.length > 0) {
       setRxLoading(true)
       supabase
-        .from('exercises')
+        .from(EXERCISES_TABLE)
         .select('id, joint_key, exercise_type, name, sets, reps, coaching_cue, video_url, sports')
         .in('id', savedProtocol.exerciseIds)
         .then(({ data, error }) => {
@@ -1063,7 +1161,7 @@ export function MyProtocol() {
             console.error('exercises load error:', error.message)
             setRxLibrary({})
           } else {
-            setRxLibrary(groupByJoint((data ?? []) as DbExercise[]))
+            setRxLibrary(groupByJoint(baseRows((data ?? []) as DbExercise[], false)))
           }
           setRxLoading(false)
         })
@@ -1073,7 +1171,7 @@ export function MyProtocol() {
     if (wantedAliases.length === 0) { setRxLoading(false); return }
     setRxLoading(true)
     supabase
-      .from('exercises')
+      .from(EXERCISES_TABLE)
       .select('id, joint_key, exercise_type, name, sets, reps, coaching_cue, video_url, sports')
       .in('joint_key', wantedAliases)
       .contains('sports', ['general'])
@@ -1082,7 +1180,7 @@ export function MyProtocol() {
           console.error('exercises load error:', error.message)
           setRxLibrary({})
         } else {
-          setRxLibrary(groupByJoint((data ?? []) as DbExercise[]))
+          setRxLibrary(groupByJoint(baseRows((data ?? []) as DbExercise[], true)))
         }
         setRxLoading(false)
       })
@@ -1137,6 +1235,8 @@ export function MyProtocol() {
       {/* Daily (P1-03: Today card first, WHY collapsed under it) */}
       {tab === 'daily' && (
         <>
+          {/* P1-17: day 3 ROMBot note, only while unread */}
+          {user && <RombotCheckinCard userId={user.id} />}
           {rxLoading ? (
             <div className="py-8 flex justify-center"><Spinner /></div>
           ) : (
@@ -1144,6 +1244,7 @@ export function MyProtocol() {
               <TodayCard
                 ranked={ranked}
                 rxLibrary={rxLibrary}
+                areaLibrary={areaLibrary}
                 assessedAt={assessedAt}
                 userId={user.id}
                 assessmentId={assessmentId}

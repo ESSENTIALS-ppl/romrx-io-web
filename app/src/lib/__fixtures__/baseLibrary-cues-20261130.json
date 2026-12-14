@@ -1,0 +1,1492 @@
+[
+ {
+  "id": "cff4700b-482f-4dad-8412-638860abf23c",
+  "joint_key": "ankle_df",
+  "exercise_type": "foam_roll",
+  "name": "Calf Foam Roll",
+  "sets": null,
+  "reps": "30-60 sec per leg",
+  "coaching_cue": "Sit with a roller under one calf and cross the other leg on top. Roll slowly from just above the ankle to just below the knee. Switch legs.",
+  "video_url": null
+ },
+ {
+  "id": "42612ed8-c5fd-4cc0-8c76-572937b8d97b",
+  "joint_key": "ankle_df",
+  "exercise_type": "foam_roll",
+  "name": "Calf Foam Roll",
+  "sets": null,
+  "reps": "3 x 30 sec per leg (90 sec total)",
+  "coaching_cue": "Sit with roller under calf, other leg crossed on top for pressure. Roll from Achilles to below knee. Rotate leg in/out for medial/lateral fibers. Hold tender spots 20-30 sec.",
+  "video_url": null
+ },
+ {
+  "id": "7bae33a2-0469-4266-808e-8e641866e34d",
+  "joint_key": "ankle_df",
+  "exercise_type": "resistance",
+  "name": "Banded Ankle Dorsiflexion",
+  "sets": null,
+  "reps": "10-15 reps each side, 2-3 sets daily",
+  "coaching_cue": "Band anchored low behind, looped over front of ankle. Step forward for tension. Lunge driving knee over toes. Band facilitates posterior talar glide.",
+  "video_url": null
+ },
+ {
+  "id": "251f72c2-367f-44b6-b5b9-56c9d1831ec5",
+  "joint_key": "ankle_df",
+  "exercise_type": "resistance",
+  "name": "Banded Ankle Dorsiflexion",
+  "sets": 3,
+  "reps": "10-15 reps each side",
+  "coaching_cue": "Anchor a band low behind you and loop it over the front of your ankle. Step forward so the band is snug. Lunge your knee forward over your toes with your heel down.",
+  "video_url": null
+ },
+ {
+  "id": "d9cc93bf-918f-4454-87f5-54b08348f52b",
+  "joint_key": "ankle_df",
+  "exercise_type": "resistance",
+  "name": "Knee-to-Wall Mobilization",
+  "sets": 3,
+  "reps": "10-15 reps each side",
+  "coaching_cue": "Stand a few inches from a wall. Drive your knee toward the wall over your toes with your heel down. Move your foot back a little as you get closer.",
+  "video_url": null
+ },
+ {
+  "id": "b3a8f0de-d03d-43b4-bb28-bca6c2de822d",
+  "joint_key": "ankle_df",
+  "exercise_type": "resistance",
+  "name": "Knee-to-Wall Mobilization",
+  "sets": null,
+  "reps": "10-15 reps each side, 2-3 sets daily",
+  "coaching_cue": "Stand 2-3 inches from wall. Drive knee toward wall over toes keeping HEEL DOWN. Move foot back if knee touches easily.",
+  "video_url": null
+ },
+ {
+  "id": "4fab4fa6-ff58-46d8-b5d4-dfbf706886ee",
+  "joint_key": "ankle_df",
+  "exercise_type": "resistance",
+  "name": "Seated Calf Raise (Soleus Focus)",
+  "sets": 3,
+  "reps": "12-15 reps",
+  "coaching_cue": "Sit with the balls of your feet on the edge of a low step and a weight you can control, such as a dumbbell, on your knees. Lower your heels below the step, then lift them as high as you can. Lower slowly over 3 seconds. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "beb5fe37-6699-4c4a-89be-7228bf62ca7f",
+  "joint_key": "ankle_df",
+  "exercise_type": "resistance",
+  "name": "Seated Calf Raise (Soleus Focus)",
+  "sets": 3,
+  "reps": "12-15 reps",
+  "coaching_cue": "Sit with feet on elevated surface, weight on knees. Lower heels below platform (full DF stretch), push to full plantarflexion. 3-second descent.",
+  "video_url": null
+ },
+ {
+  "id": "c1e1fe9a-c954-4c70-9108-5d8349af0583",
+  "joint_key": "ankle_df",
+  "exercise_type": "stretch",
+  "name": "Bent-Knee Soleus Stretch",
+  "sets": 3,
+  "reps": "30-60 sec each side",
+  "coaching_cue": "Face a wall with one foot back. Bend both knees and shift your weight over the back foot with the heel down. Hold, then switch sides.",
+  "video_url": null
+ },
+ {
+  "id": "46d5dce7-6f3f-4d6d-b699-6dda2e813ee1",
+  "joint_key": "ankle_df",
+  "exercise_type": "stretch",
+  "name": "Bent-Knee Soleus Stretch",
+  "sets": null,
+  "reps": "30-60 sec each side, 2-3 sets daily",
+  "coaching_cue": "Same as gastroc stretch but BOTH knees bent. Shift weight over back foot. Feel stretch lower in calf near Achilles.",
+  "video_url": null
+ },
+ {
+  "id": "e0203f4d-24ff-4c82-a49e-64764ea2d656",
+  "joint_key": "ankle_df",
+  "exercise_type": "stretch",
+  "name": "Standing Gastrocnemius Stretch (Straight Knee)",
+  "sets": null,
+  "reps": "30-60 sec each side, 2-3 sets daily",
+  "coaching_cue": "Face wall, step back with leg to stretch, keep knee STRAIGHT. Front knee bends, shift hips forward. Back heel stays down.",
+  "video_url": null
+ },
+ {
+  "id": "7a632e12-09cb-428b-bc67-d56d77772e42",
+  "joint_key": "ankle_df",
+  "exercise_type": "stretch",
+  "name": "Standing Gastrocnemius Stretch (Straight Knee)",
+  "sets": 3,
+  "reps": "30-60 sec each side",
+  "coaching_cue": "Face a wall and step one leg back. Keep the back knee straight and the back heel down. Bend your front knee and shift your hips forward. Hold, then switch sides. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "5a1aae44-1d78-4c32-8570-82175de27d3b",
+  "joint_key": "cervical_extension",
+  "exercise_type": "foam_roll",
+  "name": "Thoracic Spine Extension (Supports Cervical Extension)",
+  "sets": null,
+  "reps": "60-90 sec",
+  "coaching_cue": "Lie on your back with the roller across your mid-back and hands behind your head. Breathe out and let your upper back arch over the roller. Move the roller a little and repeat. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "fcc8298f-0bb3-41b4-b373-992ffa40a3bf",
+  "joint_key": "cervical_extension",
+  "exercise_type": "resistance",
+  "name": "Isometric Neck Extension (Hand Resistance)",
+  "sets": 3,
+  "reps": "up to 5 reps, holds up to 5 sec each",
+  "coaching_cue": "Isometric Neck Extension (Hand Resistance)\n\nPurpose: A light neck hold, pressing your head back into your hands.\n\nDose: 3 sets x up to 5 reps, holds up to 5 sec each\n\nSteps:\n1. Sit or stand tall with your head level and your eyes forward.\n2. Clasp both hands behind your head.\n3. Push your head back lightly into your hands and keep your head still. Build the push slowly over 2 seconds.\n4. Hold for up to 5 seconds. Breathe slowly and do not hold your breath.\n5. Ease off slowly over 2 seconds, then rest.\n6. Repeat up to 5 times, then rest before the next set. Keep the push light. If your jaw, face, or shoulders tense up, ease off.\n\nStop if you feel pain, numbness, tingling, dizziness, blurred or double vision, a new headache, or trouble speaking or swallowing. If it does not go away, see a doctor. If you think it is an emergency, call 911.\n\nGeneral exercise information, not medical advice.",
+  "video_url": null
+ },
+ {
+  "id": "33c19a3a-bb3d-4402-8e09-5504fe5bae9b",
+  "joint_key": "cervical_extension",
+  "exercise_type": "resistance",
+  "name": "Prone Chin Tuck with Head Lift",
+  "sets": 3,
+  "reps": "10 reps",
+  "coaching_cue": "Lie face down with your forehead resting on a folded towel. Gently tuck your chin and lift your head a little off the towel. Lower slowly. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "18390c0a-b4ee-426d-8f82-4461fb451450",
+  "joint_key": "cervical_extension",
+  "exercise_type": "resistance",
+  "name": "Quadruped Neck Retraction/Extension",
+  "sets": 3,
+  "reps": "10-12 reps",
+  "coaching_cue": "Start on your hands and knees with your head in line with your back. Slide your chin back, then slowly look up a little and return. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "bfb3eb81-13e1-4e17-b894-56037cdf9b67",
+  "joint_key": "cervical_extension",
+  "exercise_type": "stretch",
+  "name": "Anterior Scalene Stretch",
+  "sets": 3,
+  "reps": "20-30 sec each side",
+  "coaching_cue": "Sit tall and hold your collarbone down on one side with your fingers. Tilt your ear toward the other shoulder and lift your chin a little. Hold, then switch sides. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "3735b7f4-05f0-471a-b8bb-b3a503142016",
+  "joint_key": "cervical_extension",
+  "exercise_type": "stretch",
+  "name": "SCM (Sternocleidomastoid) Stretch",
+  "sets": 3,
+  "reps": "30 sec each side",
+  "coaching_cue": "Sit tall and hold your collarbone down with one hand. Turn your head away from that side and tilt your chin up a little. Hold, then switch sides. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "3785bef2-feba-401d-9dec-8a5bd332e081",
+  "joint_key": "cervical_flexion",
+  "exercise_type": "foam_roll",
+  "name": "Suboccipital Foam Roller Release",
+  "sets": null,
+  "reps": "60-90 sec",
+  "coaching_cue": "Lie on back, roller perpendicular to spine at base of skull. Small yes-nods (chin tuck/release) and slow no-rotations. Hold tender spots.",
+  "video_url": null
+ },
+ {
+  "id": "821812cd-0392-4b68-b655-13aadd8e0d2b",
+  "joint_key": "cervical_flexion",
+  "exercise_type": "foam_roll",
+  "name": "Suboccipital Foam Roller Release",
+  "sets": null,
+  "reps": "60-90 sec",
+  "coaching_cue": "Lie on your back with a roller across the base of your skull. Make small yes nods with your chin. Move slowly. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "ec2a0fa3-8ca2-4c5b-b3fb-fbb56c62b1ab",
+  "joint_key": "cervical_flexion",
+  "exercise_type": "resistance",
+  "name": "Banded Neck Flexion",
+  "sets": 3,
+  "reps": "10-15 reps",
+  "coaching_cue": "Put a band around the back of your head and hold both ends in front of you. Slowly bring your chin toward your chest against the band. Return slowly. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "1ab46629-07fa-4023-b5d1-5f1e5e497f73",
+  "joint_key": "cervical_flexion",
+  "exercise_type": "resistance",
+  "name": "Banded Neck Flexion",
+  "sets": 3,
+  "reps": "10-15 reps",
+  "coaching_cue": "Band around back of head, hold both ends in front. Slowly flex neck bringing chin toward chest against band resistance. Control the eccentric.",
+  "video_url": null
+ },
+ {
+  "id": "313524e1-7bb0-4d7c-9cca-c588b3d593ff",
+  "joint_key": "cervical_flexion",
+  "exercise_type": "resistance",
+  "name": "Isometric Neck Flexion (Hand Resistance)",
+  "sets": 3,
+  "reps": "up to 5 reps, holds up to 5 sec each",
+  "coaching_cue": "Isometric Neck Flexion (Hand Resistance)\n\nPurpose: A light neck hold, pressing your forehead forward into your hands.\n\nDose: 3 sets x up to 5 reps, holds up to 5 sec each\n\nSteps:\n1. Sit or stand tall with your head level and your eyes forward.\n2. Place both palms on your forehead.\n3. Push your head forward lightly into your hands and keep your head still. Build the push slowly over 2 seconds.\n4. Hold for up to 5 seconds. Breathe slowly and do not hold your breath.\n5. Ease off slowly over 2 seconds, then rest.\n6. Repeat up to 5 times, then rest before the next set. Keep the push light. If your jaw, face, or shoulders tense up, ease off.\n\nStop if you feel pain, numbness, tingling, dizziness, blurred or double vision, a new headache, or trouble speaking or swallowing. If it does not go away, see a doctor. If you think it is an emergency, call 911.\n\nGeneral exercise information, not medical advice.",
+  "video_url": null
+ },
+ {
+  "id": "3f741993-b84a-486f-96f8-0c545bb46c41",
+  "joint_key": "cervical_flexion",
+  "exercise_type": "resistance",
+  "name": "Isometric Neck Flexion (Hand Resistance)",
+  "sets": 3,
+  "reps": "up to 5 reps, holds up to 5 sec each",
+  "coaching_cue": "Isometric Neck Flexion (Hand Resistance)\n\nPurpose: A light neck hold, pressing your forehead forward into your hands.\n\nDose: 3 sets x up to 5 reps, holds up to 5 sec each\n\nSteps:\n1. Sit or stand tall with your head level and your eyes forward.\n2. Place both palms on your forehead.\n3. Push your head forward lightly into your hands and keep your head still. Build the push slowly over 2 seconds.\n4. Hold for up to 5 seconds. Breathe slowly and do not hold your breath.\n5. Ease off slowly over 2 seconds, then rest.\n6. Repeat up to 5 times, then rest before the next set. Keep the push light. If your jaw, face, or shoulders tense up, ease off.\n\nStop if you feel pain, numbness, tingling, dizziness, blurred or double vision, a new headache, or trouble speaking or swallowing. If it does not go away, see a doctor. If you think it is an emergency, call 911.\n\nGeneral exercise information, not medical advice.",
+  "video_url": null
+ },
+ {
+  "id": "664720b2-e781-4a2e-9bfd-a90723e4c908",
+  "joint_key": "cervical_flexion",
+  "exercise_type": "resistance",
+  "name": "Supine Chin Tuck with Head Lift",
+  "sets": 3,
+  "reps": "10 reps with 5-10 sec holds",
+  "coaching_cue": "Lie on back, gently tuck chin (double chin). While maintaining tuck, slowly lift head 1-2 inches. Feel front-of-neck muscles. Lower with control.",
+  "video_url": null
+ },
+ {
+  "id": "76e54275-d17c-4b80-8d1f-d811e198ac12",
+  "joint_key": "cervical_flexion",
+  "exercise_type": "resistance",
+  "name": "Supine Chin Tuck with Head Lift",
+  "sets": 3,
+  "reps": "10 reps, 5-10 sec holds",
+  "coaching_cue": "Lie on your back and gently tuck your chin. Keep the tuck and lift your head 1 to 2 inches off the floor. Lower slowly. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "4df3788c-5e2c-4f74-9a64-b53ce91137ae",
+  "joint_key": "cervical_flexion",
+  "exercise_type": "stretch",
+  "name": "Suboccipital Stretch (Chin Tuck Overpressure)",
+  "sets": 3,
+  "reps": "30 sec",
+  "coaching_cue": "Sit tall with your chin slightly tucked. Use your fingers on your chin to press it gently back. Hold. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "0b0c89a9-733a-4c75-b26e-eee22057f187",
+  "joint_key": "cervical_flexion",
+  "exercise_type": "stretch",
+  "name": "Suboccipital Stretch (Chin Tuck Overpressure)",
+  "sets": null,
+  "reps": "30 sec, 2-3 sets daily",
+  "coaching_cue": "Sit upright, chin slightly tucked. Fingers on chin apply gentle backward pressure. Other hand cups back of head, gentle downward pressure at base of skull.",
+  "video_url": null
+ },
+ {
+  "id": "b9838ba2-031e-44a8-87d7-066caea3fbd5",
+  "joint_key": "cervical_lateral_flexion",
+  "exercise_type": "foam_roll",
+  "name": "Lateral Neck/Upper Trap Release",
+  "sets": null,
+  "reps": "60 sec each side",
+  "coaching_cue": "Lie on your back with a ball or roller under the muscle between your neck and your shoulder on one side. Keep the pressure light. Make small, slow movements and let your head tilt gently away from that side. Switch sides. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "95482802-8970-421e-91d2-c82c193a1929",
+  "joint_key": "cervical_lateral_flexion",
+  "exercise_type": "resistance",
+  "name": "Banded Lateral Neck Flexion",
+  "sets": 3,
+  "reps": "10 reps each side",
+  "coaching_cue": "Banded Lateral Neck Flexion\n\nPurpose: A slow side tilt of the head against a light band.\n\nDose: 3 sets x 10 reps each side\n\nSteps:\n1. Anchor a light band at head height, or have a partner hold one end at head height. Check that the anchor is secure, or that your partner holds the band still and does not pull.\n2. Sit or stand tall with one side facing the anchor. Hold the band against the side of your head with one hand, with only a little tension.\n3. Keep your shoulders level. Slowly tilt your head away from the anchor against the band, only a short way and only as far as feels comfortable. Do not force the end of the movement.\n4. Return slowly to the start.\n5. Do all reps. Then turn around so your other side faces the anchor, and repeat.\n\nStop if you feel pain, numbness, tingling, dizziness, blurred or double vision, a new headache, or trouble speaking or swallowing. If it does not go away, see a doctor. If you think it is an emergency, call 911.\n\nGeneral exercise information, not medical advice.",
+  "video_url": null
+ },
+ {
+  "id": "862bba51-3441-47d6-b25e-f0a38cf67b6d",
+  "joint_key": "cervical_lateral_flexion",
+  "exercise_type": "resistance",
+  "name": "Isometric Lateral Neck Flexion (Hand Resistance)",
+  "sets": 3,
+  "reps": "up to 5 reps each side, holds up to 5 sec each",
+  "coaching_cue": "Isometric Lateral Neck Flexion (Hand Resistance)\n\nPurpose: A light neck hold, pressing the side of your head into your hand.\n\nDose: 3 sets x up to 5 reps each side, holds up to 5 sec each\n\nSteps:\n1. Sit or stand tall with your head level and your eyes forward.\n2. Place one palm on the side of your head, just above your ear.\n3. Push your head sideways lightly into your hand and keep your head still. Do not tilt your head. Build the push slowly over 2 seconds.\n4. Hold for up to 5 seconds. Breathe slowly and do not hold your breath.\n5. Ease off slowly over 2 seconds, then rest.\n6. Repeat up to 5 times, then switch to the other side. Keep the push light. If your jaw, face, or shoulders tense up, ease off.\n\nStop if you feel pain, numbness, tingling, dizziness, blurred or double vision, a new headache, or trouble speaking or swallowing. If it does not go away, see a doctor. If you think it is an emergency, call 911.\n\nGeneral exercise information, not medical advice.",
+  "video_url": null
+ },
+ {
+  "id": "aebbe43d-2c21-47d6-9c53-08815ebf46d2",
+  "joint_key": "cervical_lateral_flexion",
+  "exercise_type": "resistance",
+  "name": "Side-Lying Neck Lateral Flexion",
+  "sets": 3,
+  "reps": "5 reps each side",
+  "coaching_cue": "Side-Lying Neck Lateral Flexion\n\nPurpose: A slow, small neck lift while lying on your side.\n\nDose: 3 sets x 5 reps each side\n\nSteps:\n1. Lie on your side with your head resting on a folded towel so your neck stays in a straight line with your spine.\n2. Keep your shoulders still and relaxed, and do not add any weight.\n3. Slowly lift your head a short way toward the ceiling, only as far as feels comfortable.\n4. Lower your head slowly back to the towel.\n5. Do all reps, then roll over and switch sides.\n\nStop if you feel pain, numbness, tingling, dizziness, blurred or double vision, a new headache, or trouble speaking or swallowing. If it does not go away, see a doctor. If you think it is an emergency, call 911.\n\nGeneral exercise information, not medical advice.",
+  "video_url": null
+ },
+ {
+  "id": "2b37d739-05c8-4a8b-a258-0b0e91336c84",
+  "joint_key": "cervical_lateral_flexion",
+  "exercise_type": "stretch",
+  "name": "Lateral Neck Stretch (Ear to Shoulder)",
+  "sets": 3,
+  "reps": "30 sec each side",
+  "coaching_cue": "Sit tall with your arms relaxed by your sides. Tilt your ear toward your shoulder without lifting the shoulder. Hold, then switch sides. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "93408743-9cb8-4f51-ba8c-50ef339439dc",
+  "joint_key": "cervical_lateral_flexion",
+  "exercise_type": "stretch",
+  "name": "Scalene Stretch",
+  "sets": 3,
+  "reps": "20-30 sec each side",
+  "coaching_cue": "Sit tall and hold the edge of your chair with one hand. Tilt your ear toward the other shoulder and keep your shoulder down. Hold, then switch sides. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "2816599f-4fe5-4717-b04e-b9a6f960dd1d",
+  "joint_key": "cervical_lateral_flexion",
+  "exercise_type": "stretch",
+  "name": "Upper Trapezius Stretch",
+  "sets": 3,
+  "reps": "30 sec each side",
+  "coaching_cue": "Sit tall and hold the edge of your chair with one hand. Tilt your ear toward the other shoulder and use your free hand to add a gentle pull. Hold, then switch sides. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "d2a0e40c-0923-4d17-95e8-21e94a2a88ad",
+  "joint_key": "cervical_lateral_flexion",
+  "exercise_type": "stretch",
+  "name": "Upper Trapezius Stretch",
+  "sets": null,
+  "reps": "30 sec each side, 3-5 sets daily",
+  "coaching_cue": "Sit on one hand or grasp chair. Tilt ear toward same-side shoulder. Apply gentle downward pressure with other hand on opposite side of head.",
+  "video_url": null
+ },
+ {
+  "id": "eee9acd7-4018-4ebe-92fb-2f1a4f0ac573",
+  "joint_key": "cervical_rotation",
+  "exercise_type": "foam_roll",
+  "name": "Posterior Cervical/Upper Trap Release",
+  "sets": null,
+  "reps": "60-90 sec",
+  "coaching_cue": "Lie on your back with a ball or roller under the back of your neck and upper shoulder. Make small, slow movements and turn your head gently side to side. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "dd4dc9c7-9cc1-4b42-b4a5-a96277305325",
+  "joint_key": "cervical_rotation",
+  "exercise_type": "resistance",
+  "name": "Isometric Neck Rotation (Hand Resistance)",
+  "sets": 3,
+  "reps": "10 reps each side",
+  "coaching_cue": "Sit or stand tall with one palm on the side of your head. Try to turn your head into your hand without letting it move. Hold, then switch sides. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "71e39cba-3732-46f7-9dc3-f4b30b94993d",
+  "joint_key": "cervical_rotation",
+  "exercise_type": "resistance",
+  "name": "Neck CARs (Controlled Articular Rotations)",
+  "sets": null,
+  "reps": "3-5 reps each direction",
+  "coaching_cue": "Sit or stand tall. Move your head slowly in the biggest circle you can, staying in a comfortable range. Do the same number in each direction. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "c939054c-b1bd-4bd6-bae7-d8f1ce781495",
+  "joint_key": "cervical_rotation",
+  "exercise_type": "resistance",
+  "name": "Supine Cervical Rotation with Chin Tuck",
+  "sets": 3,
+  "reps": "10-15 reps",
+  "coaching_cue": "Lie on your back and gently tuck your chin. Keep the tuck and slowly turn your head to one side, then the other. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "5f27bc1e-4243-492c-ac1b-473cfa810daa",
+  "joint_key": "cervical_rotation",
+  "exercise_type": "stretch",
+  "name": "Levator Scapulae Stretch",
+  "sets": 3,
+  "reps": "30-45 sec each side",
+  "coaching_cue": "Sit tall and turn your head about 45 degrees to one side. Look down toward your armpit and use your hand to add a gentle pull. Hold, then switch sides. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "2ebed7b3-075a-487b-8398-cdab7928adc0",
+  "joint_key": "cervical_rotation",
+  "exercise_type": "stretch",
+  "name": "SCM Rotation Stretch",
+  "sets": 3,
+  "reps": "30 sec each side",
+  "coaching_cue": "Sit tall and turn your head to one side. Tilt your chin up a little and hold your collarbone down with your hand. Hold, then switch sides. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "b7a6e176-6780-4e8a-89e6-47e0a44067ab",
+  "joint_key": "hip_abd",
+  "exercise_type": "foam_roll",
+  "name": "Adductor/Inner Thigh Foam Roll",
+  "sets": null,
+  "reps": "60-90 sec per side",
+  "coaching_cue": "Prone on elbows, one leg in frog position. Roller perpendicular to inner thigh. Roll groin toward knee slowly.",
+  "video_url": null
+ },
+ {
+  "id": "d1b29058-1faf-4a67-98ae-008a313cbe76",
+  "joint_key": "hip_abd",
+  "exercise_type": "resistance",
+  "name": "Kettlebell Goblet Squat Wide Stance",
+  "sets": 3,
+  "reps": "8-10 reps",
+  "coaching_cue": "Feet wider than shoulders, toes 30-45° out. Squat deep, elbows push knees wider at bottom. Hold 2-3 sec.",
+  "video_url": null
+ },
+ {
+  "id": "1e651e90-c87a-4395-aabd-cd7fc658d394",
+  "joint_key": "hip_abd",
+  "exercise_type": "resistance",
+  "name": "Lateral Band Walks",
+  "sets": 3,
+  "reps": "10-15 steps each direction",
+  "coaching_cue": "Band above knees, quarter squat. Step laterally leading with heel, maintain band tension throughout.",
+  "video_url": null
+ },
+ {
+  "id": "0c819a47-e9fb-4aed-bb5d-042ab7aac7ef",
+  "joint_key": "hip_abd",
+  "exercise_type": "resistance",
+  "name": "Side-Lying Hip Abduction with Band",
+  "sets": 3,
+  "reps": "15 reps each side",
+  "coaching_cue": "Lie on your side with a band above your knees and your hips stacked. Lift your top leg toward the ceiling, leading with your heel. Lower slowly.",
+  "video_url": null
+ },
+ {
+  "id": "797f2c9d-1142-42d8-bcd9-f2c361086176",
+  "joint_key": "hip_abd",
+  "exercise_type": "stretch",
+  "name": "Frog Stretch",
+  "sets": null,
+  "reps": "45-60 sec, 2-3 sets daily",
+  "coaching_cue": "Quadruped, widen knees as far as comfortable, inner arches on floor, lower to forearms. Rock hips back to deepen.",
+  "video_url": null
+ },
+ {
+  "id": "e290e9a9-c8f3-487b-ad4b-f9322ab6cc1b",
+  "joint_key": "hip_abd",
+  "exercise_type": "stretch",
+  "name": "Standing Adductor Stretch (Side Lunge)",
+  "sets": null,
+  "reps": "30 sec each side, 2-3 sets daily",
+  "coaching_cue": "Feet very wide, shift weight to one side bending that knee. Keep straight leg fully extended. Chest up.",
+  "video_url": null
+ },
+ {
+  "id": "fe644012-5750-4a06-94b8-92c1b7f56d10",
+  "joint_key": "hip_abduction",
+  "exercise_type": "foam_roll",
+  "name": "Adductor (Inner Thigh) Foam Roll",
+  "sets": null,
+  "reps": "60-90 sec each side",
+  "coaching_cue": "Lie face down on your elbows with one knee bent out to the side. Place the roller under your inner thigh. Roll slowly from just above the knee toward the groin.",
+  "video_url": null
+ },
+ {
+  "id": "577aa657-37ef-4459-acf2-f3b9b35128f7",
+  "joint_key": "hip_abduction",
+  "exercise_type": "resistance",
+  "name": "Kettlebell Goblet Squat (Wide Stance)",
+  "sets": 3,
+  "reps": "8-10 reps",
+  "coaching_cue": "Stand with your feet wider than your shoulders and toes turned out. Hold a kettlebell at your chest and squat deep, pushing your knees out with your elbows. Stand back up.",
+  "video_url": null
+ },
+ {
+  "id": "c7f04f21-eb7c-49be-90b1-305bd4526551",
+  "joint_key": "hip_abduction",
+  "exercise_type": "resistance",
+  "name": "Lateral Band Walks",
+  "sets": 3,
+  "reps": "10-15 steps each direction",
+  "coaching_cue": "Put a band above your knees and bend into a small squat. Step to the side, keeping the band snug the whole time. Take the same number of steps each way.",
+  "video_url": null
+ },
+ {
+  "id": "edfa33f7-a954-4b6a-9634-b79133fd4317",
+  "joint_key": "hip_abduction",
+  "exercise_type": "resistance",
+  "name": "Side-Lying Hip Abduction with Band",
+  "sets": 3,
+  "reps": "15 reps each side",
+  "coaching_cue": "Lie on your side with a band above your knees and your hips stacked. Lift your top leg toward the ceiling, leading with your heel. Lower slowly.",
+  "video_url": null
+ },
+ {
+  "id": "2bcb7cf0-e306-4b6c-a97e-fce174a260a0",
+  "joint_key": "hip_abduction",
+  "exercise_type": "stretch",
+  "name": "Frog Stretch",
+  "sets": 3,
+  "reps": "45-60 sec",
+  "coaching_cue": "Start on your hands and knees. Widen your knees as far as feels comfortable with your inner feet on the floor. Lower to your forearms and gently rock your hips back.",
+  "video_url": null
+ },
+ {
+  "id": "6e0af504-f00b-4cbb-9fa8-e8cefe63b0da",
+  "joint_key": "hip_abduction",
+  "exercise_type": "stretch",
+  "name": "Standing Adductor Stretch (Side Lunge)",
+  "sets": 3,
+  "reps": "30 sec each side",
+  "coaching_cue": "Stand with your feet very wide. Shift your weight to one side and bend that knee while the other leg stays straight. Hold, then switch sides.",
+  "video_url": null
+ },
+ {
+  "id": "16e35543-df13-482d-8956-d7cc152b4185",
+  "joint_key": "hip_er",
+  "exercise_type": "foam_roll",
+  "name": "Piriformis/Glute Foam Roll",
+  "sets": null,
+  "reps": "60-90 sec per side",
+  "coaching_cue": "Figure-4 position on roller, tilt toward crossed-leg side. Roll from hip to sit bone. Hold tender spots 15-20 sec.",
+  "video_url": null
+ },
+ {
+  "id": "20a618ff-daaa-4181-ad97-252e47c765c7",
+  "joint_key": "hip_er",
+  "exercise_type": "foam_roll",
+  "name": "Piriformis/Glute Foam Roll",
+  "sets": null,
+  "reps": "60-90 sec each side",
+  "coaching_cue": "Sit on the roller in a figure-4 position with one ankle crossed over the other knee. Lean toward the crossed leg side. Roll slowly from the hip to the sit bone.",
+  "video_url": null
+ },
+ {
+  "id": "dd570c78-4804-4ee5-adba-0b70a85bf75b",
+  "joint_key": "hip_er",
+  "exercise_type": "resistance",
+  "name": "Clamshell with Band",
+  "sets": 3,
+  "reps": "15-20 reps each side",
+  "coaching_cue": "Lie on your side with a band above your knees and your knees bent. Keep your feet together and lift your top knee while your hips stay still. Pause, then lower.",
+  "video_url": null
+ },
+ {
+  "id": "d3449ac7-5432-4706-9c1d-f4df7bba6583",
+  "joint_key": "hip_er",
+  "exercise_type": "resistance",
+  "name": "Clamshell with Band",
+  "sets": 3,
+  "reps": "15-20 reps each side",
+  "coaching_cue": "Lie on your side with a band above your knees and your knees bent. Keep your feet together and lift your top knee while your hips stay still. Pause, then lower.",
+  "video_url": null
+ },
+ {
+  "id": "73bc6dce-39f3-46cb-89c2-9b74a332df21",
+  "joint_key": "hip_er",
+  "exercise_type": "resistance",
+  "name": "Seated Banded Hip External Rotation",
+  "sets": 3,
+  "reps": "10-12 reps each side",
+  "coaching_cue": "Sit in a chair with a band at your ankles and a block between your knees. Swing one foot inward against the band so your thigh turns out. Return slowly.",
+  "video_url": null
+ },
+ {
+  "id": "80655a97-9482-4c40-800c-5d8b171f0a47",
+  "joint_key": "hip_er",
+  "exercise_type": "resistance",
+  "name": "Seated Banded Hip External Rotation",
+  "sets": 3,
+  "reps": "10-12 reps each side",
+  "coaching_cue": "Sit in a chair with a band at your ankles and a block between your knees. Swing one foot inward against the band so your thigh turns out. Return slowly.",
+  "video_url": null
+ },
+ {
+  "id": "3aa4a07e-9237-4b01-84d6-78d54edd1030",
+  "joint_key": "hip_er",
+  "exercise_type": "resistance",
+  "name": "Standing Hip CARs",
+  "sets": null,
+  "reps": "3-5 reps each direction per side daily",
+  "coaching_cue": "Lift knee high, open out to side with ER, rotate behind you drawing largest circle possible. Reverse.",
+  "video_url": null
+ },
+ {
+  "id": "c439b283-e894-42f7-ae4a-5184502c0778",
+  "joint_key": "hip_er",
+  "exercise_type": "resistance",
+  "name": "Standing Hip CARs (Controlled Articular Rotations)",
+  "sets": null,
+  "reps": "3-5 reps each direction each side",
+  "coaching_cue": "Stand tall and hold something for balance. Lift one knee high, open it out to the side, and turn it behind you in the biggest circle you can. Reverse, then switch legs.",
+  "video_url": null
+ },
+ {
+  "id": "c8af7d64-b47d-4383-889c-11dc6c26261c",
+  "joint_key": "hip_er",
+  "exercise_type": "stretch",
+  "name": "90/90 Hip External Rotation Stretch",
+  "sets": null,
+  "reps": "60-90 sec each side daily",
+  "coaching_cue": "Front leg at 90, shin parallel to body. Lean forward over front shin keeping back straight. Breathe deeply.",
+  "video_url": null
+ },
+ {
+  "id": "a171e074-db53-4adf-90df-14c72aeabcbc",
+  "joint_key": "hip_er",
+  "exercise_type": "stretch",
+  "name": "90/90 Hip External Rotation Stretch",
+  "sets": null,
+  "reps": "60-90 sec each side",
+  "coaching_cue": "Sit with your front leg bent at 90 degrees in front of you and your back leg bent at 90 degrees to the side. Keep your back straight and lean forward over your front shin. Hold, then switch sides.",
+  "video_url": null
+ },
+ {
+  "id": "3dedfc9f-9000-4d7a-98a7-9bb347e1b9ab",
+  "joint_key": "hip_er",
+  "exercise_type": "stretch",
+  "name": "Supine Figure-4 Stretch (Piriformis Stretch)",
+  "sets": 3,
+  "reps": "30-60 sec each side",
+  "coaching_cue": "Lie on your back and cross one ankle over the other knee. Pull the bottom thigh toward your chest with your head down. Hold, then switch sides.",
+  "video_url": null
+ },
+ {
+  "id": "026710a8-574c-47ee-905b-8f68aaa35d87",
+  "joint_key": "hip_er",
+  "exercise_type": "stretch",
+  "name": "Supine Figure-4 Stretch (Piriformis)",
+  "sets": null,
+  "reps": "30-60 sec, 2-3 sets each side daily",
+  "coaching_cue": "Lie on back, cross ankle over opposite thigh near knee. Pull thigh toward chest. Head and shoulders relaxed.",
+  "video_url": null
+ },
+ {
+  "id": "9460feb9-e478-4eba-a7bb-0e8915938896",
+  "joint_key": "hip_ext",
+  "exercise_type": "foam_roll",
+  "name": "Hip Flexor/Psoas Foam Roll",
+  "sets": null,
+  "reps": "60 sec per side",
+  "coaching_cue": "Face down, roller at hip crease. Roll slowly across front of hip. Angle slightly to target different fibers.",
+  "video_url": null
+ },
+ {
+  "id": "51aec777-c9f4-4b37-aea8-237ab3e294b7",
+  "joint_key": "hip_ext",
+  "exercise_type": "foam_roll",
+  "name": "Quadriceps/Rectus Femoris Foam Roll",
+  "sets": null,
+  "reps": "60-90 sec per leg",
+  "coaching_cue": "Face down, roller under front of thighs. Roll from hip crease to just above knee. Bend knee on tender spots to enhance release.",
+  "video_url": null
+ },
+ {
+  "id": "337596ae-0111-496f-8810-ce8fae2f5f39",
+  "joint_key": "hip_ext",
+  "exercise_type": "resistance",
+  "name": "Glute Bridge Single Leg",
+  "sets": 3,
+  "reps": "10-12 reps each side",
+  "coaching_cue": "One knee bent foot flat, other leg extended. Drive through heel. Lift hips until straight line from knee to shoulder. Do NOT hyperextend low back.",
+  "video_url": null
+ },
+ {
+  "id": "4f77aa35-0786-43cb-ba8f-dcfdc2f00ce1",
+  "joint_key": "hip_ext",
+  "exercise_type": "resistance",
+  "name": "Glute Bridge with Hip Abduction",
+  "sets": 3,
+  "reps": "12-15 reps",
+  "coaching_cue": "Band above knees, feet wider than hip-width. Push knees out against band throughout. Drive through heels, squeeze glutes. Hold 2 sec at top.",
+  "video_url": null
+ },
+ {
+  "id": "3a7cf00f-5f1a-41ad-975e-00ed48df2483",
+  "joint_key": "hip_ext",
+  "exercise_type": "resistance",
+  "name": "Prone Hip Extension (Bird Dog Variation)",
+  "sets": 3,
+  "reps": "12-15 reps each side",
+  "coaching_cue": "Hands and knees, neutral spine. Extend one leg straight back, hips level. Squeeze glute at top. Control lower.",
+  "video_url": null
+ },
+ {
+  "id": "34e0be33-e1db-4965-8c12-a2e8570cdad7",
+  "joint_key": "hip_ext",
+  "exercise_type": "resistance",
+  "name": "Single Leg Romanian Deadlift with Kettlebell",
+  "sets": 3,
+  "reps": "8-10 reps each side",
+  "coaching_cue": "KB in opposite hand. Hinge at hip, free leg extends behind. Keep slight bend in stance knee, back flat. Drive through heel.",
+  "video_url": null
+ },
+ {
+  "id": "17ff322d-83ec-4c89-b58c-d13b95bb5612",
+  "joint_key": "hip_ext",
+  "exercise_type": "stretch",
+  "name": "Couch Stretch (Rectus Femoris)",
+  "sets": null,
+  "reps": "60 sec each side daily",
+  "coaching_cue": "Back foot/shin against wall, knee on floor, step front foot forward. Squeeze back glute, tuck pelvis.",
+  "video_url": null
+ },
+ {
+  "id": "f35db2b8-f7a6-471a-aa1f-ea6949632c49",
+  "joint_key": "hip_ext",
+  "exercise_type": "stretch",
+  "name": "Kneeling Hip Flexor Stretch",
+  "sets": null,
+  "reps": "30-60 sec each side, 2-3 sets daily",
+  "coaching_cue": "Kneel on one knee with the other foot in front. Tuck your pelvis under and shift your hips forward with your upper body tall. Hold, then switch sides.",
+  "video_url": null
+ },
+ {
+  "id": "fd20d02b-511b-43f1-b9f8-500821d2f619",
+  "joint_key": "hip_ext",
+  "exercise_type": "stretch",
+  "name": "Kneeling Hip Flexor Stretch (Lunge)",
+  "sets": null,
+  "reps": "30-60 sec each side, 2-3 sets daily",
+  "coaching_cue": "Back knee on pad, tuck pelvis under. Shift hips forward, maintain upright torso. Reach overhead same-side arm for deeper stretch.",
+  "video_url": null
+ },
+ {
+  "id": "6b7edf50-a85c-4685-b7ed-62dc783509b4",
+  "joint_key": "hip_ext",
+  "exercise_type": "stretch",
+  "name": "Kneeling Lunge with Posterior Pelvic Tilt",
+  "sets": null,
+  "reps": "30-60 sec each side, 2-3 sets daily",
+  "coaching_cue": "Kneel on one knee with the other foot in front. Tuck your tailbone under and shift your hips forward with your upper body tall. Hold, then switch sides.",
+  "video_url": null
+ },
+ {
+  "id": "582d30bf-4049-4d6d-8bd5-11955f9d6c22",
+  "joint_key": "hip_ext",
+  "exercise_type": "stretch",
+  "name": "Standing Hip Flexor Stretch",
+  "sets": null,
+  "reps": "30 sec each side, 2 sets daily",
+  "coaching_cue": "Split stance, back heel lifted. Bend both knees into lunge. Tuck pelvis posterior. Squeeze back glute.",
+  "video_url": null
+ },
+ {
+  "id": "d4a6127d-9cff-4693-a465-f4dafcca9d30",
+  "joint_key": "hip_extension",
+  "exercise_type": "foam_roll",
+  "name": "Hip Flexor/Psoas Foam Roll",
+  "sets": null,
+  "reps": "60 sec each side",
+  "coaching_cue": "Lie face down on your forearms with a roller under the front of one hip. Keep the pressure light. Roll slowly over a short distance. Switch sides. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "e48ce9a5-1a51-4789-a3fc-e6890c193e7c",
+  "joint_key": "hip_extension",
+  "exercise_type": "foam_roll",
+  "name": "Quadriceps/Rectus Femoris Foam Roll",
+  "sets": null,
+  "reps": "60-90 sec",
+  "coaching_cue": "Lie face down with the roller under the front of your thighs. Roll slowly from the hip crease to just above the knee.",
+  "video_url": null
+ },
+ {
+  "id": "52230336-f37b-4d7a-82d1-94d46f85b0e3",
+  "joint_key": "hip_extension",
+  "exercise_type": "resistance",
+  "name": "Glute Bridge (Single Leg)",
+  "sets": 3,
+  "reps": "10-12 reps each side",
+  "coaching_cue": "Lie on your back with one knee bent and that foot flat. Extend the other leg. Drive through your heel and lift your hips until your body makes a straight line from knee to shoulder. Lower slowly. Do all reps, then switch sides. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "f72e8a4c-366d-40b1-9a11-9dcdc8dc393f",
+  "joint_key": "hip_extension",
+  "exercise_type": "resistance",
+  "name": "Glute Bridge with Hip Abduction",
+  "sets": 3,
+  "reps": "12-15 reps",
+  "coaching_cue": "Lie on your back with your knees bent, feet wider than your hips, and a band above your knees. Push your knees out against the band. Squeeze your glutes and lift your hips. Hold 2 seconds at the top, then lower slowly. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "3f6d2410-6dbd-434b-a9b3-eec782cc2dec",
+  "joint_key": "hip_extension",
+  "exercise_type": "resistance",
+  "name": "Prone Hip Extension (Bird Dog Variation)",
+  "sets": 3,
+  "reps": "12-15 reps each side",
+  "coaching_cue": "Start on your hands and knees with a flat back. Slowly extend one leg straight back and keep your hips level. Squeeze your glute at the top, then lower with control. Do all reps, then switch sides. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "052f53af-ee19-4b2d-b0e9-6fff8184efa1",
+  "joint_key": "hip_extension",
+  "exercise_type": "resistance",
+  "name": "Single Leg Romanian Deadlift with Kettlebell",
+  "sets": 3,
+  "reps": "8-10 reps each side",
+  "coaching_cue": "Hold a kettlebell you can control in the hand opposite your standing leg. Hinge at your hips as your free leg extends behind you. Keep a slight bend in your standing knee and your back flat. Drive through your heel to stand up. Do all reps, then switch sides. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "35f579ee-b8bc-4c7b-9440-585710c05809",
+  "joint_key": "hip_extension",
+  "exercise_type": "stretch",
+  "name": "Couch Stretch (Rectus Femoris Emphasis)",
+  "sets": null,
+  "reps": "60 sec each side",
+  "coaching_cue": "Kneel with the back knee on the floor and the back foot and shin against a wall. Step the other foot forward into a lunge. Squeeze the glute of the back leg and tuck your pelvis under. Hold, then switch sides. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "32016442-5f83-4988-ba00-d36bc24b35b3",
+  "joint_key": "hip_extension",
+  "exercise_type": "stretch",
+  "name": "Kneeling Hip Flexor Stretch",
+  "sets": 3,
+  "reps": "30-60 sec each side",
+  "coaching_cue": "Kneel on one knee with the other foot in front. Tuck your pelvis under and shift your hips forward with your upper body tall. Hold, then switch sides.",
+  "video_url": null
+ },
+ {
+  "id": "bc8d9cd2-e8d3-45d8-aafa-392b5e99f065",
+  "joint_key": "hip_extension",
+  "exercise_type": "stretch",
+  "name": "Kneeling Hip Flexor Stretch (Lunge Stretch)",
+  "sets": 3,
+  "reps": "30-60 sec each side",
+  "coaching_cue": "Kneel on one knee with the other foot in front. Tuck your pelvis under and shift your hips forward with your upper body tall. Hold, then switch sides.",
+  "video_url": null
+ },
+ {
+  "id": "5055310c-d9f1-4dd5-8334-7d4d0895f752",
+  "joint_key": "hip_extension",
+  "exercise_type": "stretch",
+  "name": "Kneeling Lunge with Posterior Pelvic Tilt",
+  "sets": 3,
+  "reps": "30-60 sec each side",
+  "coaching_cue": "Kneel on one knee with a pad under it and the other foot in front. Tuck your pelvis under. Shift your hips forward a little until you feel a stretch at the front of the back hip. Hold, then switch sides. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "23869706-44c8-4ad7-a4dd-dad551d81a73",
+  "joint_key": "hip_extension",
+  "exercise_type": "stretch",
+  "name": "Standing Hip Flexor Stretch (Standing Lunge)",
+  "sets": 2,
+  "reps": "30 sec each side",
+  "coaching_cue": "Stand in a split stance with the back heel lifted. Bend both knees into a lunge. Tuck your pelvis under and squeeze the back glute. Hold, then switch sides. Stop if you feel pain, numbness, or tingling.",
+  "video_url": null
+ },
+ {
+  "id": "95c89764-1d13-4f8a-9d0e-1858663d90eb",
+  "joint_key": "hip_flex",
+  "exercise_type": "resistance",
+  "name": "90/90 Hip Lift (Front Leg Focus)",
+  "sets": 3,
+  "reps": "8-10 reps each side",
+  "coaching_cue": "In 90/90, lean toward front shin. Lift front foot slightly off floor. Hold 5 sec. Keep torso upright.",
+  "video_url": null
+ },
+ {
+  "id": "0a16922b-df42-4666-9aa3-82f761695729",
+  "joint_key": "hip_flex",
+  "exercise_type": "resistance",
+  "name": "Goblet Squat with Pause",
+  "sets": 3,
+  "reps": "8 reps with 3-5 sec pause at bottom",
+  "coaching_cue": "Kettlebell at chest, squat as deep as possible keeping heels down. Elbows push knees out at bottom.",
+  "video_url": null
+ },
+ {
+  "id": "e6485991-d345-4463-9dc9-dda8fe7537b8",
+  "joint_key": "hip_flex",
+  "exercise_type": "resistance",
+  "name": "Standing Knee Drive with Band",
+  "sets": 3,
+  "reps": "12-15 reps each side",
+  "coaching_cue": "Band anchored low behind, looped around front ankle. Drive knee up toward chest against resistance. Control return.",
+  "video_url": null
+ },
+ {
+  "id": "4b649dfc-9dbb-48ff-94c2-a003fa2d11d5",
+  "joint_key": "hip_flex",
+  "exercise_type": "stretch",
+  "name": "Supine Knee-to-Chest Stretch",
+  "sets": null,
+  "reps": "30-60 sec each side daily",
+  "coaching_cue": "Lie on back, pull one knee toward chest with both hands. Keep low back flat. Gently pull toward same-side shoulder.",
+  "video_url": null
+ },
+ {
+  "id": "d11f41e3-d83a-4475-882d-8649dc5be2c6",
+  "joint_key": "hip_flexion",
+  "exercise_type": "resistance",
+  "name": "90/90 Hip Lift (Front Leg Focus)",
+  "sets": 3,
+  "reps": "8-10 reps each side",
+  "coaching_cue": "Sit in the 90/90 position and lean toward your front shin. Lift your front foot a little off the floor and hold for 5 seconds. Keep your upper body tall.",
+  "video_url": null
+ },
+ {
+  "id": "273c1c14-07d3-430b-a1e5-24f976fc3f30",
+  "joint_key": "hip_flexion",
+  "exercise_type": "resistance",
+  "name": "Goblet Squat with Pause",
+  "sets": 3,
+  "reps": "8 reps",
+  "coaching_cue": "Hold a kettlebell at your chest. Squat as deep as you can with your heels down and your elbows pushing your knees out. Pause at the bottom, then stand.",
+  "video_url": null
+ },
+ {
+  "id": "dabe6739-b138-4226-b83a-9245c9a69397",
+  "joint_key": "hip_flexion",
+  "exercise_type": "resistance",
+  "name": "Standing Knee Drive with Band",
+  "sets": 3,
+  "reps": "12-15 reps each side",
+  "coaching_cue": "Anchor a band low behind you and loop it around your front ankle. Drive your knee up toward your chest against the band. Lower slowly.",
+  "video_url": null
+ },
+ {
+  "id": "82b5d769-992b-4d65-92d8-1138c4c5bf3a",
+  "joint_key": "hip_flexion",
+  "exercise_type": "stretch",
+  "name": "Supine Knee-to-Chest Stretch",
+  "sets": null,
+  "reps": "30-60 sec each side",
+  "coaching_cue": "Lie on your back and pull one knee toward your chest with both hands. Keep your low back flat on the floor. Hold, then switch sides.",
+  "video_url": null
+ },
+ {
+  "id": "7aaaa144-4bda-46c2-947b-4977af8eee32",
+  "joint_key": "hip_ir",
+  "exercise_type": "foam_roll",
+  "name": "TFL/Lateral Hip Foam Roll",
+  "sets": null,
+  "reps": "60-90 sec each side",
+  "coaching_cue": "Lie on your side with the roller under the outside of your hip. Roll slowly from the hip to mid-thigh, turning a little toward the front.",
+  "video_url": null
+ },
+ {
+  "id": "f9051220-d895-4cd7-9b5d-cef4d287390b",
+  "joint_key": "hip_ir",
+  "exercise_type": "foam_roll",
+  "name": "TFL/Lateral Hip Foam Roll",
+  "sets": null,
+  "reps": "60-90 sec per side",
+  "coaching_cue": "Side-lying, roller under lateral hip. Roll slowly from hip to mid-thigh. Rotate slightly forward/backward for different angles.",
+  "video_url": null
+ },
+ {
+  "id": "a8ddcb59-30a4-41a8-b9ce-944a35d27b49",
+  "joint_key": "hip_ir",
+  "exercise_type": "resistance",
+  "name": "90/90 Transitions (Hip Switches)",
+  "sets": null,
+  "reps": "8-10 transitions daily as warm-up",
+  "coaching_cue": "Start in 90/90. Lift both knees slightly. Rotate hips to switch leg positions. Control in both directions.",
+  "video_url": null
+ },
+ {
+  "id": "7ad3baaa-4b60-4fb0-90b8-804f7f8d6a03",
+  "joint_key": "hip_ir",
+  "exercise_type": "resistance",
+  "name": "90/90 Transitions (Hip Switches)",
+  "sets": null,
+  "reps": "8-10 transitions",
+  "coaching_cue": "Sit in the 90/90 position with your hands behind you. Lift both knees a little and turn your hips to switch which leg is in front. Move slowly and with control.",
+  "video_url": null
+ },
+ {
+  "id": "044c7c8f-edaf-44e1-a965-795da3218a6b",
+  "joint_key": "hip_ir",
+  "exercise_type": "resistance",
+  "name": "Quadruped Band-Assisted Hip IR Mobilization",
+  "sets": null,
+  "reps": "10 reps each side",
+  "coaching_cue": "Start on your hands and knees with a band at one ankle, anchored to the side. Turn your foot out against the band so your hip turns in. Return slowly.",
+  "video_url": null
+ },
+ {
+  "id": "e084514e-4bab-4261-b58d-e9cf5ba8368b",
+  "joint_key": "hip_ir",
+  "exercise_type": "resistance",
+  "name": "Quadruped Band-Assisted Hip IR Mobilization",
+  "sets": 3,
+  "reps": "10 reps each side",
+  "coaching_cue": "Band at ankle anchored to side. On hands and knees. Rotate foot inward against band, let band assist return.",
+  "video_url": null
+ },
+ {
+  "id": "cd6a884c-0ced-4201-a69b-5d380b3319e2",
+  "joint_key": "hip_ir",
+  "exercise_type": "resistance",
+  "name": "Seated Banded Hip Internal Rotation",
+  "sets": 3,
+  "reps": "8-12 reps each side",
+  "coaching_cue": "Sit with a block between your knees and a band at your feet. Swing one foot outward against the band and hold for 5 to 7 seconds. Return slowly.",
+  "video_url": null
+ },
+ {
+  "id": "0cd8fcef-58a5-48e4-9fa5-57fe4f7d27eb",
+  "joint_key": "hip_ir",
+  "exercise_type": "resistance",
+  "name": "Seated Banded Hip Internal Rotation",
+  "sets": 3,
+  "reps": "8-12 reps each side",
+  "coaching_cue": "Yoga block between knees, band at feet. Rotate one foot outward against band. Hold 5-7 sec.",
+  "video_url": null
+ },
+ {
+  "id": "532327d6-7726-417c-a745-e1c1e232a6da",
+  "joint_key": "hip_ir",
+  "exercise_type": "stretch",
+  "name": "90/90 Internal Rotation Stretch",
+  "sets": null,
+  "reps": "30-60 sec each side daily",
+  "coaching_cue": "In 90/90, lean back slightly toward trail leg. Rotate belly button toward trail knee. Push trail knee toward floor.",
+  "video_url": null
+ },
+ {
+  "id": "e7dd17d2-3a1c-478f-83a2-66a29e965739",
+  "joint_key": "hip_ir",
+  "exercise_type": "stretch",
+  "name": "90/90 Internal Rotation Stretch",
+  "sets": null,
+  "reps": "30-60 sec each side",
+  "coaching_cue": "Sit in the 90/90 position and lean back a little toward your back leg. Turn your belly button toward your back knee. Hold, then switch sides.",
+  "video_url": null
+ },
+ {
+  "id": "c03bbcf2-cf57-4e89-be90-47a7a218d4bc",
+  "joint_key": "hip_ir",
+  "exercise_type": "stretch",
+  "name": "Prone Hip Internal Rotation Stretch",
+  "sets": null,
+  "reps": "60 sec",
+  "coaching_cue": "Lie face down with your knees bent to 90 degrees. Let your feet fall out to the sides while your pelvis stays flat. Hold.",
+  "video_url": null
+ },
+ {
+  "id": "7461f716-5d48-478c-a9f9-8331a8269f80",
+  "joint_key": "hip_ir",
+  "exercise_type": "stretch",
+  "name": "Prone Hip Internal Rotation Stretch",
+  "sets": null,
+  "reps": "60 sec each side daily",
+  "coaching_cue": "Lie face down, knees bent to 90, let feet fall outward. Keep pelvis flat.",
+  "video_url": null
+ },
+ {
+  "id": "3619e4fa-990e-488e-9342-aa275c5ecdc9",
+  "joint_key": "lumbar_ext",
+  "exercise_type": "resistance",
+  "name": "McKenzie Press-Up (Prone Press-Up)",
+  "sets": null,
+  "reps": "10 reps per session daily (every 2 hrs if rehabbing)",
+  "coaching_cue": "Lie face down with your hands under your shoulders. Keep your hips and legs relaxed on the floor. Press your chest up with your arms, then lower slowly.",
+  "video_url": null
+ },
+ {
+  "id": "395d553a-67f1-483a-938c-4d3be51d8623",
+  "joint_key": "lumbar_ext",
+  "exercise_type": "resistance",
+  "name": "Prone Sphinx Hold",
+  "sets": null,
+  "reps": "2-3 minute holds daily",
+  "coaching_cue": "Face down on elbows under shoulders. Hips and legs relaxed. Allow low back to settle into extension. Breathe deeply.",
+  "video_url": null
+ },
+ {
+  "id": "6935f410-5661-47d6-ad85-45e1c94629b8",
+  "joint_key": "lumbar_extension",
+  "exercise_type": "resistance",
+  "name": "McKenzie Press-Up (Prone Press-Up)",
+  "sets": null,
+  "reps": "10",
+  "coaching_cue": "Lie face down with your hands under your shoulders. Keep your hips and legs relaxed on the floor. Press your chest up with your arms, then lower slowly.",
+  "video_url": null
+ },
+ {
+  "id": "c9e1e01d-398f-4253-8214-81dab3ecb0e7",
+  "joint_key": "lumbar_extension",
+  "exercise_type": "resistance",
+  "name": "Prone Sphinx Hold",
+  "sets": null,
+  "reps": null,
+  "coaching_cue": "Lie face down and prop yourself up on your elbows, placed under your shoulders. Keep your hips and legs relaxed. Hold and breathe.",
+  "video_url": null
+ },
+ {
+  "id": "4440d1af-4c34-454f-bd7a-7e710479ce9c",
+  "joint_key": "lumbar_flex",
+  "exercise_type": "resistance",
+  "name": "Cat-Cow Spinal Mobilization",
+  "sets": null,
+  "reps": "10-15 cycles daily as warm-up",
+  "coaching_cue": "Cat: exhale, round spine toward ceiling, tuck chin and pelvis. Cow: inhale, arch spine, lift chest and tailbone. Move segmentally.",
+  "video_url": null
+ },
+ {
+  "id": "83f979bc-54ba-4138-8950-1bc7695e76af",
+  "joint_key": "lumbar_flex",
+  "exercise_type": "resistance",
+  "name": "Quadruped Rock Back",
+  "sets": null,
+  "reps": "10-12 reps, 2-3 sets daily",
+  "coaching_cue": "Hands and knees, neutral spine. Sit hips back toward heels allowing gentle spinal flexion at end range. Return with control.",
+  "video_url": null
+ },
+ {
+  "id": "71dc7ae3-9fa8-42b1-a4af-9c8626d549af",
+  "joint_key": "lumbar_flex",
+  "exercise_type": "resistance",
+  "name": "Seated Jefferson Curl (Bodyweight)",
+  "sets": 3,
+  "reps": "5-8 slow reps",
+  "coaching_cue": "Sit on bench, feet wide. Roll spine down one vertebra at a time from chin to low back. Reverse from low back up.",
+  "video_url": null
+ },
+ {
+  "id": "feeade31-e963-457e-959b-55b56a83c32c",
+  "joint_key": "lumbar_flex",
+  "exercise_type": "stretch",
+  "name": "Child's Pose",
+  "sets": null,
+  "reps": "60-90 sec daily",
+  "coaching_cue": "Knees together or slightly apart, sit hips back to heels, reach arms forward or alongside body. Breathe deeply, allow back to round passively.",
+  "video_url": null
+ },
+ {
+  "id": "e946a1f2-f1a4-44b8-bb80-8e4b52f29f9d",
+  "joint_key": "lumbar_flex",
+  "exercise_type": "stretch",
+  "name": "Supine Double Knee-to-Chest",
+  "sets": null,
+  "reps": "30-60 sec daily",
+  "coaching_cue": "Lie on back, bring both knees toward chest. Wrap arms around shins. Gently pull closer. Rock side to side if comfortable.",
+  "video_url": null
+ },
+ {
+  "id": "8c7c4582-1ae9-44c9-a971-40629812bad5",
+  "joint_key": "lumbar_flexion",
+  "exercise_type": "resistance",
+  "name": "Cat-Cow (Spinal Flexion/Extension)",
+  "sets": null,
+  "reps": null,
+  "coaching_cue": "Start on your hands and knees. Breathe out and round your back toward the ceiling, then breathe in and let your back arch. Move slowly between the two.",
+  "video_url": null
+ },
+ {
+  "id": "200002ba-9d77-4673-8b7e-20de965d0365",
+  "joint_key": "lumbar_flexion",
+  "exercise_type": "resistance",
+  "name": "Quadruped Rock Back",
+  "sets": 3,
+  "reps": "10-12",
+  "coaching_cue": "Start on your hands and knees with a flat back. Sit your hips back toward your heels and let your back round gently. Rock forward again.",
+  "video_url": null
+ },
+ {
+  "id": "52c4c698-a3c2-45c7-90b1-f6fe4e72f2fc",
+  "joint_key": "lumbar_flexion",
+  "exercise_type": "resistance",
+  "name": "Seated Jefferson Curl (Bodyweight)",
+  "sets": 3,
+  "reps": null,
+  "coaching_cue": "Sit on a bench with your feet wide. Roll your spine down slowly one section at a time, starting with your chin. Roll back up the same way.",
+  "video_url": null
+ },
+ {
+  "id": "32e00071-7b2f-4ea4-9767-ccf8cc5d9c9b",
+  "joint_key": "lumbar_flexion",
+  "exercise_type": "stretch",
+  "name": "Child's Pose",
+  "sets": null,
+  "reps": "60-90",
+  "coaching_cue": "Kneel and sit your hips back toward your heels. Reach your arms forward or rest them by your sides. Breathe slowly and hold.",
+  "video_url": null
+ },
+ {
+  "id": "183cbb16-f81c-422e-a99e-993a7e9b6540",
+  "joint_key": "lumbar_flexion",
+  "exercise_type": "stretch",
+  "name": "Supine Double Knee-to-Chest",
+  "sets": null,
+  "reps": "30-60",
+  "coaching_cue": "Lie on your back and bring both knees toward your chest. Wrap your arms around your shins and gently pull them closer. Hold.",
+  "video_url": null
+ },
+ {
+  "id": "62a4ef1f-5ce7-4bcd-a65b-5ffe3f05ebcf",
+  "joint_key": "shoulder_er",
+  "exercise_type": "foam_roll",
+  "name": "Posterior Shoulder Release with Lacrosse Ball",
+  "sets": null,
+  "reps": "60-90 sec per side",
+  "coaching_cue": "Lacrosse ball under posterior shoulder between scapular spine and arm. Make small arm circles/IRER while on tender spots.",
+  "video_url": null
+ },
+ {
+  "id": "e15f7c6a-ac44-4e1a-8b46-84efc3064f2d",
+  "joint_key": "shoulder_er",
+  "exercise_type": "foam_roll",
+  "name": "Posterior Shoulder/Infraspinatus Release with Ball",
+  "sets": null,
+  "reps": "60-90 sec each side",
+  "coaching_cue": "Lie on a ball placed behind your shoulder, between the shoulder blade and the arm. Make small arm circles and move slowly.",
+  "video_url": null
+ },
+ {
+  "id": "daaca529-bafa-4ac2-b9db-d5b30263b931",
+  "joint_key": "shoulder_er",
+  "exercise_type": "resistance",
+  "name": "Band Face Pull with External Rotation",
+  "sets": 3,
+  "reps": "12-15 reps",
+  "coaching_cue": "Anchor a band at face height. Pull the band toward your face and turn your hands up and back so your thumbs point behind you. Pause, then return slowly.",
+  "video_url": null
+ },
+ {
+  "id": "c5d092fc-c5df-494e-8e50-3bd2475d6165",
+  "joint_key": "shoulder_er",
+  "exercise_type": "resistance",
+  "name": "Band Face Pull with External Rotation",
+  "sets": 3,
+  "reps": "12-15 reps",
+  "coaching_cue": "Anchor a band at face height. Pull the band toward your face and turn your hands up and back so your thumbs point behind you. Pause, then return slowly.",
+  "video_url": null
+ },
+ {
+  "id": "05109bc5-7177-42bc-b7d3-d51b79fa8417",
+  "joint_key": "shoulder_er",
+  "exercise_type": "resistance",
+  "name": "Prone Y Raise",
+  "sets": 3,
+  "reps": "10-12 reps",
+  "coaching_cue": "Lie face down with your arms overhead in a Y shape and thumbs up. Lift your arms off the floor by drawing your shoulder blades down. Lower slowly.",
+  "video_url": null
+ },
+ {
+  "id": "ae4df9ad-d4fa-4361-8228-a6853b7a47dc",
+  "joint_key": "shoulder_er",
+  "exercise_type": "resistance",
+  "name": "Prone Y Raise",
+  "sets": 3,
+  "reps": "10-12 reps",
+  "coaching_cue": "Face down, arms at 130-140° (Y position). Thumbs toward ceiling. Lift focusing on scapular movement. Hold 5-7 sec at top.",
+  "video_url": null
+ },
+ {
+  "id": "f651ad73-f6f1-4fdf-bd8b-ca250545e680",
+  "joint_key": "shoulder_er",
+  "exercise_type": "resistance",
+  "name": "Side-Lying Shoulder External Rotation with Band",
+  "sets": 3,
+  "reps": "12-15 reps each side",
+  "coaching_cue": "Towel roll under top arm for neutral. Elbow pinned to side throughout. Rotate forearm upward against resistance.",
+  "video_url": null
+ },
+ {
+  "id": "a77e7f01-b9e2-4c10-bc9d-bcf3992af708",
+  "joint_key": "shoulder_er",
+  "exercise_type": "resistance",
+  "name": "Side-Lying Shoulder External Rotation with Band",
+  "sets": 3,
+  "reps": "12-15 reps each side",
+  "coaching_cue": "Lie on your side with a towel roll under your top arm and your elbow at your side. Rotate your forearm up against the band. Lower slowly.",
+  "video_url": null
+ },
+ {
+  "id": "f6fd28fb-b13b-4540-87f3-24a9cc3e7f70",
+  "joint_key": "shoulder_er",
+  "exercise_type": "stretch",
+  "name": "Doorway Pec Stretch",
+  "sets": null,
+  "reps": "30 sec, 3-5 sets daily (90-150 sec total)",
+  "coaching_cue": "Forearms on doorframe, elbows at shoulder height. Step through, lean chest forward. Adjust arm height for different pec fibers.",
+  "video_url": null
+ },
+ {
+  "id": "79a133a5-535e-40fd-aef8-a9cd3e6654fb",
+  "joint_key": "shoulder_er",
+  "exercise_type": "stretch",
+  "name": "Doorway Pec Stretch",
+  "sets": 5,
+  "reps": "30 sec",
+  "coaching_cue": "Place your forearms on a doorframe with your elbows at shoulder height. Step through and lean your chest forward. Hold.",
+  "video_url": null
+ },
+ {
+  "id": "ca864c77-9555-406d-aaae-68fd5f076dd7",
+  "joint_key": "shoulder_flex",
+  "exercise_type": "foam_roll",
+  "name": "Lat Foam Roll",
+  "sets": null,
+  "reps": "60-90 sec per side",
+  "coaching_cue": "Side-lying, roller under armpit/lateral rib. Bottom arm extended overhead. Roll from armpit toward mid-back. Rotate body slightly forward for different fibers.",
+  "video_url": null
+ },
+ {
+  "id": "5d367ed7-51fe-4e6f-b517-6ab5a25501f1",
+  "joint_key": "shoulder_flex",
+  "exercise_type": "resistance",
+  "name": "Kettlebell Arm Bar",
+  "sets": 3,
+  "reps": "20-30 sec holds each side",
+  "coaching_cue": "Lie on back, light KB straight arm toward ceiling. Bend same-side knee. Roll toward straight arm side. Maintain shoulder packed.",
+  "video_url": null
+ },
+ {
+  "id": "21be5fde-6b4a-405f-8b81-b173bcafee91",
+  "joint_key": "shoulder_flex",
+  "exercise_type": "resistance",
+  "name": "Wall Slide (Forearm Version)",
+  "sets": 3,
+  "reps": "10-12 reps",
+  "coaching_cue": "Stand with your back against a wall and forearms on the wall at shoulder height, elbows bent. Slide your arms up the wall slowly, then back down.",
+  "video_url": null
+ },
+ {
+  "id": "4dd07ff1-c33d-4fdf-a975-6ff488fecd22",
+  "joint_key": "shoulder_flex",
+  "exercise_type": "stretch",
+  "name": "Child's Pose Lat Stretch",
+  "sets": null,
+  "reps": "60-90 sec (30-45 sec each side if unilateral) daily",
+  "coaching_cue": "Knees wide, big toes touching. Reach arms forward as far as possible. Walk hands to one side for unilateral bias.",
+  "video_url": null
+ },
+ {
+  "id": "4bfcae66-3f7f-44a7-b5c1-44abbe0108f5",
+  "joint_key": "shoulder_flex",
+  "exercise_type": "stretch",
+  "name": "Supine Overhead Stretch with Band",
+  "sets": null,
+  "reps": "30-45 sec, 2-3 sets daily",
+  "coaching_cue": "Lie on back, hold band shoulder-width. Start at chest, raise arms overhead toward floor behind head. Keep low back flat.",
+  "video_url": null
+ },
+ {
+  "id": "1598c5f1-cafe-48f1-99ae-9100bfdf86a6",
+  "joint_key": "shoulder_flexion",
+  "exercise_type": "foam_roll",
+  "name": "Lat Foam Roll",
+  "sets": null,
+  "reps": "60-90 sec each side",
+  "coaching_cue": "Lie on your side with the roller under your armpit and your bottom arm reaching overhead. Roll slowly from the armpit down the side of your ribs.",
+  "video_url": null
+ },
+ {
+  "id": "380403d9-ed34-4fdb-b003-2980cf6081e8",
+  "joint_key": "shoulder_flexion",
+  "exercise_type": "resistance",
+  "name": "Kettlebell Arm Bar",
+  "sets": 3,
+  "reps": "20-30 sec each side",
+  "coaching_cue": "Lie on your back holding a light kettlebell straight up toward the ceiling. Bend the knee on the same side and roll toward the straight arm side. Keep your eyes on the weight.",
+  "video_url": null
+ },
+ {
+  "id": "7d2f4bf4-d43d-4dc3-8fe5-e494a8ff56ea",
+  "joint_key": "shoulder_flexion",
+  "exercise_type": "resistance",
+  "name": "Prone Y Raise",
+  "sets": 3,
+  "reps": "10-12 reps",
+  "coaching_cue": "Lie face down with your arms overhead in a Y shape and thumbs up. Lift your arms off the floor by drawing your shoulder blades down. Lower slowly.",
+  "video_url": null
+ },
+ {
+  "id": "ddb805a4-1ce1-41e1-843a-bb95ce599043",
+  "joint_key": "shoulder_flexion",
+  "exercise_type": "resistance",
+  "name": "Wall Slide (Forearm Version)",
+  "sets": 3,
+  "reps": "10-12 reps",
+  "coaching_cue": "Stand with your back against a wall and forearms on the wall at shoulder height, elbows bent. Slide your arms up the wall slowly, then back down.",
+  "video_url": null
+ },
+ {
+  "id": "fb85d76b-d9a5-4805-b2d7-03ef59348814",
+  "joint_key": "shoulder_flexion",
+  "exercise_type": "stretch",
+  "name": "Child's Pose Lat Stretch",
+  "sets": null,
+  "reps": "30-45 sec each side",
+  "coaching_cue": "Kneel with your knees wide and big toes touching. Sit back and reach your arms forward. Walk your hands to one side and hold, then switch sides.",
+  "video_url": null
+ },
+ {
+  "id": "8b1e0c41-f428-41d5-b2a0-9dc6cd716efe",
+  "joint_key": "shoulder_flexion",
+  "exercise_type": "stretch",
+  "name": "Supine Overhead Stretch with Band",
+  "sets": 3,
+  "reps": "30-45 sec",
+  "coaching_cue": "Lie on your back holding a band with your hands shoulder-width apart. Start at your chest and raise your arms overhead toward the floor behind you. Return slowly.",
+  "video_url": null
+ },
+ {
+  "id": "330e9b47-02df-4ffd-8efc-d67b70f82a29",
+  "joint_key": "shoulder_ir",
+  "exercise_type": "stretch",
+  "name": "Sleeper Stretch",
+  "sets": 3,
+  "reps": "30-45 sec each side",
+  "coaching_cue": "Lie on your side with your bottom arm out in front at 90 degrees. Use your top hand to gently press the bottom forearm toward the floor. Hold.",
+  "video_url": null
+ },
+ {
+  "id": "dc6fbbb9-19b1-41e8-bd37-9fb77b2e6494",
+  "joint_key": "shoulder_ir",
+  "exercise_type": "stretch",
+  "name": "Sleeper Stretch",
+  "sets": null,
+  "reps": "30-45 sec each side, 2-3 sets daily",
+  "coaching_cue": "Lie on your side with your bottom arm out in front at 90 degrees. Use your top hand to gently press the bottom forearm toward the floor. Hold.",
+  "video_url": null
+ },
+ {
+  "id": "f33bf3ba-c92d-4ae6-b9c5-504fb1d52889",
+  "joint_key": "thoracic_ext",
+  "exercise_type": "foam_roll",
+  "name": "Thoracic Spine Extension over Foam Roller",
+  "sets": null,
+  "reps": "60-90 sec",
+  "coaching_cue": "Lie on your back with the roller across your mid-back and hands behind your head. Breathe out and let your upper back arch over the roller. Move the roller a little and repeat.",
+  "video_url": null
+ },
+ {
+  "id": "3f192df7-4bc3-4abe-a28d-24638dd4dd0e",
+  "joint_key": "thoracic_ext",
+  "exercise_type": "foam_roll",
+  "name": "Thoracic Spine Extension over Foam Roller",
+  "sets": null,
+  "reps": "60-90 sec daily",
+  "coaching_cue": "Roller under thoracic spine. Hands behind head, elbows together. Inhale, then exhale letting thoracic spine extend over roller. Address multiple segments.",
+  "video_url": null
+ },
+ {
+  "id": "685b758a-5cf7-4dcb-9b03-e4c483b0d178",
+  "joint_key": "thoracic_ext",
+  "exercise_type": "foam_roll",
+  "name": "Thoracic Spine Foam Roll (Extension)",
+  "sets": null,
+  "reps": "60-90 sec",
+  "coaching_cue": "Lie on your back with the roller across your mid-back and hands behind your head. Breathe out and let your upper back arch over the roller. Move the roller a little and repeat.",
+  "video_url": null
+ },
+ {
+  "id": "8cf86682-81ea-41b3-b323-c6ac260eae0d",
+  "joint_key": "thoracic_ext",
+  "exercise_type": "foam_roll",
+  "name": "Thoracic Spine Foam Roll Extension",
+  "sets": null,
+  "reps": "60-90 sec (multiple segments)",
+  "coaching_cue": "Roller horizontal under mid-back at shoulder blade level. Hands behind head, elbows together. Exhale and let thoracic spine extend over roller. Move to different segments.",
+  "video_url": null
+ }
+]

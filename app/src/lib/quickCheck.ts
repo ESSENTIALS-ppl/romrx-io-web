@@ -19,7 +19,8 @@
 //    So next_check_at === next_retest_at means no quick check is pending (only the full retest).
 import type { Field, Step } from '../pages/assessmentMeta'
 
-export const QUICK_CHECK_ON = false
+// Nov 16 combined build (Grant): ON. Ship gate above still applies: Vera precheck must confirm live submit-assessment honors check_kind='quick'.
+export const QUICK_CHECK_ON = true
 export const QUICK_CHECK_PATH = '/dashboard/quick-check' // the day 7 and day 14 emails link here (Avery note)
 
 // Words: Stacy, /workspace/process/evidence/STACY-P1-06-WORDS-20261115-2055.md, character for character. Jim yes needed.
@@ -202,10 +203,18 @@ export function quickCheckPageGate(s: Schedule | null, now: Date = new Date(), c
 export type SubmitOutcome = { kind: 'result' } | { kind: 'today' } | { kind: 'error'; message: string }
 
 /** What the page does with a submit response. The window 400 goes to Today (no loop); other failures show the generic line. */
-export function quickSubmitOutcome(status: number, data: { ok?: boolean; error?: string } | null | undefined): SubmitOutcome {
+export function quickSubmitOutcome(status: number, data: { ok?: boolean; error?: string; disabled?: boolean } | null | undefined): SubmitOutcome {
   if (status >= 200 && status < 300 && data?.ok) return { kind: 'result' }
   if (status === 400 && data?.error === QUICK_NOT_SCHEDULED_ERROR) return { kind: 'today' }
+  if (quickServerOff(status, data)) return { kind: 'today' }
   return { kind: 'error', message: GENERIC_ERROR }
+}
+
+/** Server side off (quick path missing or switched off): 404, or a body that says disabled. Goes to Today quietly, no error line. */
+export function quickServerOff(status: number, data: { error?: string; disabled?: boolean } | null | undefined): boolean {
+  if (status === 404) return true
+  if (data?.disabled === true) return true
+  return typeof data?.error === 'string' && /\b(disabled|not enabled)\b/i.test(data.error)
 }
 
 export const quickCheckDismissKey = (userId: string, nextCheckAt: string) => `romrx_hq_quickcheck_later_${userId}_${nextCheckAt.slice(0, 10)}`

@@ -14,6 +14,11 @@
   # build if any bare reference is left (Field 2026-09-27, stale cookie banner).
   command = "node scripts/stamp-asset-version.mjs && cd app && npm install && npm test && npm run build && rm -f index.html"
 
+# P1-26 offline cache flag (not a secret). Only the exact string "on" enables it. Committed here so every build
+# (Netlify or local `netlify build`) bakes the same value. Rollback: delete this block or set it to anything else.
+[build.environment]
+  VITE_P1_26_OFFLINE_CACHE = "on"
+
 # HQ React app static asset passthrough. Serves /app/assets/* from app/dist/.
 # This must come BEFORE the SPA fallback below.
 [[redirects]]
@@ -25,6 +30,14 @@
   from = "/app/favicon.ico"
   to = "/app/dist/favicon.ico"
   status = 200
+
+# P1-26 service worker: /app/sw.js must serve the built worker (app/dist/sw.js), not the SPA shell. Must stay BEFORE
+# the /app/* SPA rule below. A 200 rewrite keeps the URL /app/sw.js, so the worker can control scope /app/.
+[[redirects]]
+  from = "/app/sw.js"
+  to = "/app/dist/sw.js"
+  status = 200
+  force = true
 
 # SPA entry: force=true overrides any static app/index.html left in publish.
 # Without force, Netlify serves repo app/index.html (Vite /src/main.tsx) for
@@ -74,6 +87,13 @@
     Cache-Control = "public, max-age=0, must-revalidate"
 
 # Vite bundles are content-hashed (index-<hash>.js), so immutable is safe here.
+[[headers]]
+  for = "/app/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache, max-age=0, must-revalidate"
+    Content-Type = "application/javascript; charset=utf-8"
+    Service-Worker-Allowed = "/app/"
+
 [[headers]]
   for = "/app/assets/*"
   [headers.values]
