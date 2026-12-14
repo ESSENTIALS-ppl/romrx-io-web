@@ -205,7 +205,7 @@ describe('P1-18b words', () => {
     expect(P1_18B_WORDS).toEqual({
       title: 'Quick question', qEase: 'How easy was this assessment?', aEasy: 'Easy', aOkay: 'Okay', aHard: 'Hard',
       qClear: 'Were your results clear?', aYes: 'Yes', aMostly: 'Mostly', aNo: 'No',
-      qAgain: 'Will you check again in a few weeks?', aAgainYes: 'Yes', aMaybe: 'Maybe', aAgainNo: 'No',
+      qAgain: 'Will you check again in 6 weeks?', aAgainYes: 'Yes', aMaybe: 'Maybe', aAgainNo: 'No',
       skip: 'Skip', thanks: 'Thanks. Your answers help us decide what to work on.', error: 'Something went wrong. Please try again.',
     })
   })

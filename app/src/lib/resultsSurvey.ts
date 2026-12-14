@@ -20,7 +20,7 @@ export const P1_18B_WORDS = {
   aYes: 'Yes',
   aMostly: 'Mostly',
   aNo: 'No',
-  qAgain: 'Will you check again in a few weeks?', // Stacy Card 1 Q3
+  qAgain: 'Will you check again in 6 weeks?', // Stacy Card 1 Q3
   aAgainYes: 'Yes',
   aMaybe: 'Maybe',
   aAgainNo: 'No',
