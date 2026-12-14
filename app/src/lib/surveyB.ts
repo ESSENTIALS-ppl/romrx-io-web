@@ -43,7 +43,7 @@ export const SURVEY_B_COPY = {
     questions: [
       { id: 'q1', prompt: 'How easy was this assessment?', options: ['Easy', 'Okay', 'Hard'] },
       { id: 'q2', prompt: 'Were your results clear?', options: ['Yes', 'Mostly', 'No'] },
-      { id: 'q3', prompt: 'Will you check again in a few weeks?', options: ['Yes', 'Maybe', 'No'] },
+      { id: 'q3', prompt: 'Will you check again in 6 weeks?', options: ['Yes', 'Maybe', 'No'] },
     ] as SurveyQuestion[],
     skip: 'Skip',
     after: 'Thanks. Your answers help us decide what to work on.',
@@ -207,7 +207,7 @@ export function buildSurveyFeedbackRow(ctx: SurveyContext, a: SurveyAnswers) {
     `Survey B, ${ctx.moment === 'first' ? 'first assessment' : `reassessment (cycle ${ctx.cycle})`}`,
     part('q1'), part('q2', answers.q2_other), part('q3', answers.q3_other), part('q4'),
     `OK to email about a feedback call: ${recruitOk ? 'yes' : 'no'}`,
-    `Bands: Needs focus ${ctx.bandMix.needs_focus}, Building ${ctx.bandMix.building}, Steady ${ctx.bandMix.steady}. Top 3: ${ctx.top3.join(', ') || '-'}`,
+    `Bands: Needs focus ${ctx.bandMix.needs_focus}, Building ${ctx.bandMix.building}, Steady ${ctx.bandMix.steady}. Stiffest Joints: ${ctx.top3.join(', ') || '-'}`,
   ].join('\n').slice(0, 1000)
   return {
     user_id: ctx.userId,

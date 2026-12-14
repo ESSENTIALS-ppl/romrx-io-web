@@ -31,7 +31,7 @@ describe('survey card B copy (Stacy edits Oct 19)', () => {
   })
   it('exact Stacy lines (ticket, 7:24 + 7:27 PM ET)', () => {
     expect(C.first.title).toBe('Quick question')
-    expect(C.first.questions.map(q => q.prompt)).toEqual(['How easy was this assessment?', 'Were your results clear?', 'Will you check again in a few weeks?'])
+    expect(C.first.questions.map(q => q.prompt)).toEqual(['How easy was this assessment?', 'Were your results clear?', 'Will you check again in 6 weeks?'])
     expect(C.first.after).toBe('Thanks. Your answers help us decide what to work on.')
     expect(C.reassess.title).toBe('Help shape ROMRx')
     expect(C.error).toBe("Couldn't send your answers. Please try again.")
