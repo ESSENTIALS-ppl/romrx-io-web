@@ -81,7 +81,7 @@ a.rx-consent-btn-equal:hover { opacity: 0.92; }
   line-height: 1.45;
 }
 .rx-consent-link {
-  color: var(--rx-cobalt-2, #4E6EFF);
+  color: var(--rx-cobalt-text, #8FA0FF);
   font-size: 0.85rem;
   font-weight: 500;
   text-decoration: underline;

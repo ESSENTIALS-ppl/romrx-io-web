@@ -5,8 +5,8 @@
 export const SIGNUP_PRICES_USD = { base: 60, pack: 149 } as const
 
 export const SPORT_PACK_NAMES: Record<string, string> = {
-  bjj: 'ROMRx+BJJ',
-  bodybuilding: 'ROMRx+BodyBuilding',
+  bjj: 'ROMRx +BJJ',
+  bodybuilding: 'ROMRx +Bodybuilding',
 }
 
 /** Pack display name for a ?add= value, or null when there is no recognized sport pack. */

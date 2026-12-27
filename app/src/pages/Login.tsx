@@ -15,7 +15,16 @@ export function Login() {
   const [password, setPassword] = useState('')
   const [showPw, setShowPw] = useState(false)
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState('')
+  // Expired or already-used sign-in link: /app/login?error=link_expired (from AuthConfirm / AuthCallback),
+  // or Supabase error params in the query or hash (#error=access_denied&error_code=otp_expired).
+  const [error, setError] = useState(() => {
+    const q = new URLSearchParams(window.location.search)
+    const h = new URLSearchParams(window.location.hash.replace(/^#/, ''))
+    const code = q.get('error_code') ?? h.get('error_code')
+    const err = q.get('error') ?? h.get('error')
+    const expired = err === 'link_expired' || code === 'otp_expired' || err === 'access_denied'
+    return expired ? 'That sign-in link expired or was already used. Request a new sign-in link or sign in with your password.' : ''
+  })
   const [magicSent, setMagicSent] = useState(false)
   const [mode, setMode] = useState<'password' | 'magic'>('password')
   const [cooldown, setCooldown] = useState(0) // seconds remaining
@@ -162,6 +171,8 @@ export function Login() {
                     className="input pr-10"
                   />
                   <button type="button" onClick={() => setShowPw(s => !s)}
+                    aria-label={showPw ? 'Hide password' : 'Show password'}
+                    aria-pressed={showPw}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-cobalt">
                     {showPw ? <EyeOff size={15} /> : <Eye size={15} />}
                   </button>

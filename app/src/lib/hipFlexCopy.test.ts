@@ -263,7 +263,7 @@ describe('FG-36: hip flexion is scored at 120, from the cutover (scoring_cutover
       const low = gateAssessment({ ...lowRaise, assessed_at: POST })
       expect(jointBandsForAssessment(low).get('hip_flex')).toBe(1)
       expect(jointPercentsForAssessment(low).has('hip_flex')).toBe(true)
-      expect(mobilityScoreForAssessment(low)).toBeLessThan(mobilityScoreForAssessment({ ...goodRaise, assessed_at: POST }))
+      expect(mobilityScoreForAssessment(low)!).toBeLessThan(mobilityScoreForAssessment({ ...goodRaise, assessed_at: POST })!)
       expect(overallBandForAssessment(low)).toBe(1)
       const good = gateAssessment({ ...goodRaise, assessed_at: POST })
       expect(jointBandsForAssessment(good).get('hip_flex')).toBe(3)

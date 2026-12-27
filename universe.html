@@ -8,6 +8,8 @@
   <meta property="og:description" content="ROMRx Base is $60 a year and renews until you cancel. Check your range of motion at 10 joints in 15 minutes.">
   <meta name="twitter:description" content="ROMRx Base is $60 a year and renews until you cancel. Check your range of motion at 10 joints in 15 minutes.">
   <meta property="og:title" content="ROMRx · The Universe">
+  <meta property="og:image" content="https://romrx.io/assets/pwa/romrx-base-icon-512.png">
+  <meta name="twitter:image" content="https://romrx.io/assets/pwa/romrx-base-icon-512.png">
   <link rel="canonical" href="https://romrx.io/universe">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,7 +67,7 @@
         <div class="rx-card">
           <div class="rx-eyebrow">Competition</div>
           <h3 class="rx-h3 rx-mt-sm">The sports you train hard for</h3>
-          <p class="rx-muted rx-mt-sm">Stack +BJJ, +BodyBuilding, +Powerlifting, +MMA. ROMBot maps every technique or lift to your live ROM data so you train what your body can own and build toward the rest.</p>
+          <p class="rx-muted rx-mt-sm">Stack +BJJ, +Bodybuilding, +Powerlifting, +MMA. ROMBot maps every technique or lift to your live ROM data so you train what your body can own and build toward the rest.</p>
         </div>
       </div>
 
@@ -124,7 +126,7 @@
         var card = el('div', 'rx-uni-card ' + (k === 'yoga' ? 'coming' : (p.beta ? 'live' : 'coming')));
         card.setAttribute('data-pack-site', k);
         card.appendChild(el('div', 'rx-uni-status ' + (p.beta ? 'live' : 'coming'), p.beta ? C.betaStatus.toUpperCase() : C.comingStatus));
-        var h = el('h2', 'rx-h3', 'ROMRx');
+        var h = el('h2', 'rx-h3', 'ROMRx ');
         h.appendChild(el('span', 'rx-plus', '+' + p.name));
         card.appendChild(h);
         if (p.proto) card.appendChild(el('p', 'rx-uni-proto', p.proto));

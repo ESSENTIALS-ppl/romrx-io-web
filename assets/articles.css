@@ -34,7 +34,7 @@
   color: var(--rx-text-muted);
   margin-bottom: 28px;
 }
-.rx-article-meta a { color: var(--rx-cobalt-2); }
+.rx-article-meta a { color: var(--rx-cobalt-text); }
 .rx-article-meta a:hover { color: var(--rx-text); }
 
 /* ===== Direct answer callout ===== */
@@ -48,7 +48,7 @@
   line-height: 1.65;
 }
 .rx-answer p { margin: 0; }
-.rx-answer strong { color: var(--rx-cobalt-2); }
+.rx-answer strong { color: var(--rx-cobalt-text); }
 
 /* ===== Prose ===== */
 .rx-prose { font-size: 1.03rem; line-height: 1.75; color: var(--rx-text); }
@@ -71,7 +71,7 @@
 .rx-prose ul, .rx-prose ol { margin: 0 0 18px; padding-left: 22px; color: var(--rx-text); }
 .rx-prose li { margin-bottom: 8px; }
 .rx-prose a {
-  color: var(--rx-cobalt-2);
+  color: var(--rx-cobalt-text);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
@@ -99,7 +99,7 @@
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--rx-cobalt-2);
+  color: var(--rx-cobalt-text);
 }
 .rx-prose tbody tr:last-child td { border-bottom: none; }
 
@@ -198,7 +198,7 @@
 }
 .rx-author h2 { font-family: var(--rx-font-display); font-weight: 700; font-size: 1.1rem; margin: 0 0 8px; }
 .rx-author p { font-size: 0.92rem; color: var(--rx-text-muted); margin: 0; line-height: 1.6; }
-.rx-author a { color: var(--rx-cobalt-2); }
+.rx-author a { color: var(--rx-cobalt-text); }
 
 /* ============================================================
    HUB
@@ -282,10 +282,10 @@
   margin: 14px 0 0;
 }
 .rx-hub-rss { font-size: 0.85rem; color: var(--rx-text-dim); margin: 8px 0 0; }
-.rx-hub-rss a { color: var(--rx-cobalt-2); }
+.rx-hub-rss a { color: var(--rx-cobalt-text); }
 .rx-linkbtn {
   font: inherit;
-  color: var(--rx-cobalt-2);
+  color: var(--rx-cobalt-text);
   background: none;
   border: 0;
   padding: 0;
@@ -328,7 +328,7 @@
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--rx-cobalt-2);
+  color: var(--rx-cobalt-text);
 }
 .rx-hub-card h3 {
   font-family: var(--rx-font-display);

@@ -34,8 +34,8 @@ export function Signup() {
   })()
   const sportKey = (addSport ?? '').toLowerCase()
   const SPORT_PROTOCOL_LABELS: Record<string, string> = {
-    bjj: 'Position Readiness Protocol\u2122 by ROMRx+BJJ',
-    bodybuilding: 'Exercise Readiness Protocol\u2122 by ROMRx+BodyBuilding',
+    bjj: 'Position Readiness Protocol\u2122 by ROMRx +BJJ',
+    bodybuilding: 'Exercise Readiness Protocol\u2122 by ROMRx +Bodybuilding',
   }
   const protocolLabel = SPORT_PROTOCOL_LABELS[sportKey] ?? 'Finally, a mobility program customized for you.'
   const assessmentDest = `/onboarding/assessment${addSport ? `?add=${encodeURIComponent(addSport)}` : ''}`
@@ -246,8 +246,9 @@ export function Signup() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Age group <span className="normal-case font-normal text-slate-400">(required)</span></label>
+            <label htmlFor="signup-age" className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Age group <span className="normal-case font-normal text-slate-400">(required)</span></label>
             <select
+              id="signup-age"
               ref={ageRef}
               value={ageBucket}
               onChange={e => { setAgeBucket(e.target.value); if (e.target.value && highlight === 'age') setHighlight(null) }}

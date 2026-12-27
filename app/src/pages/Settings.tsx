@@ -623,8 +623,9 @@ export function Settings() {
             <div className="divide-y divide-slate-100">
               {history.map((a, i) => {
                 const prs = mobilityScoreForAssessment(a)
-                const band: BandScore = overallBandForAssessment(a) ?? 3
-                const tier = getBandTier(band)
+                // Nothing measured: no band, never the Steady fallback.
+                const band: BandScore | null = overallBandForAssessment(a)
+                const tier = band != null ? getBandTier(band) : { color: 'text-slate-500', bg: 'bg-slate-100' }
                 return (
                   <div key={a.id} className="flex items-center justify-between py-3 first:pt-0 last:pb-0">
                     <div className="flex items-center gap-3">
@@ -635,7 +636,7 @@ export function Settings() {
                         <p className="text-sm font-medium text-cobalt-ink">
                           {new Date(a.assessed_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                         </p>
-                        <p className={cn('text-xs font-bold', tier.color)}>{formatScoreBand(prs, band)}</p>
+                        <p className={cn('text-xs font-bold', tier.color)}>{prs != null && band != null ? formatScoreBand(prs, band) : null}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-3">

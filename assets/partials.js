@@ -132,7 +132,7 @@ const RX_PACK_COPY = {
   order: ['bjj', 'bb', 'pl', 'mma', 'mil', 'fr', 'cali', 'hyb', 'yoga'],
   packs: {
     bjj: { name: 'BJJ', beta: true, proto: 'Position Readiness Protocol™', desc: 'Mat time is what you want. Your numbers, mapped to 130+ techniques across five position groups.' },
-    bb: { name: 'BodyBuilding', beta: true, proto: 'Exercise Readiness Protocol™', desc: 'Growing muscle is the goal. Start with a range-of-motion measurement you take yourself, at home.' },
+    bb: { name: 'Bodybuilding', beta: true, proto: 'Exercise Readiness Protocol™', desc: 'Growing muscle is the goal. Start with a range-of-motion measurement you take yourself, at home.' },
     pl: { name: 'Powerlifting', beta: false, sub: 'Squat, bench press and deadlift', desc: 'Lifters chase depth, lockouts and a bigger total. Where does your range sit on the squat, bench press and deadlift?' },
     mma: { name: 'MMA', beta: false, sub: 'Takedown, ground and striking', desc: 'Want to get sharper standing and on the ground? What you measure on your phone gets set beside takedown, ground and striking movements.' },
     mil: { name: 'Military', beta: false, sub: 'Fitness test and advanced training', desc: 'The run, the ruck, the lift: what you train for. Five movements, one mobility assessment: run, ruck, lift, carry and crawl.' },
@@ -155,7 +155,7 @@ const RX_UNIVERSE = ({ here, headline = false }) => {
     const site = RX_PACK_SITES[k];
     return {
       key: k,
-      name: 'ROMRx<span class="rx-plus">+' + p.name + '</span>',
+      name: 'ROMRx <span class="rx-plus">+' + p.name + '</span>',
       proto: p.sub || p.proto,
       status: p.beta ? 'live' : 'coming',
       beta: p.beta,

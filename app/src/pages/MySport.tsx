@@ -19,13 +19,13 @@ const SPORT_APPS: Record<string, string> = {
 }
 
 const SPORT_LABELS: Record<string, string> = {
-  bjj: 'ROMRx+BJJ',
-  bodybuilding: 'ROMRx+BodyBuilding',
+  bjj: 'ROMRx +BJJ',
+  bodybuilding: 'ROMRx +Bodybuilding',
 }
 
 const AVAILABLE_SPORTS: Array<{ slug: string; label: string; price: string }> = [
-  { slug: 'bjj', label: 'ROMRx+BJJ', price: '$149/yr' },
-  { slug: 'bodybuilding', label: 'ROMRx+BodyBuilding', price: '$149/yr' },
+  { slug: 'bjj', label: 'ROMRx +BJJ', price: '$149/yr' },
+  { slug: 'bodybuilding', label: 'ROMRx +Bodybuilding', price: '$149/yr' },
 ]
 
 export function MySport() {
@@ -128,7 +128,7 @@ export function MySport() {
               <p className="text-sm font-semibold text-cobalt-ink">Start with ROMRx Base</p>
             </div>
             <p className="text-xs text-slate-500 leading-relaxed">
-              ROMRx Base unlocks your Assessment history, ROMBot, and sport packs (Coming {PACK_LAUNCH_DATE}). Free through Dec 31, 2026. {CARD_LINE_SHORT} Then $60 a year unless you cancel. Cancel online anytime.
+              ROMRx Base unlocks your Assessment history, ROMBot, and sport packs (Coming {PACK_LAUNCH_DATE}). {CARD_LINE_SHORT} Then $60 a year unless you cancel. Cancel online anytime.
             </p>
             <button
               onClick={startBaseCheckout}

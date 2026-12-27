@@ -32,6 +32,7 @@ import {
   worstBandScore,
   formatScoreBand,
   mobilityScoreForAssessment,
+  mobilityRawScoreForAssessment,
   SCORE_BAND_SEPARATOR,
   jointBandsForAssessment,
   overallBandForAssessment,
@@ -344,7 +345,7 @@ describe('mobilityScoreForAssessment: one shared /100 number', () => {
   it.each(AUDIT_FIXTURES)('fixture $name → $text', ({ a, score, band, text }) => {
     expect(mobilityScoreForAssessment(a)).toBe(score)
     expect(overallBandForAssessment(a)).toBe(band)
-    expect(formatScoreBand(mobilityScoreForAssessment(a), overallBandForAssessment(a)!)).toBe(text)
+    expect(formatScoreBand(mobilityScoreForAssessment(a)!, overallBandForAssessment(a)!)).toBe(text)
   })
   it('same assessment → same score (deterministic, no mutation)', () => {
     for (const { a } of AUDIT_FIXTURES) {
@@ -362,15 +363,23 @@ describe('mobilityScoreForAssessment: one shared /100 number', () => {
     expect(mobilityScoreForAssessment(a, rows)).toBe(mobilityScoreForAssessment(a))
     { const t = topProblemAreas(worst); expect(t.some(k => k.startsWith('lumbar'))).toBe(false); expect(t.length).toBe(Math.min(3, new Set(worst.filter((k: string) => !k.startsWith('lumbar')).map((k: string) => k.replace(/_[lr]$/, ''))).size)) } // lumbar never ranked (Grant Oct 21 2026 7:10 PM)
   })
-  it('nothing measured → 100 (matches the Steady fallback every surface uses)', () => {
-    expect(mobilityScoreForAssessment({})).toBe(100)
-    expect(mobilityScoreForAssessment(null)).toBe(100)
+  it('nothing measured → no score (null), never 100 / Steady', () => {
+    expect(mobilityScoreForAssessment({})).toBeNull()
+    expect(mobilityScoreForAssessment(null)).toBeNull()
+    expect(mobilityScoreForAssessment(undefined)).toBeNull()
+    // an assessment row whose joint values are all missing or null is also empty
+    expect(mobilityScoreForAssessment({ assessed_at: '2026-12-01T00:00:00Z', hip_er_l: null, hip_er_r: null })).toBeNull()
+    expect(overallBandForAssessment({})).toBeNull()
+    expect(mobilityRawScoreForAssessment({})).toBeNull()
+    expect(mobilityRawScoreForAssessment(null)).toBeNull()
+    // a real measurement still scores
+    expect(mobilityScoreForAssessment({ hip_er_l: 30, hip_er_r: 30 })).not.toBeNull()
   })
   it('every surface shows the identical "NN/100 · Band" string for one assessment', () => {
     for (const { a, text } of AUDIT_FIXTURES) {
       const s = surfaces(a)
       const score = mobilityScoreForAssessment(a)
-      const strings = Object.values(s).map(b => formatScoreBand(score, b!))
+      const strings = Object.values(s).map(b => formatScoreBand(score!, b!))
       expect(new Set(strings)).toEqual(new Set([text]))
     }
   })
@@ -529,14 +538,14 @@ describe('Fix A: generated assessments never contradict the band (per joint and 
         }
         const overall = overallBandForAssessment(a, rs)
         const score = mobilityScoreForAssessment(a, rs)
-        if (overall == null) { expect(score).toBe(100); continue }
+        if (overall == null) { expect(score).toBeNull(); continue } // nothing measured: no score, never 100 / Steady
         seen.add(overall)
         expect(overall).toBe(worstBandScore([...bands.values()]))
         // T1: an overall Steady reached through a narrow-joint buffer shows the real /100 (under 100), never 100
-        const okScore = RANGE_OK(score, overall) || (overall === 3 && score < 100 && [...pcts].some(([k, p]) => isNarrowJoint(k) && p < 100))
+        const okScore = RANGE_OK(score!, overall) || (overall === 3 && score! < 100 && [...pcts].some(([k, p]) => isNarrowJoint(k) && p < 100))
         if (!okScore) throw new Error(`/100 ${score} contradicts ${BAND_FULL[overall]} in ${JSON.stringify(a)}`)
         // /100 never exceeds 89 when any joint is Needs focus, and every surface string agrees
-        expect(formatScoreBand(score, overall)).toMatch(new RegExp(`^${score}/100 \u00B7 ${BAND_FULL[overall]}$`))
+        expect(formatScoreBand(score!, overall)).toMatch(new RegExp(`^${score}/100 \u00B7 ${BAND_FULL[overall]}$`))
       }
     }
     expect(seen).toEqual(new Set([1, 2, 3]))

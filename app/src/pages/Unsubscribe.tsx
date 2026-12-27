@@ -75,7 +75,7 @@ export function Unsubscribe() {
     <div style={styles.wrapper}>
       <div style={styles.card}>
         <img
-          src="/romrx-logo.png"
+          src="/assets/pwa/romrx-base-icon-192.png"
           alt="ROMRx"
           style={styles.logo}
           onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
@@ -109,7 +109,7 @@ export function Unsubscribe() {
             <h1 style={styles.heading}>Something went wrong.</h1>
             <p style={styles.body}>
               We couldn’t process your request. Email us at{' '}
-              <a href="mailto:support@romrx.io" style={styles.link}>support@romrx.io</a>{' '}
+              <a href="mailto:hello@romrx.io" style={styles.link}>hello@romrx.io</a>{' '}
               and we’ll remove you manually.
             </p>
           </>

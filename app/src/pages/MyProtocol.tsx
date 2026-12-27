@@ -1209,8 +1209,9 @@ export function MyProtocol() {
   const assessedAt = assessment.assessed_at
   const dateStr = new Date(assessedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
   const prs  = mobilityScoreForAssessment(assessment, jointScores)
-  const overallBand: BandScore = overallBandForAssessment(assessment, jointScores) ?? 3
-  const tier = getBandTier(overallBand)
+  // Nothing measured: no band, never the Steady fallback.
+  const overallBand: BandScore | null = overallBandForAssessment(assessment, jointScores)
+  const tier = overallBand != null ? getBandTier(overallBand) : { label: '', color: 'text-slate-500', bg: 'bg-slate-50', ring: 'border-slate-200', desc: '' }
 
   return (
     <div className="space-y-5">
@@ -1293,7 +1294,7 @@ export function MyProtocol() {
             <TrendingUp size={13} className={tier.color} />
             <span className={cn('text-xs font-bold tracking-wider', tier.color)}>Mobility band</span>
           </div>
-          <p className={cn('text-lg font-bold leading-tight', tier.color)}>{formatScoreBand(prs, overallBand)}</p>
+          <p className={cn('text-lg font-bold leading-tight', tier.color)}>{prs != null && overallBand != null ? formatScoreBand(prs, overallBand) : null}</p>
           <p className="text-xs text-slate-500 mt-0.5">Your top three problem areas shape today's plan</p>
         </div>
       </div>

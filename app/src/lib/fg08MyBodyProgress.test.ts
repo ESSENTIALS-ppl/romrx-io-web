@@ -81,7 +81,7 @@ describe('FG-08 Where you started vs Where you are now', () => {
       expect(c).not.toBeNull()
       expect(c.started.date).toBe(oct4.assessed_at)
       expect(c.now.date).toBe(nov17.assessed_at)
-      expect(c.delta).toBe(mobilityRawScoreForAssessment(nov17) - mobilityRawScoreForAssessment(oct4))
+      expect(c.delta).toBe(mobilityRawScoreForAssessment(nov17)! - mobilityRawScoreForAssessment(oct4)!)
       expect(c.delta).toBe(bodyScoreChange(oct4, nov17).delta)
       expect(c.started).toEqual({ date: oct4.assessed_at }) // no absolute score carried
       expect(c.now).toEqual({ date: nov17.assessed_at })

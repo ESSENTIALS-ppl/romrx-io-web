@@ -58,7 +58,7 @@ export const SAME_BAND_PCT = 2
 
 export type JointChange = { key: string; label: string; before: number; now: number; delta: number }
 export type Comparison = {
-  overall: { before: number; now: number }
+  overall: { before: number | null; now: number | null }
   improved: JointChange[]
   same: JointChange[]
   lower: JointChange[]

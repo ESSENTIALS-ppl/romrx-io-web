@@ -69,7 +69,7 @@ describe('FG-08 My Body page', () => {
     expect(t.querySelector('[data-started-date]')!.textContent).toBe('Oct 4, 2026')
     expect(t.querySelector('[data-now-date]')!.textContent).toBe('Nov 17, 2026')
     const total = [...t.querySelector('[data-compare-total]')!.children].map(c => c.textContent)
-    const d = mobilityRawScoreForAssessment(nov17) - mobilityRawScoreForAssessment(oct4)
+    const d = mobilityRawScoreForAssessment(nov17)! - mobilityRawScoreForAssessment(oct4)!
     expect(total).toEqual(['Body score', `${d > 0 ? '+' : ''}${d}`]) // change only, no absolute score
     expect(t.textContent).not.toMatch(/\/100/)
     // Joint rows unchanged: real start and now values.
@@ -137,7 +137,7 @@ describe('FG-08 My Body page', () => {
     // Same function: the chip shows bodyScoreChange(Nov 10, latest).delta and the table shows bodyScoreChange(first, latest).delta.
     const chip = jh.bodyScoreChange(e10, e17), total = jh.bodyScoreChange(e04, e17)
     expect(host.textContent).toContain(`+${chip.delta} vs Nov 10`)
-    expect(host.querySelector('[data-compare-total-change]')!.textContent).toBe(`${total.delta > 0 ? '+' : ''}${total.delta}`)
+    expect(host.querySelector('[data-compare-total-change]')!.textContent).toBe(`${total.delta! > 0 ? '+' : ''}${total.delta}`)
     expect(total.now).toBe(chip.now) // both measured from the same latest score
     // The dial is the only Body score number on the page.
     expect(host.querySelector('[data-started-vs-now]')!.textContent).not.toMatch(/\/100/)

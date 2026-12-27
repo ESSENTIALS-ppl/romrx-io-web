@@ -8,6 +8,8 @@
   /* Palette */
   --rx-cobalt:      #3B5BFF;
   --rx-cobalt-2:    #4E6EFF;
+  /* Text-safe cobalt for links, eyebrows and accent labels on the dark backgrounds (WCAG AA, >= 5.6:1 on #131C3A). Dec 27 2026. */
+  --rx-cobalt-text: #8FA0FF;
   --rx-violet:      #7C4DFF;
   --rx-violet-2:    #9B6BFF;
   --rx-bg:          #0A1020;
@@ -106,7 +108,7 @@ img, svg { max-width: 100%; display: block; }
   letter-spacing: -0.4px;
   color: var(--rx-text);
 }
-.rx-wordmark .rx-plus { color: var(--rx-cobalt); }
+.rx-wordmark .rx-plus { color: var(--rx-cobalt-text); }
 .rx-nav-links { display: flex; gap: 28px; align-items: center; }
 .rx-nav-links a {
   font-size: 0.9rem;
@@ -117,7 +119,7 @@ img, svg { max-width: 100%; display: block; }
 .rx-nav-links a:hover { color: var(--rx-text); }
 .rx-nav-links a.active { color: var(--rx-text); }
 /* Log in link: cobalt accent so returning users can spot it, consistent with .rx-cta.text */
-.rx-nav-links a.nav-login { color: var(--rx-cobalt-2); font-weight: 600; }
+.rx-nav-links a.nav-login { color: var(--rx-cobalt-text); font-weight: 600; }
 .rx-nav-links a.nav-login:hover { color: var(--rx-text); }
 
 /* ===== CTA buttons ===== */
@@ -152,7 +154,7 @@ img, svg { max-width: 100%; display: block; }
   background: rgba(59, 91, 255, 0.08);
 }
 .rx-cta.text {
-  padding: 0; background: transparent; color: var(--rx-cobalt-2);
+  padding: 0; background: transparent; color: var(--rx-cobalt-text);
 }
 
 /* ===== Layout containers ===== */
@@ -172,7 +174,7 @@ img, svg { max-width: 100%; display: block; }
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 2px;
-  color: var(--rx-cobalt-2);
+  color: var(--rx-cobalt-text);
   margin-bottom: 24px;
 }
 .rx-h1 {
@@ -260,7 +262,7 @@ img, svg { max-width: 100%; display: block; }
   font-size: 0.78rem;
   font-family: var(--rx-font-mono);
   font-weight: 500;
-  color: var(--rx-cobalt-2);
+  color: var(--rx-cobalt-text);
   letter-spacing: 1px;
   text-transform: uppercase;
 }
@@ -300,7 +302,7 @@ img, svg { max-width: 100%; display: block; }
   font-size: 1rem;
   color: var(--rx-text);
 }
-.rx-uni-name .rx-plus { color: var(--rx-cobalt-2); }
+.rx-uni-name .rx-plus { color: var(--rx-cobalt-text); }
 .rx-uni-proto {
   font-size: 0.82rem;
   color: var(--rx-text-muted);
@@ -318,7 +320,7 @@ img, svg { max-width: 100%; display: block; }
 }
 .rx-uni-status.live { border-color: var(--rx-green); color: var(--rx-green); }
 .rx-uni-status.coming { border-color: var(--rx-border-hi); color: var(--rx-text-dim); }
-.rx-uni-status.here { border-color: var(--rx-cobalt); color: var(--rx-cobalt-2); }
+.rx-uni-status.here { border-color: var(--rx-cobalt-text); color: var(--rx-cobalt-text); }
 .rx-uni-tag {
   text-align: center;
   margin-top: 32px;
@@ -497,7 +499,7 @@ img, svg { max-width: 100%; display: block; }
 
 /* Fine print, inline links */
 .rx-fine { font-size: 0.85rem; color: var(--rx-text-muted); }
-.rx-inline-link { color: var(--rx-cobalt); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.rx-inline-link { color: var(--rx-cobalt-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .rx-inline-link:hover { color: var(--rx-violet); }
 
 /* Stats */
@@ -562,7 +564,7 @@ img, svg { max-width: 100%; display: block; }
 .rx-branch strong {
   font-family: var(--rx-font-display);
   font-weight: 800;
-  color: var(--rx-cobalt);
+  color: var(--rx-cobalt-text);
 }
 .rx-branch span { color: var(--rx-text-muted); font-size: 0.88rem; }
 
@@ -592,7 +594,7 @@ img, svg { max-width: 100%; display: block; }
 .rx-price {
   font-family: var(--rx-font-mono);
   font-size: 0.95rem;
-  color: var(--rx-cobalt);
+  color: var(--rx-cobalt-text);
   margin-top: 6px;
 }
 
@@ -601,7 +603,7 @@ img, svg { max-width: 100%; display: block; }
   display: inline-block;
   padding: 4px 12px;
   background: rgba(59,91,255,0.15);
-  color: var(--rx-cobalt);
+  color: var(--rx-cobalt-text);
   border-radius: 999px;
   font-family: var(--rx-font-mono);
   font-size: 0.78rem;
@@ -641,7 +643,7 @@ img, svg { max-width: 100%; display: block; }
 
 /* Manifesto */
 .rx-manifesto { display: flex; flex-direction: column; gap: 18px; font-size: 1.05rem; line-height: 1.7; }
-.rx-manifesto strong { color: var(--rx-cobalt); }
+.rx-manifesto strong { color: var(--rx-cobalt-text); }
 
 /* Legal doc */
 .rx-legal-doc { display: flex; flex-direction: column; gap: 12px; line-height: 1.65; }
@@ -658,5 +660,5 @@ img, svg { max-width: 100%; display: block; }
 }
 
 /* Global +plus glyph highlight (fallback when not in a scoped parent) */
-.rx-plus { color: var(--rx-cobalt); font-weight: 800; }
+.rx-plus { color: var(--rx-cobalt-text); font-weight: 800; }
 .rx-uni-card .rx-plus { color: var(--rx-violet); }

@@ -37,8 +37,8 @@ const CHECKOUT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/create-c
 type PendingSport = 'bjj' | 'bodybuilding'
 
 const SPORT_LABELS: Record<PendingSport, { short: string; wordmark: string }> = {
-  bjj: { short: 'BJJ', wordmark: 'ROMRx+BJJ' },
-  bodybuilding: { short: 'BodyBuilding', wordmark: 'ROMRx+BodyBuilding' },
+  bjj: { short: 'BJJ', wordmark: 'ROMRx +BJJ' },
+  bodybuilding: { short: 'BodyBuilding', wordmark: 'ROMRx +Bodybuilding' },
 }
 
 function normalizePendingSport(raw: unknown): PendingSport | null {
@@ -208,8 +208,9 @@ export function ResultsPreview() {
   )
 
   const prs = mobilityScoreForAssessment(assessment)
-  const overallBand: BandScore = overallBandForAssessment(assessment) ?? 3
-  const tier = getBandTier(overallBand)
+  // Nothing measured: no band, never the Steady fallback.
+  const overallBand: BandScore | null = overallBandForAssessment(assessment)
+  const tier = overallBand != null ? getBandTier(overallBand) : { label: '', color: 'text-white/70', bg: 'bg-white/5', ring: 'border-white/20', desc: '' }
   const asymmetries = getTopAsymmetries(assessment)
 
   return (
@@ -233,7 +234,7 @@ export function ResultsPreview() {
           </div>
           <div className={cn('inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold mb-3', tier.bg, tier.color)}>
             <TrendingUp size={14} />
-            {formatScoreBand(prs, overallBand)}
+            {prs != null && overallBand != null ? formatScoreBand(prs, overallBand) : null}
           </div>
           <p className="text-sm text-white/70 leading-relaxed">{tier.desc}</p>
         </div>

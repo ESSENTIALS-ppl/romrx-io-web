@@ -269,7 +269,7 @@ export function Assessment() {
     const body: Record<string, unknown> = {
       assessment_data,
       prs_score,
-      tier: bandFull(overallBandForAssessment(assessment_data) ?? 3),
+      tier: overallBandForAssessment(assessment_data) != null ? bandFull(overallBandForAssessment(assessment_data)!) : null,
       email: leadEmail,
       full_name: leadName,
     }

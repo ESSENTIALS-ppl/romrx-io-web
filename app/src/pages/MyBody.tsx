@@ -163,7 +163,8 @@ export function MyBody() {
   const trendRows = jointRows
     .map(jr => ({ key: jr.key, label: jr.label, series: trendSource.find(t => t.key === jr.key) }))
     .filter((t): t is { key: string; label: string; series: TrendSeries } => !!t.series && t.series.points.length >= 2)
-  const overallBand: BandScore = overallBandForAssessment(assessment, jointScores) ?? 3
+  // Nothing measured: no band (never the Steady fallback) and no /100 score.
+  const overallBand: BandScore | null = overallBandForAssessment(assessment, jointScores)
   const problemAreas = topProblemAreasForAssessment(assessment)
 
   // FG-08: "Where you started" = the first full assessment by assessed_at (falls back to the oldest one loaded), vs the latest.
@@ -215,8 +216,12 @@ export function MyBody() {
           <span className="text-[10px] text-slate-500">Body score</span>
         </div>
         <div className="relative" data-testid="body-score-gauge">
-          <HalfDial value={prs} gradient="body" testid="body-score-dial" label={`Body score ${prs} out of 100`} />
-          <p className="text-xl font-bold leading-tight text-slate-900 -mt-1" data-testid="body-score-band">{formatScoreBand(prs, overallBand)}</p>
+          {prs != null && overallBand != null && (
+            <>
+              <HalfDial value={prs} gradient="body" testid="body-score-dial" label={`Body score ${prs} out of 100`} />
+              <p className="text-xl font-bold leading-tight text-slate-900 -mt-1" data-testid="body-score-band">{formatScoreBand(prs, overallBand)}</p>
+            </>
+          )}
         </div>
         <div className="mt-1">
           {prsDelta != null && previousDateStr && (

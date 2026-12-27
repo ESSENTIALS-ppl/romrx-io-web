@@ -129,10 +129,10 @@ export function buildLocalTrends<A extends AssessmentLike>(assessments: readonly
  * (mobilityRawScoreForAssessment). The ONE source for the My Body "vs <date>" chip AND the Where you started /
  * Where you are now totals, so the two always agree. The dial keeps the band-clamped mobilityScoreForAssessment.
  */
-export function bodyScoreChange(earlier: object, later: object): { before: number; now: number; delta: number } {
+export function bodyScoreChange(earlier: object, later: object): { before: number | null; now: number | null; delta: number | null } {
   const before = mobilityRawScoreForAssessment(earlier)
   const now = mobilityRawScoreForAssessment(later)
-  return { before, now, delta: now - before }
+  return { before, now, delta: before == null || now == null ? null : now - before }
 }
 
 export type StartedVsNowJoint = { key: string; label: string; started: number | null; now: number | null }
@@ -167,7 +167,7 @@ export function buildStartedVsNow<A extends AssessmentLike>(first: A | null | un
   return {
     started: { date: first.assessed_at },
     now: { date: latest.assessed_at },
-    delta: total.delta,
+    delta: total.delta ?? 0,
     joints,
   }
 }

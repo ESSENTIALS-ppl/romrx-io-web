@@ -594,12 +594,12 @@ export function jointPercentsForAssessment(
  * preview, Settings history, My Body delta, lead submit). Pure and
  * deterministic. Pass the same jointScores the surface uses for its band so the
  * number is clamped into exactly the band shown next to it. With nothing
- * measured it returns 100, matching the surfaces' Steady fallback.
+ * measured it returns null (no score), never 100 / Steady (Dec 27 2026 fix).
  */
 export function mobilityScoreForAssessment(
   assessment: object | null | undefined,
   jointScores?: JointScoreRow[] | null,
-): number {
+): number | null {
   const rec = (assessment ?? {}) as Record<string, unknown>
   let sum = 0
   let n = 0
@@ -611,7 +611,7 @@ export function mobilityScoreForAssessment(
     sum += p
     n += 1
   }
-  if (n === 0) return 100
+  if (n === 0) return null
   const s = Math.floor(sum / n)
   const band = overallBandForAssessment(assessment, jointScores) ?? 3
   return displayPercent(s, band)
@@ -621,7 +621,7 @@ export function mobilityScoreForAssessment(
  * Score-fix (Nov 24 2026): the same /100 average BEFORE the band clamp (0..100). Used only for the
  * "vs <date>" change chip, so progress inside a band is not shown as 0 (two Needs focus assessments both clamp to 89).
  */
-export function mobilityRawScoreForAssessment(assessment: object | null | undefined): number {
+export function mobilityRawScoreForAssessment(assessment: object | null | undefined): number | null {
   const rec = (assessment ?? {}) as Record<string, unknown>
   let sum = 0
   let n = 0
@@ -633,7 +633,7 @@ export function mobilityRawScoreForAssessment(assessment: object | null | undefi
     sum += p
     n += 1
   }
-  return n === 0 ? 100 : Math.floor(sum / n)
+  return n === 0 ? null : Math.floor(sum / n)
 }
 
 /**

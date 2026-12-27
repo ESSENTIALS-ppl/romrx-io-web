@@ -15,8 +15,8 @@ describe('signup ARL disclosure (S2, 1459)', () => {
     expect(signupDisclosure('bjj')).toBe(S2)
     expect(signupDisclosure('BJJ')).toBe(S2)
     expect(signupDisclosure('bodybuilding')).toBe(S2)
-    expect(sportPackName('bodybuilding')).toBe('ROMRx+BodyBuilding')
-    expect(sportPackName('bjj')).toBe('ROMRx+BJJ')
+    expect(sportPackName('bodybuilding')).toBe('ROMRx +Bodybuilding')
+    expect(sportPackName('bjj')).toBe('ROMRx +BJJ')
   })
   it('terms sentence matches the Legal ruling', () => {
     expect(SIGNUP_TERMS_SALES_SENTENCE).toBe('Cancel anytime in Settings. Canceling ends your access right away and stops future charges. After a charge, all sales are final, except where the law requires a refund.')

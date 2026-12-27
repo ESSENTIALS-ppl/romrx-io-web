@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found | ROMRx</title>
+  <meta name="description" content="This page could not be found on romrx.io.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1D4ED8">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230A1020' width='100' height='100' rx='18'/><text x='50' y='68' font-size='52' font-weight='800' font-family='sans-serif' fill='%233B5BFF' text-anchor='middle'>R</text></svg>">
+  <link rel="preload" href="/assets/fonts/inter-tight-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts/romrx-fonts.css">
+  <link rel="stylesheet" href="/assets/design-tokens.css">
+  <script defer src="/assets/partials.js"></script>
+  <style>
+    .nf-wrap { min-height: 60vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 72px 0; }
+    .nf-code { font-family: var(--rx-font-display); font-weight: 800; font-size: clamp(4rem, 16vw, 7rem); line-height: 1; color: var(--rx-cobalt-text); margin: 0 0 12px; }
+    .nf-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 28px; }
+    .nf-actions .rx-cta { min-height: 44px; }
+  </style>
+</head>
+<body data-rx-here="romrx">
+  <div class="rx-ambient"></div>
+
+  <div data-rx-slot="nav"></div>
+
+  <main class="rx-section nf-wrap">
+    <div class="rx-container narrow">
+      <p class="nf-code" aria-hidden="true">404</p>
+      <h1 class="rx-h1">This page could not be found.</h1>
+      <p class="rx-lead" style="margin-left:auto;margin-right:auto;">The link may be old or mistyped. Head back to the homepage, or sign in to your account.</p>
+      <div class="nf-actions">
+        <a href="/" class="rx-cta primary">Back to homepage</a>
+        <a href="/app/login" class="rx-cta ghost">Sign in</a>
+      </div>
+    </div>
+  </main>
+
+  <div data-rx-slot="universe"></div>
+  <div data-rx-slot="legal"></div>
+</body>
+</html>
