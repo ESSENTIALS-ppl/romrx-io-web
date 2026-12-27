@@ -57,10 +57,10 @@ export function WhatChanged() {
   return (
     <div className="max-w-xl mx-auto px-4 py-6 space-y-4" data-testid="what-changed">
       <h1 className="text-xl font-bold text-cobalt-ink">{copy.title}</h1>
-      {cmp.overall.before != null && cmp.overall.now != null && (
-        <p className="text-base font-semibold text-slate-800">{copy.overallLine(cmp.overall.before, cmp.overall.now)}</p>
+      {cmp.overall.before != null && cmp.overall.now != null && cmp.overall.delta != null && cmp.overall.previousDial != null && (
+        <p className="text-base font-semibold text-slate-800">{copy.overallLine(cmp.overall.before, cmp.overall.now, cmp.overall.delta, cmp.overall.previousDial)}</p>
       )}
-      {cmp.overall.before != null && cmp.overall.now != null && showLowerNote(cmp.overall.before, cmp.overall.now) && (
+      {cmp.overall.before != null && cmp.overall.now != null && cmp.overall.delta != null && cmp.overall.previousDial != null && showLowerNote(cmp.overall.before, cmp.overall.now, cmp.overall.delta) && (
         <p className="text-sm text-slate-600 -mt-2" data-testid="what-changed-lower-note">{WHAT_CHANGED_ADDENDUM.lowerNote}</p>
       )}
       {section(copy.improvedHeading, cmp.improved, 'text-emerald-700')}
