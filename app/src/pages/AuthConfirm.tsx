@@ -24,10 +24,7 @@ export function AuthConfirm() {
       const { data } = await supabase.auth.getUser()
       if (data.user) {
         if (lead) {
-          await supabase
-            .from('leads')
-            .update({ converted_user_id: data.user.id, converted_at: new Date().toISOString() })
-            .eq('unlock_token', lead)
+          await supabase.rpc('claim_lead', { p_token: lead })
         }
         // Persist signup demographics + first-touch UTM into public.users (ops).
         const meta = data.user.user_metadata ?? {}

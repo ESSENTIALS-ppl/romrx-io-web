@@ -22,10 +22,7 @@ export function AuthCallback() {
 
       const { data } = await supabase.auth.getUser()
       if (lead && data.user) {
-        await supabase
-          .from('leads')
-          .update({ converted_user_id: data.user.id, converted_at: new Date().toISOString() })
-          .eq('unlock_token', lead)
+        await supabase.rpc('claim_lead', { p_token: lead })
       }
 
       const dest = await resolvePostAuthDest(data.user?.id, next)
