@@ -7,8 +7,12 @@ describe('P1-13 Add to Home Screen', () => {
   it('index.html links the manifest and iOS icon; manifest opens the Today card inside /app/', () => {
     const html = readFileSync(join(process.cwd(), 'index.html'), 'utf8')
     expect(html).toContain('<link rel="manifest" href="/assets/pwa/base.webmanifest" />')
-    expect(html).toContain('href="/assets/pwa/apple-touch-icon-180.png"')
+    expect(html).toContain('href="/apple-touch-icon.png"')
     const m = JSON.parse(readFileSync(join(process.cwd(), '..', 'assets', 'pwa', 'base.webmanifest'), 'utf8'))
+    expect(html).toContain('<meta name="apple-mobile-web-app-title" content="ROMRx Base" />')
+    expect(m.name).toBe('ROMRx Base')
+    expect(m.short_name).toBe('ROMRx Base')
+    expect(m.icons.map((i: { src: string }) => i.src)).toEqual(['/icon-192.png', '/icon-512.png'])
     expect(m.start_url).toBe('/app/dashboard/my-protocol')
     expect(m.scope).toBe('/app/')
     expect(m.display).toBe('standalone')
