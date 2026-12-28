@@ -480,7 +480,7 @@ describe('phone meter in the Base measure screen', () => {
     expect(btn('Start')).toBeTruthy()
   })
 
-  it('item 9: on a meter step, How to Measure, Common mistake and the lock tip sit under a closed More help; Setup stays open', () => {
+  it('item 9: on a meter step, How to Measure and Common mistake sit under a closed More help; Setup and the lock tip stay visible', () => {
     const step = STEPS[SER]
     mount(SER)
     const toggle = $('[data-more-help]') as HTMLButtonElement
@@ -491,7 +491,7 @@ describe('phone meter in the Base measure screen', () => {
     expect(host.textContent).not.toContain('How to Measure')
     expect(host.textContent).not.toContain('Common mistake')
     expect(host.textContent).not.toContain(step.mistakeFix)
-    expect(host.textContent).not.toContain("Can't see the screen at the end?")
+    expect(host.textContent).toContain("Can't see the screen at the end?")
     // More help sits between Setup and Your measurements (the meter moves up the page)
     const order = host.textContent!
     expect(order.indexOf('More help')).toBeLessThan(order.indexOf('Your measurements'))
@@ -536,7 +536,7 @@ describe('phone meter in the Base measure screen', () => {
     const card = $('[data-phone-meter]')!
     expect(card.getAttribute('aria-label')).toBe(step.title)
     expect(card.textContent).not.toContain(step.title)
-    expect($('h2')!.textContent).toBe(step.title)                          // the step header still says it
+    expect($('h1')!.textContent).toBe(step.title)                          // the step header still says it
     const grip = $('[data-meter-grip]')!
     expect(grip.textContent).toBe(step.meter!.grip)
     expect(grip.className).not.toMatch(/bg-|rounded/)

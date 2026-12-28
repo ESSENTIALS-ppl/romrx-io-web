@@ -82,7 +82,7 @@ export function MySport() {
 
   return (
     <div className="space-y-5">
-      <PageHeader title="My Sport" subtitle="Your sport add-ons and available upgrades" />
+      <PageHeader title="My Sport" />
 
       {entitlements.length === 0 ? (
         <SectionCard>
@@ -97,10 +97,10 @@ export function MySport() {
           </div>
         </SectionCard>
       ) : (
-        <SectionCard title="Your sports">
+        <SectionCard title="Your sports" className="self-start h-auto">
           <div className="divide-y divide-cobalt/10">
             {entitlements.map(e => (
-              <div key={e.sport} className="flex items-center justify-between py-3">
+              <div key={e.sport} className="flex items-center justify-between gap-3 py-4 first:pt-0 last:pb-0">
                 <div>
                   <p className="text-sm font-semibold text-cobalt-ink">{SPORT_LABELS[e.sport] ?? e.sport}</p>
                   <p className="text-xs text-slate-500 capitalize mt-0.5">{e.status}{e.expires_at ? ` - renews ${new Date(e.expires_at).toLocaleDateString()}` : ''}</p>
@@ -110,9 +110,10 @@ export function MySport() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={evt => { evt.preventDefault(); openSportApp(e.sport) }}
-                  className="btn-primary text-sm flex items-center gap-1.5"
+                  aria-label={'Open ' + (SPORT_LABELS[e.sport] ?? e.sport)}
+                  className="btn-primary min-h-[44px] min-w-[44px] shrink-0 text-sm flex items-center gap-1.5"
                 >
-                  Open {SPORT_LABELS[e.sport]?.replace('ROMRx+', '') ?? e.sport} app <ExternalLink size={13} />
+                  Open <ExternalLink size={13} aria-hidden="true" />
                 </a>
               </div>
             ))}

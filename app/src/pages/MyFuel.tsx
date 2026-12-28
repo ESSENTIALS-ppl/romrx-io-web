@@ -136,7 +136,7 @@ function ZoneRows({ zones, times, onChange }: { zones: { k: number; name: string
         <div key={z.k} className="grid grid-cols-1 sm:grid-cols-[1.3fr_0.9fr_0.9fr] gap-2 sm:gap-3 items-center py-2.5">
           <div className="text-sm font-semibold text-cobalt-ink flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full flex-none" style={{ background: z.color }} />
-            <span>{z.name}<span className="block text-xs font-normal text-slate-400">{z.sub}</span></span>
+            <span>{z.name}<span className="block text-xs font-normal text-slate-600">{z.sub}</span></span>
           </div>
           <select className="input" aria-label={`${z.name} hours`} value={times[z.k].h} onChange={e => onChange(z.k, 'h', +e.target.value)}>
             {HOUR_OPTS.map(h => <option key={h} value={h}>{h} hours</option>)}
@@ -155,7 +155,7 @@ function SexToggle({ value, onChange }: { value: Sex; onChange: (s: Sex) => void
     <div className="flex rounded-card border border-slate-300 overflow-hidden">
       {(['male', 'female'] as Sex[]).map(s => (
         <button key={s} type="button" onClick={() => onChange(s)}
-          className={cn('flex-1 py-2.5 text-sm font-semibold capitalize transition-colors', value === s ? 'bg-cobalt text-white' : 'bg-white text-slate-500 hover:bg-cobalt-light')}>
+          className={cn('flex-1 min-h-[44px] py-2.5 text-sm font-semibold capitalize transition-colors', value === s ? 'bg-cobalt text-white' : 'bg-white text-slate-500 hover:bg-cobalt-light')}>
           {s}
         </button>
       ))}
@@ -193,7 +193,10 @@ function BodyCard({ body, onChange, showHydrationFields }: { body: Body; onChang
     <SectionCard title="Step 1 · Your body" subtitle="Shared by Nutrition and Hydration">
       <div className="space-y-4">
         <div>
-          <Label>Biological sex <span className="normal-case font-normal text-slate-400">(sets your target composition default)</span></Label>
+          <div className="mb-2">
+            <Label>Biological sex</Label>
+            <p className="text-xs text-slate-600">Sets your target composition default</p>
+          </div>
           <SexToggle value={body.sex} onChange={sex => set({ sex })} />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -220,9 +223,12 @@ function BodyCard({ body, onChange, showHydrationFields }: { body: Body; onChang
             </div>
           </div>
         )}
-        <p className="text-xs text-slate-500 bg-surface rounded-card p-3 leading-relaxed">
+        <details className="border-t border-slate-100 pt-1">
+          <summary className="flex min-h-[44px] cursor-pointer items-center text-sm font-medium text-cobalt">How this is calculated</summary>
+        <p className="text-sm text-slate-600 bg-surface rounded-card p-3 leading-relaxed">
           We preserve your current lean mass and project it to a healthy target operating composition (default 12% men / 22% women) to set your resting energy, never your total current weight. If you are already leaner than that target, we fuel your current weight.
         </p>
+        </details>
       </div>
     </SectionCard>
   )
@@ -373,17 +379,17 @@ function NutritionView({ body, times, setZone, result, setResult, onSaved, saveS
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-2 items-center bg-surface rounded-card p-4 text-center mb-5">
-            <div><div className="font-display font-bold text-xl text-cobalt-ink">{Math.round(result.weightN)} lb</div><div className="text-[0.7rem] uppercase tracking-wide text-slate-400">Current weight</div></div>
+            <div><div className="font-display font-bold text-xl text-cobalt-ink">{Math.round(result.weightN)} lb</div><div className="text-[0.7rem] uppercase tracking-wide text-slate-600">Current weight</div></div>
             <div className="text-cobalt text-2xl font-bold">→</div>
             <div>
               <div className="font-display font-bold text-xl text-cobalt-ink">{Math.round(result.tow)} lb{result.belowTarget ? '' : ` @ ${TARGET_BF[body.sex] * 100}%`}</div>
-              <div className="text-[0.7rem] uppercase tracking-wide text-slate-400">{result.belowTarget ? 'Operating body (already lean)' : 'Target operating body'}</div>
+              <div className="text-[0.7rem] uppercase tracking-wide text-slate-600">{result.belowTarget ? 'Operating body (already lean)' : 'Target operating body'}</div>
             </div>
           </div>
 
           <div className="text-center font-display font-bold text-xl text-white rounded-card p-4 mb-4" style={{ background: 'linear-gradient(135deg,#1D4ED8,#7C3AED)' }}>
             ≈ {result.kcal.toLocaleString()} kcal / day
-            <span className="block font-sans font-normal text-xs opacity-85 mt-0.5">{result.eaFloored ? 'Raised to your energy-availability floor' : 'Estimated daily energy, built entirely from your time in zone'}</span>
+            <span className="block font-sans font-normal text-xs mt-0.5">{result.eaFloored ? 'Raised to your energy-availability floor' : 'Estimated daily energy, built entirely from your time in zone'}</span>
           </div>
 
           <div className="flex h-3.5 rounded-full overflow-hidden mb-4">
@@ -395,12 +401,12 @@ function NutritionView({ body, times, setZone, result, setResult, onSaved, saveS
             {[
               { g: result.carbG, kc: result.carbG * 4, lab: 'Carbs', col: 'text-cobalt' },
               { g: result.proG, kc: result.proG * 4, lab: 'Protein', col: 'text-[#7C3AED]' },
-              { g: result.fatG, kc: result.fatG * 9, lab: 'Fat', col: 'text-[#CA8A04]' },
+              { g: result.fatG, kc: result.fatG * 9, lab: 'Fat', col: 'text-[#A16207]' },
             ].map(mac => (
               <div key={mac.lab} className="border border-cobalt/10 rounded-card p-4 text-center">
                 <div className={cn('font-display font-extrabold text-3xl leading-none', mac.col)}>~{mac.g}g</div>
                 <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 mt-2">{mac.lab}</div>
-                <div className="text-xs text-slate-400 mt-0.5">{mac.kc} kcal</div>
+                <div className="text-xs text-slate-600 mt-0.5">{mac.kc} kcal</div>
               </div>
             ))}
           </div>
@@ -410,7 +416,7 @@ function NutritionView({ body, times, setZone, result, setResult, onSaved, saveS
               {result.notes.map((n, i) => <p key={i} className="text-xs text-slate-600 bg-surface rounded-card p-3 leading-relaxed">{n}</p>)}
             </div>
           )}
-          <p className="text-xs text-slate-400 mt-4 leading-relaxed">Your time-in-zone set the energy and carb/fat mix; lean mass set protein. Macro targets are approximate starting values, not medical prescriptions.</p>
+          <p className="text-xs text-slate-600 mt-4 leading-relaxed">Your time-in-zone set the energy and carb/fat mix; lean mass set protein. Macro targets are approximate starting values, not medical prescriptions.</p>
         </SectionCard>
       )}
     </div>
@@ -585,7 +591,7 @@ function HydrationView({ body, times, setZone, result, setResult, onSaved, saveS
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 mt-4 mb-2">Electrolytes lost in sweat</p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {[{ v: result.naMg, k: 'Sodium (Na)' }, { v: result.kMg, k: 'Potassium (K)' }, { v: result.mgMg, k: 'Magnesium (Mg)' }].map(e => (
-              <div key={e.k} className="bg-surface rounded-card p-3.5 text-center"><div className="font-display font-bold text-lg text-cobalt">{e.v.toLocaleString()} mg</div><div className="text-xs text-slate-400 mt-0.5">{e.k}</div></div>
+              <div key={e.k} className="bg-surface rounded-card p-3.5 text-center"><div className="font-display font-bold text-lg text-cobalt">{e.v.toLocaleString()} mg</div><div className="text-xs text-slate-600 mt-0.5">{e.k}</div></div>
             ))}
           </div>
 
@@ -594,7 +600,7 @@ function HydrationView({ body, times, setZone, result, setResult, onSaved, saveS
               <div key={i} className={cn('rounded-card border px-4 py-3 text-sm leading-snug', flagStyle[f.c])}>{f.t}</div>
             ))}
           </div>
-          <p className="text-xs text-slate-400 mt-4 leading-relaxed">These are sweat-replacement estimates to spread across the day via food and drinks, not one forced dose and not your full dietary intake. Fluid cap follows IMMDA guidance (400 to 800 mL/hr); heat-risk flags draw on military exertional heat illness cohorts.</p>
+          <p className="text-xs text-slate-600 mt-4 leading-relaxed">These are sweat-replacement estimates to spread across the day via food and drinks, not one forced dose and not your full dietary intake. Fluid cap follows IMMDA guidance (400 to 800 mL/hr); heat-risk flags draw on military exertional heat illness cohorts.</p>
         </SectionCard>
       )}
     </div>
@@ -653,8 +659,8 @@ export function MyFuel() {
   }
 
   return (
-    <div className="space-y-5">
-      <PageHeader title="My Fuel" subtitle="Zone-based nutrition and hydration for the body you're building" />
+    <div className="space-y-6">
+      <PageHeader title="My Fuel" subtitle="Your 24-hour nutrition and hydration plan." />
       {prefillNote && <p className="text-xs text-slate-500">{prefillNote}</p>}
 
       <div className="flex gap-2 max-w-md">

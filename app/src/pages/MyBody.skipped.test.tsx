@@ -79,7 +79,7 @@ describe('My Body skipped joints and asymmetry', () => {
     }
     expect(row('hip_flex').textContent).toContain('L 72° / R Not measured')
     expect(row('hip_flex').textContent).not.toContain('gap')
-    expect(row('shoulder_er').textContent).toContain('0° / 0°')
+    expect(row('shoulder_er').textContent).toContain('L 0° / R 0°')
     expect(row('shoulder_er').textContent).toContain('0%')
 
     const radar = radarSideRowsForAssessment(a, null)

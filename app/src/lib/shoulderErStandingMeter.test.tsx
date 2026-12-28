@@ -77,7 +77,7 @@ afterEach(() => { act(() => root.unmount()); host.remove(); vi.useRealTimers() }
 describe('shoulder_er meter, standing goal-post', () => {
   it('shows the title, the cue, the new grip and NO typical range or source line', () => {
     mount()
-    expect(host.querySelector('h2')!.textContent).toBe('Shoulder External Rotation')
+    expect(host.querySelector('h1')!.textContent).toBe('Shoulder External Rotation')
     expect(host.textContent).toContain('Phone meter, held in your hand.')
     expect(host.textContent).toContain('Sit tall in a chair with a back, feet flat, your back against the chair. Raise your arm out to the side to shoulder height and bend your elbow to a right angle, forearm pointing straight ahead.')
     expect(host.textContent).not.toMatch(/Stand tall|Standing/)

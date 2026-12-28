@@ -15,7 +15,7 @@ import { localDateIso, localDateOfTimestamp, isCompletedToday, isUnexpectedSaveE
 import { WEEK1_GOAL, WEEK1_COPY, week1Window, isInWeek1, week1Done, week1LocalDate, week1StartFrom, week1CountEnd } from '../lib/week1Goal'
 import { AddToHomeScreenTip } from '../components/AddToHomeScreenTip'
 import { SESSION_LENGTH_COPY, SESSION_LENGTHS, FULL_ROUNDS_LABEL, pickMovements, pickWithSlots, planSession, readSessionLength, sessionLengthKey, type SessionLength } from '../lib/sessionLength'
-import { WeeklyGoal } from '../components/WeeklyGoal'
+import { WeeklyGoal, WeeklyFrequency } from '../components/WeeklyGoal'
 import { WEEKLY_GOAL_COPY } from '../lib/weeklyGoal'
 import { GuidedPlayer } from '../components/GuidedPlayer'
 import { PLAYER_COPY } from '../lib/guidedPlayer'
@@ -35,7 +35,6 @@ import {
   formatScoreBand,
   mobilityScoreForAssessment,
   overallBandForAssessment,
-  rankBadgeClass,
   rankProblemJoints,
   sideBandsForJoint,
   valueToneClass,
@@ -52,7 +51,7 @@ import { compareSides, formatMeasured, measuredValue, NOT_MEASURED } from '../li
 import {
   AlertTriangle, ChevronDown, ChevronUp, CheckCircle2, Circle,
   ClipboardList, Dumbbell, Flame, PersonStanding,
-  RefreshCw, CheckCircle, Clock, TrendingUp, BookOpen,
+  RefreshCw, CheckCircle, Clock, TrendingUp,
 } from 'lucide-react'
 
 // =============================================================================
@@ -377,12 +376,12 @@ function WhyStatement({ heading, body }: { heading: string; body: string }) {
   // P1-03: collapsed by default so the Today card is the first thing on the page. The heading (existing copy) is the toggle.
   const [open, setOpen] = useState(false)
   return (
-    <div className="rounded-card border border-cobalt/20 bg-cobalt-light px-5 py-3" data-testid="why-statement">
+    <div data-testid="why-statement">
       <button
         type="button"
         onClick={() => setOpen(o => !o)}
         aria-expanded={open}
-        className="w-full flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-widest text-cobalt"
+        className="inline-flex min-h-[44px] items-center justify-start gap-2 text-sm font-medium text-cobalt underline underline-offset-4"
       >
         {heading}
         <ChevronDown size={14} className={cn('transition-transform', open && 'rotate-180')} />
@@ -400,39 +399,41 @@ function WhyStatement({ heading, body }: { heading: string; body: string }) {
 // Nov 30 2026: the circle is controlled by TodayCard (one source of truth with the player and Mark Today Complete).
 function TodayMovementCard({ rx, index, checked, onToggle }: { rx: Rx; index: number; checked: boolean; onToggle: () => void }) {
   const [open, setOpen] = useState(false)
-  const labels = ['Movement 1', 'Movement 2', 'Movement 3']
 
   return (
     <div className={cn(
       'rounded-xl border transition-colors overflow-hidden',
       checked ? 'border-cobalt/20 bg-cobalt/[0.03]' : 'border-cobalt/10 bg-white'
     )}>
-      <div className="flex items-start gap-3 px-3.5 py-3">
+      <div className="flex items-start gap-1 px-2 py-2 sm:px-3">
         <button
           onClick={onToggle}
           aria-pressed={checked}
           aria-label={rx.name}
           data-testid="movement-check"
-          className="mt-0.5 shrink-0 text-cobalt hover:scale-110 transition-transform"
+          className="-my-1 shrink-0 inline-flex h-11 w-11 items-center justify-center rounded-lg text-cobalt hover:bg-cobalt-light transition-colors"
         >
           {checked
-            ? <CheckCircle2 size={17} fill="currentColor" strokeWidth={0} />
-            : <Circle size={17} />}
+            ? <CheckCircle2 size={22} fill="currentColor" strokeWidth={0} />
+            : <Circle size={22} />}
         </button>
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2">
             <div>
-              {/* P1-19: Full can list more than 3, so the same Movement N pattern continues past 3 */}
-              <p className="text-[10px] text-cobalt font-bold uppercase tracking-wider mb-0.5">{labels[index] ?? `Movement ${index + 1}`}</p>
-              <p className={cn('text-sm font-semibold leading-snug', checked ? 'line-through text-slate-400' : 'text-cobalt-ink')}>
-                {rx.name}
+              {/* P1-19: Full can list more than 3, so numbering continues past 3 */}
+              <p className={cn('flex items-start gap-2 py-2.5 text-sm font-semibold leading-snug', checked ? 'line-through text-slate-500' : 'text-cobalt-ink')}>
+                <span className="shrink-0 text-cobalt tabular-nums">{index + 1}.</span>
+                <span>{rx.name}</span>
               </p>
             </div>
             <button
+              type="button"
               onClick={() => setOpen(o => !o)}
-              className="text-slate-400 hover:text-cobalt transition-colors mt-0.5 shrink-0"
+              aria-expanded={open}
+              aria-label={(open ? 'Hide details for ' : 'Show details for ') + rx.name}
+              className="-my-1 shrink-0 inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-600 hover:text-cobalt hover:bg-cobalt-light transition-colors"
             >
-              {open ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+              {open ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
             </button>
           </div>
           {rx.dose && (
@@ -443,24 +444,24 @@ function TodayMovementCard({ rx, index, checked, onToggle }: { rx: Rx; index: nu
           {open && (
             <div className="mt-2.5 pt-2.5 border-t border-cobalt/10 space-y-2">
               {rx.cue && (
-                <p className="text-xs text-slate-600 leading-relaxed whitespace-pre-line">
+                <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-line">
                   <span className="font-semibold text-cobalt-ink">How to do it: </span>{rx.cue}
                 </p>
               )}
               {rx.dose && (
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-sm text-slate-600 leading-relaxed">
                   <span className="font-semibold text-cobalt-ink">Dose: </span>{rx.dose}
                 </p>
               )}
               {rx.equipment && (
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-sm text-slate-600 leading-relaxed">
                   <span className="font-semibold text-cobalt-ink">Equipment: </span>{rx.equipment}
                 </p>
               )}
               {rx.video_url && (
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-sm text-slate-600 leading-relaxed">
                   <span className="font-semibold text-cobalt-ink">Video: </span>
-                  <a href={rx.video_url} target="_blank" rel="noreferrer" className="text-cobalt underline underline-offset-2">
+                  <a href={rx.video_url} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center text-cobalt underline underline-offset-2">
                     Watch demo
                   </a>
                 </p>
@@ -709,6 +710,7 @@ export function TodayCard({ ranked, rxLibrary, areaLibrary, assessedAt, userId, 
     return planSession<Rx>(rx, sessionLength, rxArea).rounds === 2 ? [...one, ...one] : one
   }, [rx, rxArea, sessionLength])
   const [playerOpen, setPlayerOpen] = useState(false)
+  const [sessionSettingsOpen, setSessionSettingsOpen] = useState(false)
   const checkedNow = checkedIds(todayMovements.map(m => m.id), doneIds, completedToday)
 
   return (
@@ -716,7 +718,7 @@ export function TodayCard({ ranked, rxLibrary, areaLibrary, assessedAt, userId, 
       <div className="px-5 pt-5 pb-3">
         <div className="flex items-start justify-between gap-3 mb-1">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-cobalt">TODAY · {dayName.toUpperCase()}</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-cobalt">TODAY · {dayName.toUpperCase()}</p>
             <h2 className="font-display font-bold text-cobalt-ink text-xl leading-tight mt-0.5">
               {todayPriority ? todayPriority.def.label : 'Recovery Day'}
             </h2>
@@ -724,13 +726,12 @@ export function TodayCard({ ranked, rxLibrary, areaLibrary, assessedAt, userId, 
           {/* P1-09: the weekly goal replaces "Session N/42" once it has words; until then the counter stays */}
           {!WEEKLY_GOAL_COPY && (
           <div className="text-right shrink-0">
-            <p className="text-[10px] text-slate-500 uppercase tracking-wide">Session</p>
-            <p className="text-lg font-bold text-cobalt leading-tight">{sessionsThisCycle}<span className="text-sm font-normal text-slate-400">/{CYCLE_TARGET}</span></p>
+            <p className="text-xs text-slate-500 uppercase tracking-wide">Session</p>
+            <p className="text-lg font-bold text-cobalt leading-tight">{sessionsThisCycle}<span className="text-sm font-normal text-slate-600">/{CYCLE_TARGET}</span></p>
           </div>
           )}
         </div>
         {/* Integration: one goal at a time. Week 1 shows the P1-04 week 1 goal; the weekly goal (P1-09) takes over from week 2 */}
-        {!showWeek1 && <WeeklyGoal userId={userId} refreshKey={dbSessionCount} />}
 
         {/* P1-09: with the weekly goal on, the bar follows the week (inside WeeklyGoal), not the 42-session cycle */}
         {!WEEKLY_GOAL_COPY && (
@@ -744,37 +745,27 @@ export function TodayCard({ ranked, rxLibrary, areaLibrary, assessedAt, userId, 
         </div>
         )}
 
-        {showWeek1 && (
-          <div className="flex items-center justify-between gap-3 mt-2 mb-2 rounded-lg bg-cobalt-light px-3 py-2" data-testid="week1-goal">
-            <span className="text-xs font-semibold text-cobalt-ink">
-              {week1Count >= WEEK1_GOAL ? WEEK1_COPY.done : WEEK1_COPY.label}
-            </span>
-            <span className="flex items-center gap-1.5">
-              {week1Count < WEEK1_GOAL && <span className="text-xs text-slate-500 mr-1">{WEEK1_COPY.progress(week1Count)}</span>}
-              {Array.from({ length: WEEK1_GOAL }, (_, i) => (
-                <span
-                  key={i}
-                  data-testid="week1-dot"
-                  data-done={i < week1Count ? 'true' : 'false'}
-                  className={cn('w-3 h-3 rounded-full border-2', i < week1Count ? 'bg-cobalt border-cobalt' : 'bg-white border-cobalt/40')}
-                />
-              ))}
-            </span>
-          </div>
-        )}
-
-        <div className="flex items-center gap-1.5 text-xs text-slate-500">
-          <TrendingUp size={11} className="text-cobalt shrink-0" />
-          {daysUntilRetest > 0
-            ? <span>Retest in <strong className="text-cobalt-ink">{daysUntilRetest} days</strong> · {retestDateStr}</span>
-            : <span className="text-red-600 font-semibold">Retest due</span>
-          }
-        </div>
       </div>
 
+      <div className="px-5 pb-4" data-testid="session-settings">
+        <button
+          type="button"
+          onClick={() => setSessionSettingsOpen(o => !o)}
+          aria-expanded={sessionSettingsOpen}
+          aria-controls="today-session-settings"
+          aria-label="Change session settings"
+          className="flex w-full min-h-[44px] items-center justify-between gap-3 rounded-lg border border-slate-200 px-3 text-left text-sm text-slate-700 hover:bg-slate-50"
+        >
+          <span>{SESSION_LENGTH_COPY ? SESSION_LENGTH_COPY[sessionLength] + ' session' : 'Session settings'}</span>
+          <span className="inline-flex items-center gap-1 font-semibold text-cobalt">
+            Change <ChevronDown size={16} aria-hidden="true" className={cn('transition-transform', sessionSettingsOpen && 'rotate-180')} />
+          </span>
+        </button>
+        <div id="today-session-settings" hidden={!sessionSettingsOpen} className="mt-3 space-y-4 rounded-lg bg-slate-50 p-4">
+          {!showWeek1 && <WeeklyFrequency userId={userId} />}
       {SESSION_LENGTH_COPY && (
-        <div className="px-5 pb-3" data-testid="session-length">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">{SESSION_LENGTH_COPY.heading}</p>
+        <div data-testid="session-length">
+          <p className="text-sm font-semibold text-cobalt-ink mb-2">{SESSION_LENGTH_COPY.heading}</p>
           <div role="radiogroup" aria-label={SESSION_LENGTH_COPY.heading} className="grid grid-cols-3 gap-1.5">
             {SESSION_LENGTHS.map(l => (
               <button
@@ -783,7 +774,7 @@ export function TodayCard({ ranked, rxLibrary, areaLibrary, assessedAt, userId, 
                 role="radio"
                 aria-checked={sessionLength === l}
                 onClick={() => setSessionLength(l)}
-                className={cn('rounded-lg px-2 py-1.5 text-xs font-semibold border', sessionLength === l ? 'bg-cobalt text-white border-cobalt' : 'bg-white text-cobalt-ink border-slate-200')}
+                className={cn('min-h-[44px] rounded-lg px-2 py-2 text-sm font-semibold border', sessionLength === l ? 'bg-cobalt text-white border-cobalt' : 'bg-white text-cobalt-ink border-slate-200')}
               >
                 {SESSION_LENGTH_COPY![l]}
               </button>
@@ -792,10 +783,13 @@ export function TodayCard({ ranked, rxLibrary, areaLibrary, assessedAt, userId, 
         </div>
       )}
 
+        </div>
+      </div>
+
       {todayMovements.length > 0 && (
         <div className="px-5 pb-4 space-y-2">
           <div className="flex items-center justify-between gap-2 mb-2">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Today's movements</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Today's movements</p>
             {todayRounds === 2 && (
               <span className="text-xs bg-cobalt-light text-cobalt font-semibold px-2.5 py-0.5 rounded-full" data-rounds="2">{FULL_ROUNDS_LABEL}</span>
             )}
@@ -804,6 +798,12 @@ export function TodayCard({ ranked, rxLibrary, areaLibrary, assessedAt, userId, 
             <TodayMovementCard key={m.id} rx={m} index={i} checked={checkedNow.has(m.id)}
               onToggle={() => { if (checkedNow.has(m.id)) void uncheckMovement(m.id); else checkMovement(m.id) }} />
           ))}
+        </div>
+      )}
+
+      {!showWeek1 && (
+        <div className="px-5 pb-4 empty:hidden">
+          <WeeklyGoal userId={userId} refreshKey={dbSessionCount} progressOnly />
         </div>
       )}
 
@@ -844,6 +844,34 @@ export function TodayCard({ ranked, rxLibrary, areaLibrary, assessedAt, userId, 
           </button>
         )}
       </div>
+      <div className="px-5 pb-5 pt-4 border-t border-slate-100" data-testid="today-progress">
+        {showWeek1 && (
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-3 rounded-lg bg-cobalt-light px-3 py-3" data-testid="week1-goal">
+            <span className="text-xs font-semibold text-cobalt-ink">
+              {week1Count >= WEEK1_GOAL ? WEEK1_COPY.done : WEEK1_COPY.label}
+            </span>
+            <span className="flex items-center gap-1.5 whitespace-nowrap">
+              {week1Count < WEEK1_GOAL && <span className="text-xs text-slate-500 mr-1">{WEEK1_COPY.progress(week1Count)}</span>}
+              {Array.from({ length: WEEK1_GOAL }, (_, i) => (
+                <span
+                  key={i}
+                  data-testid="week1-dot"
+                  data-done={i < week1Count ? 'true' : 'false'}
+                  className={cn('w-3 h-3 shrink-0 rounded-full border-2', i < week1Count ? 'bg-cobalt border-cobalt' : 'bg-white border-cobalt/40')}
+                />
+              ))}
+            </span>
+          </div>
+        )}
+
+        <div className="flex items-center gap-1.5 text-xs text-slate-500">
+          <TrendingUp size={11} className="text-cobalt shrink-0" />
+          {daysUntilRetest > 0
+            ? <span>Retest in <strong className="text-cobalt-ink">{daysUntilRetest} days</strong> · {retestDateStr}</span>
+            : <span className="text-red-600 font-semibold">Retest due</span>
+          }
+        </div>
+      </div>
     </div>
   )
 }
@@ -877,19 +905,19 @@ function RxItem({
             'rounded-xl border transition-colors overflow-hidden',
             checked[i] ? 'border-cobalt/20 bg-cobalt/[0.03]' : 'border-cobalt/10 bg-white'
           )}>
-            <div className="flex items-start gap-3 px-3.5 py-3">
-              <button onClick={() => check(i)} className="mt-0.5 shrink-0 text-cobalt hover:scale-110 transition-transform">
+            <div className="flex items-start gap-1 px-2 py-2 sm:px-3">
+              <button type="button" onClick={() => check(i)} aria-pressed={checked[i]} aria-label={rx.name} className="-my-1 shrink-0 inline-flex h-11 w-11 items-center justify-center rounded-lg text-cobalt hover:bg-cobalt-light transition-colors">
                 {checked[i]
-                  ? <CheckCircle2 size={17} fill="currentColor" strokeWidth={0} />
-                  : <Circle size={17} />}
+                  ? <CheckCircle2 size={22} fill="currentColor" strokeWidth={0} />
+                  : <Circle size={22} />}
               </button>
               <div className="flex-1 min-w-0">
                 <div className="flex items-start justify-between gap-2">
-                  <p className={cn('text-sm font-semibold leading-snug', checked[i] ? 'line-through text-slate-400' : 'text-cobalt-ink')}>
+                  <p className={cn('text-sm font-semibold leading-snug', checked[i] ? 'line-through text-slate-500' : 'text-cobalt-ink')}>
                     {rx.name}
                   </p>
-                  <button onClick={() => toggle(i)} className="text-slate-400 hover:text-cobalt transition-colors mt-0.5 shrink-0">
-                    {openIdx === i ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                  <button type="button" onClick={() => toggle(i)} aria-expanded={openIdx === i} aria-label={(openIdx === i ? 'Hide details for ' : 'Show details for ') + rx.name} className="-my-1 shrink-0 inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-600 hover:text-cobalt hover:bg-cobalt-light transition-colors">
+                    {openIdx === i ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
                   </button>
                 </div>
                 {rx.dose && (
@@ -900,24 +928,24 @@ function RxItem({
                 {openIdx === i && (
                   <div className="mt-2.5 pt-2.5 border-t border-cobalt/10 space-y-2">
                     {rx.cue && (
-                      <p className="text-xs text-slate-600 leading-relaxed whitespace-pre-line">
+                      <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-line">
                         <span className="font-semibold text-cobalt-ink">How to do it: </span>{rx.cue}
                       </p>
                     )}
                     {rx.dose && (
-                      <p className="text-xs text-slate-600 leading-relaxed">
+                      <p className="text-sm text-slate-600 leading-relaxed">
                         <span className="font-semibold text-cobalt-ink">Dose: </span>{rx.dose}
                       </p>
                     )}
                     {rx.equipment && (
-                      <p className="text-xs text-slate-600 leading-relaxed">
+                      <p className="text-sm text-slate-600 leading-relaxed">
                         <span className="font-semibold text-cobalt-ink">Equipment: </span>{rx.equipment}
                       </p>
                     )}
                     {rx.video_url && (
-                      <p className="text-xs text-slate-600 leading-relaxed">
+                      <p className="text-sm text-slate-600 leading-relaxed">
                         <span className="font-semibold text-cobalt-ink">Video: </span>
-                        <a href={rx.video_url} target="_blank" rel="noreferrer" className="text-cobalt underline underline-offset-2">
+                        <a href={rx.video_url} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center text-cobalt underline underline-offset-2">
                           Watch demo
                         </a>
                       </p>
@@ -949,20 +977,13 @@ function SideSwatch({ side }: { side: 'left' | 'right' }) {
 }
 
 // ---- Issue card (full protocol per-joint) ----------------------------------
-function IssueCard({ ranked, rxLibrary, rank }: {
+function IssueCard({ ranked, rxLibrary }: {
   ranked: ScoredJoint
   rxLibrary: Record<string, Prescription>
-  rank: number
 }) {
   const [open, setOpen] = useState<boolean>(false)
   const { def, left, right, single, band, asymmetry, severity } = ranked
   const rx = rxLibrary[def.rxKey]
-
-  // Base copy (Jim LOCK 2026-09-24): "#N Problem area", rendered as-is (no uppercase).
-  const rankLabel = `#${rank} Problem area`
-  // Rank badge coloured by THIS joint's band (Grant's call 2026-09-24, replaces the
-  // neutral slate from #74): solid badge in BAND_TONE[band], same band as the chip.
-  const rankColor = rankBadgeClass(band)
 
   const isBilateral = left !== null && right !== null
   const comparison = compareSides(def.key, left, right)
@@ -979,16 +1000,14 @@ function IssueCard({ ranked, rxLibrary, rank }: {
     <div className="bg-white rounded-card border border-cobalt/10 shadow-sm overflow-hidden">
       <button
         onClick={() => setOpen(o => !o)}
-        className="w-full text-left"
+        aria-expanded={open}
+        className="w-full min-h-[44px] text-left"
       >
         <div className="px-5 py-4 flex items-start justify-between gap-3">
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1">
-              <span className={cn('text-[10px] font-bold tracking-wider px-2 py-0.5 rounded-full', rankColor)}>
-                {rankLabel}
-              </span>
               {band != null && (
-                <span className={cn('flex items-center gap-0.5 text-[10px] font-bold px-2 py-0.5 rounded-full border tracking-wider', BAND_TONE[band].chip)}>
+                <span className={cn('flex items-center gap-0.5 text-xs font-bold px-2 py-0.5 rounded-full border tracking-wider', BAND_TONE[band].chip)}>
                   {band === 1 && <AlertTriangle size={9} />} {bandFull(band)}
                 </span>
               )}
@@ -1005,7 +1024,7 @@ function IssueCard({ ranked, rxLibrary, rank }: {
           {showSides ? (
             <>
               <div className="bg-slate-50 rounded-xl px-3 py-1.5 text-center">
-                <p className="text-[10px] font-medium uppercase tracking-wide inline-flex items-center gap-1" style={{ color: RADAR_LEFT_COLOR }}>
+                <p className="text-xs font-medium uppercase tracking-wide inline-flex items-center gap-1" style={{ color: RADAR_LEFT_COLOR }}>
                   <SideSwatch side="left" />Left
                 </p>
                 <p className={cn('text-sm font-bold', valueToneClass(sideBands.left))} data-band={sideBands.left ?? ''}>
@@ -1013,7 +1032,7 @@ function IssueCard({ ranked, rxLibrary, rank }: {
                 </p>
               </div>
               <div className="bg-slate-50 rounded-xl px-3 py-1.5 text-center">
-                <p className="text-[10px] font-medium uppercase tracking-wide inline-flex items-center gap-1" style={{ color: RADAR_RIGHT_COLOR }}>
+                <p className="text-xs font-medium uppercase tracking-wide inline-flex items-center gap-1" style={{ color: RADAR_RIGHT_COLOR }}>
                   <SideSwatch side="right" />Right
                 </p>
                 <p className={cn('text-sm font-bold', valueToneClass(sideBands.right))} data-band={sideBands.right ?? ''}>
@@ -1022,7 +1041,7 @@ function IssueCard({ ranked, rxLibrary, rank }: {
               </div>
               {hasAsymmetry && (
                 <div className="bg-slate-50 rounded-xl px-3 py-1.5 text-center">
-                  <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wide">Asymmetry</p>
+                  <p className="text-xs text-slate-500 font-bold uppercase tracking-wide">Asymmetry</p>
                   <p className="text-sm font-bold text-slate-700">{formatMeasured(asymmetry, unit)} gap ({comparison?.pct}%)</p>
                 </div>
               )}
@@ -1030,14 +1049,14 @@ function IssueCard({ ranked, rxLibrary, rank }: {
           ) : single !== null ? (
             <>
               <div className="bg-slate-50 rounded-xl px-3 py-1.5">
-                <p className="text-[10px] text-slate-500 font-medium uppercase tracking-wide">Value</p>
+                <p className="text-xs text-slate-500 font-medium uppercase tracking-wide">Value</p>
                 <p className={cn('text-sm font-bold', valueToneClass(band))} data-band={band ?? ''}>
                   {formatMeasure(single)}{unit}
                 </p>
               </div>
               {severity > 0 && band != null && band < 3 && (
                 <div className={cn('rounded-xl px-3 py-1.5', BAND_TONE[band].bg)}>
-                  <p className={cn('text-[10px] font-bold uppercase tracking-wide', BAND_TONE[band].color)}>Below target</p>
+                  <p className={cn('text-xs font-bold uppercase tracking-wide', BAND_TONE[band].color)}>Below target</p>
                   <p className={cn('text-sm font-bold', BAND_TONE[band].color)}>{formatMeasure(severity)}{unit}</p>
                 </div>
               )}
@@ -1050,7 +1069,7 @@ function IssueCard({ ranked, rxLibrary, rank }: {
           {targetValue != null && (
             <div className="bg-slate-50 rounded-xl px-3 py-1.5">
               {/* "Steady" is a band name: Steady cobalt (BAND_TONE[3]), never black/grey. */}
-              <p className={cn('text-[10px] font-medium uppercase tracking-wide', BAND_TONE[3].color)} data-band-label="3">Steady target</p>
+              <p className={cn('text-xs font-medium uppercase tracking-wide', BAND_TONE[3].color)} data-band-label="3">Steady target</p>
               <p className={cn('text-xs font-semibold', BAND_TONE[3].color)}>{targetValue}{unit}</p>
             </div>
           )}
@@ -1221,7 +1240,7 @@ export function MyProtocol() {
   const tier = overallBand != null ? getBandTier(overallBand) : { label: '', color: 'text-slate-500', bg: 'bg-slate-50', ring: 'border-slate-200', desc: '' }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <PageHeader title="My Protocol" subtitle={`Based on assessment · ${dateStr}`} />
 
       {/* Sub-tab switcher */}
@@ -1231,7 +1250,7 @@ export function MyProtocol() {
             key={key}
             onClick={() => setTab(key)}
             className={cn(
-              'flex-1 rounded-xl py-2 text-sm font-bold transition-colors',
+              'flex-1 min-h-[44px] rounded-xl py-2 text-sm font-bold transition-colors',
               tab === key ? 'bg-cobalt text-white shadow-sm' : 'text-slate-500 hover:text-cobalt'
             )}
           >
@@ -1270,18 +1289,14 @@ export function MyProtocol() {
       {/* Full */}
       {tab === 'full' && (
         <>
-          <WhyStatement heading="WHY FULL" body={FULL_WHY} />
+          <WhyStatement heading="Daily vs. Full" body={FULL_WHY} />
           <div>
-            <div className="flex items-center gap-2 mb-3">
-              <BookOpen size={14} className="text-cobalt shrink-0" />
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Full Protocol</p>
-            </div>
             {rxLoading ? (
               <div className="py-8 flex justify-center"><Spinner /></div>
             ) : (
               <div className="space-y-4">
-                {ranked.map((r, i) => (
-                  <IssueCard key={r.def.key} ranked={r} rxLibrary={rxLibrary} rank={i + 1} />
+                {ranked.map(r => (
+                  <IssueCard key={r.def.key} ranked={r} rxLibrary={rxLibrary} />
                 ))}
               </div>
             )}
@@ -1294,7 +1309,7 @@ export function MyProtocol() {
       <div className={cn('flex items-center gap-4 rounded-card border p-4 border-cobalt/10', tier.bg)}>
         <div className={cn('w-16 h-16 rounded-full border-2 flex flex-col items-center justify-center shrink-0', tier.ring)}>
           <span className={cn('font-display font-bold text-2xl leading-none', tier.color)}>{prs}</span>
-          <span className={cn('text-[10px] font-bold', tier.color)}>/100</span>
+          <span className={cn('text-xs font-bold', tier.color)}>/100</span>
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-0.5">

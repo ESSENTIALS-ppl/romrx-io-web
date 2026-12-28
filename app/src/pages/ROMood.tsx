@@ -49,32 +49,32 @@ export function ROMood({ saveEnabled, onDone, onBack, onNavigate }: Props) {
   }
 
   return (
-    <div className="min-h-screen bg-cobalt-ink py-10 px-4" data-testid="romood-screen">
-      <div className="max-w-lg mx-auto bg-white rounded-2xl p-5 space-y-4">
+    <main className="min-h-screen bg-cobalt-ink py-10 px-4" data-testid="romood-screen">
+      <div className="max-w-lg mx-auto bg-white rounded-2xl p-5 sm:p-8 space-y-5">
         {counter && <p className="text-sm text-slate-500" data-testid="romood-counter">{counter}</p>}
         {eyebrow && <p className="text-xs font-semibold text-slate-600" data-testid="romood-eyebrow">{eyebrow}</p>}
         <h1 className="text-2xl font-bold text-cobalt-ink">{C.heading}</h1>
-        {C.nutritionLine && <p className="text-sm" data-testid="romood-nutrition">{C.nutritionLine}</p>}
-        <p data-testid="romood-question">{C.question}</p>
+        <p data-testid="romood-question" className="text-base text-slate-700">{C.question}</p>
         <p className="text-sm font-semibold">{C.instruction}</p>
 
         <MoodInput value={mood} onChange={setMood} />
 
         <p className="text-sm">{C.encouragement}</p>
+        {C.nutritionLine && <p className="text-sm text-slate-600" data-testid="romood-nutrition">{C.nutritionLine}</p>}
 
-        <label className="flex items-start gap-2 text-sm">
-          <input type="checkbox" checked={optIn} data-testid="romood-optin"
+        <label className="flex min-h-[44px] items-start gap-3 text-sm py-2">
+          <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0" checked={optIn} data-testid="romood-optin"
             onChange={e => { setOptIn(e.target.checked); setOptedInAt(e.target.checked ? new Date().toISOString() : null) }} />
           <span>{C.optInBefore}<a href="/legal#privacy" className="underline">{C.optInLink}</a>{C.optInAfter}</span>
         </label>
 
         <div className="grid grid-cols-2 gap-2">
-          <button type="button" className="btn-secondary" onClick={back} data-testid="romood-back">{C.back}</button>
-          <button type="button" className="btn-secondary" onClick={skip} data-testid="romood-skip">{C.skip}</button>
+          <button type="button" className="btn-secondary min-h-[44px]" onClick={back} data-testid="romood-back">{C.back}</button>
+          <button type="button" className="btn-secondary min-h-[44px]" onClick={skip} data-testid="romood-skip">{C.skip}</button>
         </div>
-        <button type="button" className="btn-primary w-full" onClick={next} disabled={busy} data-testid="romood-next">{C.next}</button>
+        <button type="button" className="btn-primary w-full min-h-[44px]" onClick={next} disabled={busy} data-testid="romood-next">{C.next}</button>
         <CrisisLine />
       </div>
-    </div>
+    </main>
   )
 }

@@ -3,7 +3,7 @@
 // stored time zone else America/New_York, and not if a quick check is already done this cycle (schedule or quick row).
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { QUICK_CHECK_ON, QUICK_CHECK_COPY as Q, QUICK_CHECK_PATH, isQuickCheckDue, nextCheckLineInCycle, quickCheckDismissKey, type QuickContext, type Schedule } from '../lib/quickCheck'
+import { QUICK_CHECK_ON, isQuickCheckInWindow, QUICK_CHECK_COPY as Q, QUICK_CHECK_PATH, isQuickCheckDue, nextCheckLineInCycle, quickCheckDismissKey, type QuickContext, type Schedule } from '../lib/quickCheck'
 import { loadQuickContext } from '../lib/quickCheckLoad'
 
 export function QuickCheckBanner({ userId }: { userId: string }) {
@@ -44,6 +44,16 @@ function QuickCheckBannerInner({ userId }: { userId: string }) {
     )
   }
   if (!line) return null
+  // Outside the quick check window, a due check is the full retest.
+  if (!isQuickCheckInWindow(s, new Date(), ctx) && line === Q.nextCheckDue) {
+    return (
+      <div data-testid="next-check-line" className="flex flex-wrap items-center justify-between gap-x-3">
+        <p className="text-sm font-semibold text-cobalt-ink">Your next full assessment is ready now.</p>
+        <button type="button" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-cobalt underline underline-offset-4"
+          onClick={() => navigate('/onboarding/assessment')}>Start full assessment</button>
+      </div>
+    )
+  }
   return (
     <div data-testid="next-check-line">
       <p className="text-xs font-semibold text-cobalt-ink">{line}</p>

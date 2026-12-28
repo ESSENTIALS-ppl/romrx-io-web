@@ -1,5 +1,6 @@
 // P1-11: "What changed" after a retest. Redirects to My Body when there are no words yet or fewer than two full assessments.
 import { useEffect, useState } from 'react'
+import { fullJointName } from '../lib/fullJointNames'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { supabase } from '../lib/supabase'
@@ -46,17 +47,17 @@ export function WhatChanged() {
   if (state === 'loading' || !cmp) return <div className="flex justify-center py-16"><Spinner /></div>
 
   const section = (heading: string, list: JointChange[], tone: string) => list.length > 0 && (
-    <div className="bg-white rounded-xl border border-slate-200 p-4">
-      <h2 className={`text-sm font-bold mb-2 ${tone}`}>{heading}</h2>
-      <ul className="space-y-1.5">
-        {list.map(c => <li key={c.key} className="text-sm text-slate-700">{copy.jointLine(c.label, c.before, c.now)}</li>)}
+    <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6">
+      <h2 className={`text-base font-bold mb-3 ${tone}`}>{heading}</h2>
+      <ul className="divide-y divide-slate-100">
+        {list.map(c => <li key={c.key} className="py-3 first:pt-0 last:pb-0 text-sm leading-relaxed text-slate-700 [text-wrap:pretty]">{copy.jointLine(fullJointName(c.key, c.label), c.before, c.now)}</li>)}
       </ul>
     </div>
   )
 
   return (
-    <div className="max-w-xl mx-auto px-4 py-6 space-y-4" data-testid="what-changed">
-      <h1 className="text-xl font-bold text-cobalt-ink">{copy.title}</h1>
+    <div className="max-w-xl mx-auto px-4 py-6 space-y-6" data-testid="what-changed">
+      <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-cobalt-ink">{copy.title}</h1>
       {cmp.overall.before != null && cmp.overall.now != null && cmp.overall.delta != null && cmp.overall.previousDial != null && (
         <p className="text-base font-semibold text-slate-800">{copy.overallLine(cmp.overall.before, cmp.overall.now, cmp.overall.delta, cmp.overall.previousDial)}</p>
       )}

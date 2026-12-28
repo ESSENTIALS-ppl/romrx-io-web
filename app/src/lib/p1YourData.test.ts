@@ -27,7 +27,7 @@ describe('P1-23 Your data', () => {
     expect(page).toContain('const SHOW_DELETION_STATUS = false')
     expect(page).toMatch(/\{SHOW_EXPORT_MY_DATA && \(\s*<div className="mb-4" data-testid="your-data-export">/)
     expect(page).toContain('{YD.emailFallback}')
-    expect(page).toContain('<SectionCard title={YD.title}>')
+    expect(page).toContain('<SectionCard title={YD.title} collapsible>')
     expect(page).not.toContain('Danger zone')
   })
   it('already-open answer shows its own line; site comes from the host', () => {

@@ -12,14 +12,14 @@ describe('P1-19 session length', () => {
     expect(pickMovements(null, 'full')).toEqual([])
     expect(pickMovements({ exercises: [], stretches: ['s1'], foam: [] }, 'standard')).toEqual(['s1'])
   })
-  it('Stacy words in place; standard is the default; Full keeps the Movement N label past 3', () => {
+  it('Stacy words in place; standard is the default; Full keeps numbering past 3', () => {
     expect(SESSION_LENGTH_COPY).toEqual({ heading: 'Session length', quick: 'Quick', standard: 'Standard', full: 'Full' })
     expect(readSessionLength('u1')).toBe('standard')
     expect(readSessionLength('u1', null)).toBe('standard')
     const page = readFileSync(join(process.cwd(), 'src', 'pages', 'MyProtocol.tsx'), 'utf8')
     expect(page).toContain('{SESSION_LENGTH_COPY && (')
     expect(page).toContain('pickMovements<Rx>(rx, sessionLength, rxArea)')
-    expect(page).toContain('{labels[index] ?? `Movement ${index + 1}`}')
+    expect(page).toContain('>{index + 1}.</span>')
   })
   it('integration: the player gets the same movements as the card, with slots', () => {
     const rx = { exercises: ['e1', 'e2'], stretches: ['s1', 's2'], foam: ['f1'] }

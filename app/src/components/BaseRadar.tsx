@@ -75,7 +75,7 @@ export function BaseRadar({ rows, radius = radarRadius, earlier = [], latestLabe
         <circle cx={CX} cy={CY} r={R} fill="none" stroke={TARGET_COLOR} strokeWidth={1.5} strokeDasharray={TARGET_DASH} data-ring="steady-target" />
         {/* Label sits in the empty bottom-left corner, outside the plot: never collides with lines */}
         <g data-label="steady-target">
-          <text x={6} y={H - 7} fontSize={9} fontWeight={600} fill={TARGET_COLOR}>Steady target</text>
+          <text x={6} y={H - 7} fontSize={11} fontWeight={600} fill={TARGET_COLOR}>Steady target</text>
         </g>
 
         {/* FG-07: earlier assessments (worse side %), drawn under the latest. Only joints measured both times get a vertex. */}
@@ -128,8 +128,8 @@ export function BaseRadar({ rows, radius = radarRadius, earlier = [], latestLabe
             >
               <line x1={sx} y1={sy} x2={lx} y2={ly} stroke="transparent" strokeWidth={22} />
               <text
-                x={tx} y={ty + 3} fontSize={9.5} textAnchor={anchor}
-                fill={r.measured ? (active === i ? '#0f172a' : '#475569') : '#cbd5e1'}
+                x={tx} y={ty + 3} fontSize={11} textAnchor={anchor}
+                fill={r.measured ? (active === i ? '#0f172a' : '#475569') : '#64748b'}
                 fontWeight={active === i ? 700 : 500}
               >
                 {r.short}
@@ -172,7 +172,7 @@ export function BaseRadar({ rows, radius = radarRadius, earlier = [], latestLabe
 
       {act && (
         <div
-          className="absolute top-1 left-1 rounded-lg border border-slate-200 bg-white/95 px-2.5 py-1.5 text-[11px] shadow-sm pointer-events-none"
+          className="absolute top-1 left-1 rounded-lg border border-slate-200 bg-white/95 px-2.5 py-1.5 text-xs shadow-sm pointer-events-none"
           data-radar-tooltip
         >
           <p className="font-semibold text-slate-800">{act.label}</p>
@@ -184,13 +184,13 @@ export function BaseRadar({ rows, radius = radarRadius, earlier = [], latestLabe
           {act.band != null ? (
             <p className="font-semibold" style={{ color: BAND_HEX[act.band] }}>{bandFull(act.band)}</p>
           ) : (
-            <p className="text-slate-400">Not measured</p>
+            <p className="text-slate-600">Not measured</p>
           )}
         </div>
       )}
 
       {/* Legend */}
-      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 mt-1 text-[11px] text-slate-600" data-radar-legend>
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 mt-1 text-xs text-slate-600" data-radar-legend>
         <span className="inline-flex items-center gap-1.5">
           <svg width="22" height="6" aria-hidden><line x1="0" y1="3" x2="22" y2="3" stroke={RADAR_LEFT_COLOR} strokeWidth="2" /></svg>
           Left
@@ -202,7 +202,7 @@ export function BaseRadar({ rows, radius = radarRadius, earlier = [], latestLabe
         <span className="font-semibold" style={{ color: TARGET_COLOR }} data-band-label="3">Steady target</span>
       </div>
       {earlier.length > 0 && (
-        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 mt-1 text-[11px] text-slate-600" data-radar-dates>
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 mt-1 text-xs text-slate-600" data-radar-dates>
           {latestLabel && (
             <span className="inline-flex items-center gap-1.5">
               <svg width="22" height="6" aria-hidden><line x1="0" y1="3" x2="22" y2="3" stroke={RADAR_LEFT_COLOR} strokeWidth="2" /></svg>

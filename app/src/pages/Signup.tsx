@@ -169,7 +169,7 @@ export function Signup() {
           <div className="pt-4"><DoNotSellLink /></div>
           <p className="text-xs text-slate-500">
             Wrong email?{' '}
-            <button type="button" onClick={() => setCheckEmail(false)} className="text-cobalt underline">
+            <button type="button" onClick={() => setCheckEmail(false)} className="inline-flex min-h-[44px] items-center text-cobalt underline">
               Go back
             </button>
           </p>
@@ -179,7 +179,7 @@ export function Signup() {
   }
 
   return (
-    <div className="min-h-screen bg-surface flex items-center justify-center px-4 py-10">
+    <main className="auth-page min-h-screen bg-surface flex items-center justify-center px-4 py-10">
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
           <h1 className="font-display font-bold text-cobalt text-3xl">ROMRx</h1>
@@ -188,8 +188,8 @@ export function Signup() {
 
         <form onSubmit={handleSubmit} className="card p-6 space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Full name</label>
-            <input
+            <label htmlFor="signup-name" className="block text-sm font-semibold text-slate-600 mb-1.5">Full name</label>
+            <input id="signup-name"
               type="text" value={fullName} onChange={e => setFullName(e.target.value)}
               placeholder="First Last" required autoFocus
               className="input"
@@ -197,8 +197,8 @@ export function Signup() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Email</label>
-            <input
+            <label htmlFor="signup-email" className="block text-sm font-semibold text-slate-600 mb-1.5">Email</label>
+            <input id="signup-email"
               type="email" value={email} onChange={e => setEmail(e.target.value)}
               placeholder="you@example.com" required
               readOnly={!!leadEmail}
@@ -207,8 +207,8 @@ export function Signup() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Password</label>
-            <input
+            <label htmlFor="signup-password" className="block text-sm font-semibold text-slate-600 mb-1.5">Password</label>
+            <input id="signup-password"
               type="password" value={password} onChange={e => setPassword(e.target.value)}
               placeholder="Min. 6 characters" required
               className="input"
@@ -216,8 +216,8 @@ export function Signup() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Confirm password</label>
-            <input
+            <label htmlFor="signup-confirm" className="block text-sm font-semibold text-slate-600 mb-1.5">Confirm password</label>
+            <input id="signup-confirm"
               type="password" value={confirm} onChange={e => setConfirm(e.target.value)}
               placeholder="Repeat password" required
               className="input"
@@ -225,7 +225,7 @@ export function Signup() {
           </div>
 
           <div>
-            <p className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">Gender <span className="normal-case font-normal text-slate-400">(optional)</span></p>
+            <p className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">Gender <span className="normal-case font-normal text-slate-600">(optional)</span></p>
             <div className="flex gap-2 flex-wrap">
               {GENDERS.map(g => (
                 <button
@@ -233,7 +233,7 @@ export function Signup() {
                   type="button"
                   onClick={() => setGender(gender === g.v ? '' : g.v)}
                   className={cn(
-                    'px-3 py-1.5 rounded-full text-xs font-semibold transition-colors',
+                    'min-h-[44px] min-w-[44px] px-4 py-2 rounded-full text-sm font-semibold transition-colors',
                     gender === g.v
                       ? 'bg-cobalt text-white'
                       : 'bg-white text-cobalt-ink border border-slate-200 hover:bg-slate-50',
@@ -246,7 +246,7 @@ export function Signup() {
           </div>
 
           <div>
-            <label htmlFor="signup-age" className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Age group <span className="normal-case font-normal text-slate-400">(required)</span></label>
+            <label htmlFor="signup-age" className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Age group <span className="normal-case font-normal text-slate-600">(required)</span></label>
             <select
               id="signup-age"
               ref={ageRef}
@@ -266,7 +266,7 @@ export function Signup() {
             ref={termsRef}
             data-testid="signup-terms"
             className={cn(
-              'flex items-start gap-3 cursor-pointer rounded-lg',
+              'flex min-h-[44px] items-start gap-3 cursor-pointer rounded-lg py-2',
               highlight === 'terms' && !agreedToTerms && 'ring-2 ring-red-500 ring-offset-4 ring-offset-white',
             )}
           >
@@ -316,11 +316,11 @@ export function Signup() {
 
         <p className="text-center text-xs text-slate-500 mt-4">
           Already have an account?{' '}
-          <Link to="/login" className="text-cobalt underline">Sign in</Link>
+          <Link to="/login" className="inline-flex min-h-[44px] items-center text-cobalt underline">Sign in</Link>
         </p>
         <p className="text-center text-xs text-slate-500 mt-6">{protocolLabel}</p>
         <div className="text-center mt-4"><DoNotSellLink /></div>
       </div>
-    </div>
+    </main>
   )
 }

@@ -417,9 +417,9 @@ describe('surface wiring (static): score + band via the shared helpers', () => {
 
 describe('My Protocol cards: "#N Problem area" (Base only)', () => {
   const s = read(join(SRC, 'pages', 'MyProtocol.tsx'))
-  it('card rank label is "#N Problem area"', () => {
-    expect(s).toMatch(/const rankLabel = `#\$\{rank\} Problem area`/)
-    for (const n of [1, 2, 3]) expect(`#${n} Problem area`).toMatch(/^#[123] Problem area$/)
+  it('cards no longer show "#N Problem area"', () => {
+    expect(s).not.toMatch(/const rankLabel/)
+    expect(s).not.toContain('Problem area')
   })
   it('no "#N Priority" / PRIORITY label and the rank chip is not uppercased', () => {
     expect(s).not.toMatch(/#[123] Priority|PRIORITY/)
@@ -565,8 +565,8 @@ describe('Fix A: My Protocol rank badge colour = that joint\'s band tone', () =>
     expect(new Set([1, 2, 3].map(b => rankBadgeClass(b as BandScore))).size).toBe(3)
     for (const b of [1, 2, 3] as BandScore[]) expect(rankBadgeClass(b)).not.toMatch(/slate/)
   })
-  it('IssueCard colours the rank badge by the card\'s band (not by position, not neutral)', () => {
-    expect(s).toMatch(/const rankColor = rankBadgeClass\(band\)/)
+  it('IssueCard colours the remaining badge by the card\'s band (not by position, not neutral)', () => {
+    expect(s).toMatch(/BAND_TONE\[band\]\.chip/)
     expect(s).not.toMatch(/rank === 1 \?/)
     expect(s).not.toMatch(/const rankColor = 'bg-slate/)
   })

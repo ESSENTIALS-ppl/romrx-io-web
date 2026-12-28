@@ -236,11 +236,21 @@ export function ResultsPreview() {
               )}
             </div>
           </div>
-          <div className={cn('inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold mb-3', tier.bg, tier.color)}>
-            <TrendingUp size={14} />
-            {prs != null && overallBand != null ? formatScoreBand(prs, overallBand) : null}
-          </div>
-          <p className="text-sm text-white/70 leading-relaxed">{tier.desc}</p>
+          {prs != null && overallBand != null ? (
+            <>
+              <div className={cn('inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold mb-3', tier.bg, tier.color)}>
+                <TrendingUp size={14} />
+                {formatScoreBand(prs, overallBand)}
+              </div>
+              <p className="text-sm text-white/80 leading-relaxed">{tier.desc}</p>
+              <p className="mt-2 text-sm text-white/80 leading-relaxed">Your band reflects the joint that needs the most work.</p>
+            </>
+          ) : (
+            <>
+              <p className="text-sm text-white/80 leading-relaxed">No measurements were recorded, so there is no score yet. Take the assessment again to see your results.</p>
+              <button type="button" onClick={() => navigate('/onboarding/assessment')} className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-card border border-white/30 px-4 text-sm font-semibold text-white hover:bg-white/10">Take Assessment</button>
+            </>
+          )}
         </div>
 
         {/* Top asymmetries */}
@@ -254,14 +264,14 @@ export function ResultsPreview() {
               <div key={i} className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                 <span className="text-sm text-white/80">{a.joint}</span>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs text-white/50">L {formatMeasured(a.left, a.unit)} / R {formatMeasured(a.right, a.unit)}</span>
+                  <span className="text-xs text-white/70">L {formatMeasured(a.left, a.unit)} / R {formatMeasured(a.right, a.unit)}</span>
                   <span className={cn('text-xs font-bold px-2 py-0.5 rounded-full', (a.unit === 'cm' ? a.pct >= 30 : a.gap >= 15) ? 'bg-red-500/20 text-red-400' : 'bg-yellow-500/20 text-yellow-400')}>
                     {formatMeasured(a.gap, a.unit)} gap ({a.pct}%)
                   </span>
                 </div>
               </div>
             ))}
-            <p className="text-xs text-white/40 pt-1">Left/right gaps are worth tracking as you retest.</p>
+            <p className="text-xs text-white/70 pt-1">Left/right gaps are worth tracking as you retest.</p>
           </div>
         )}
 
@@ -312,7 +322,7 @@ export function ResultsPreview() {
         {/* P1-01: one-tap reminder opt-in on the results screen (signed-in only) */}
         {user && <ReminderOptIn userId={user.id} placement="results" dark />}
 
-        <p className="text-center text-xs text-white/30">
+        <p className="text-center text-xs text-white/70">
           {CARD_LINE_SHORT}
         </p>
 

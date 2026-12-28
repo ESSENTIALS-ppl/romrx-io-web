@@ -35,6 +35,8 @@ import { JointTrend, StartedVsNowTable, assessmentDate } from '../components/MyB
 import { AlertTriangle, Activity, TrendingUp, Flame, CheckCircle2, Clock, Calendar } from 'lucide-react'
 import { computeStreak } from '../lib/localDate'
 import { ProgressCalendar } from '../components/ProgressCalendar'
+import { fullJointName } from '../lib/fullJointNames'
+import { JOINT_SCORE_TARGETS } from '../lib/mobilityBands'
 
 // Local helper: BJJ's lib/utils.ts had formatJoint(); HQ's lib/ is locked, so
 // we keep a small local copy here instead of touching app/src/lib/.
@@ -74,8 +76,8 @@ function JointBar({ row }: { row: JointDisplayRow }) {
 
   if (unmeasured) {
     return (
-      <div className="flex items-center justify-between gap-3 py-2" data-joint={row.key} data-pct="" data-band="">
-        <p className="text-xs font-medium text-slate-500">{label}</p>
+      <div className="flex items-center justify-between gap-3 py-3" data-joint={row.key} data-pct="" data-band="">
+        <p className="text-sm font-medium text-slate-500">{fullJointName(row.key, label)}</p>
         <span className="text-xs text-slate-500">{NOT_MEASURED}</span>
       </div>
     )
@@ -83,11 +85,11 @@ function JointBar({ row }: { row: JointDisplayRow }) {
 
   if (midline == null && (left == null || right == null)) {
     return (
-      <div className="py-2" data-joint={row.key} data-pct={pct ?? ''} data-band={jointBand ?? ''}>
+      <div className="py-3" data-joint={row.key} data-pct={pct ?? ''} data-band={jointBand ?? ''}>
         <div className="flex items-center justify-between gap-3">
-          <p className={cn('text-xs font-medium', tone ? tone.label : 'text-slate-500')}>{label}</p>
+          <p className={cn('text-sm font-medium', tone ? tone.label : 'text-slate-500')}>{fullJointName(row.key, label)}</p>
           {jointBand != null && tone && (
-            <span className={cn('text-[10px] font-bold px-1.5 py-0.5 rounded-full border whitespace-nowrap', tone.chip)}>
+            <span className={cn('text-[11px] font-bold px-1.5 py-0.5 rounded-full border whitespace-nowrap', tone.chip)}>
               {bandChip(jointBand)}
             </span>
           )}
@@ -115,13 +117,13 @@ function JointBar({ row }: { row: JointDisplayRow }) {
   // lines up. sm and up keep the original single row (label w-32 | bar | value w-20 | % w-8 | chip w-20).
   return (
     <div
-      className="grid grid-cols-[minmax(0,1fr)_4.5rem_2.5rem] items-center gap-x-3 gap-y-1.5 py-2 sm:flex sm:gap-3"
+      className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 py-4 sm:flex sm:gap-3"
       data-joint={row.key} data-pct={pct ?? ''} data-band={jointBand ?? ''}
     >
-      <div className="col-start-1 row-start-1 min-w-0 sm:w-32 sm:shrink-0">
-        <p className={cn('text-xs font-medium', tone ? tone.label : 'text-slate-500')}>{label}</p>
+      <div className="col-start-1 row-start-1 min-w-0 sm:w-44 sm:shrink-0">
+        <p className={cn('text-sm font-medium', tone ? tone.label : 'text-slate-500')}>{fullJointName(row.key, label)}</p>
         {comparison?.significant && (
-          <p className="text-xs text-yellow-600 flex items-center gap-0.5 mt-0.5">
+          <p className="text-xs text-yellow-800 flex items-center gap-0.5 mt-0.5">
             <AlertTriangle size={9} /> {formatMeasure(asym)}{unit === 'cm' ? ' cm' : unit} gap ({comparison.pct}%)
           </p>
         )}
@@ -132,20 +134,27 @@ function JointBar({ row }: { row: JointDisplayRow }) {
           style={{ width: `${pct}%` }}
         />
       </div>
-      <div className="col-start-2 row-start-2 text-right whitespace-nowrap text-xs text-slate-500 sm:w-20 sm:shrink-0">
+      <div className="col-span-2 row-start-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-left text-xs text-slate-600 sm:w-44 sm:shrink-0 sm:justify-end sm:gap-x-1 sm:text-right">
         {midline != null
-          ? `${formatMeasure(midline)}${unit}`
-          : `${formatMeasure(left)}${unit} / ${formatMeasure(right)}${unit}`}
+          ? formatMeasured(midline, unit)
+          : <>
+              <span className="whitespace-nowrap">L {formatMeasured(left, unit)}</span>
+              <span className="hidden sm:inline"> / </span>
+              <span className="whitespace-nowrap">R {formatMeasured(right, unit)}</span>
+            </>}
+        {JOINT_SCORE_TARGETS[row.key] != null && !row.unscored && (
+          <span className="whitespace-nowrap text-xs text-slate-600 sm:basis-full">Target {formatMeasured(JOINT_SCORE_TARGETS[row.key], unit)}</span>
+        )}
       </div>
-      <div className="col-start-3 row-start-2 justify-self-end w-8 text-right sm:shrink-0">
+      <div className="col-start-2 row-start-2 justify-self-end w-10 text-right sm:w-8 sm:shrink-0">
         <span className={cn('text-xs font-bold', tone ? tone.color : 'text-slate-500')}>
           {pct != null ? String(pct) + '%' : '-'}
         </span>
       </div>
-      <div className="col-start-2 col-end-4 row-start-1 justify-self-end flex justify-end sm:w-20 sm:shrink-0">
+      <div className="col-start-2 row-start-1 justify-self-end flex justify-end sm:w-24 sm:shrink-0">
         {jointBand != null && tone && (
           <span className={cn(
-            'text-[10px] font-bold px-1.5 py-0.5 rounded-full border whitespace-nowrap',
+            'text-[11px] font-bold px-1.5 py-0.5 rounded-full border whitespace-nowrap',
             tone.chip,
           )}>
             {bandChip(jointBand)}
@@ -206,6 +215,9 @@ export function MyBody() {
     .filter((t): t is { key: string; label: string; series: TrendSeries } => !!t.series && t.series.points.length >= 2)
   // Nothing measured: no band (never the Steady fallback) and no /100 score.
   const overallBand: BandScore | null = overallBandForAssessment(assessment, jointScores)
+  const bandJoints = overallBand == null ? [] : [...scoreMap.entries()]
+    .filter(([key, band]) => !isLumbarKey(key) && band === overallBand)
+    .map(([key]) => fullJointName(key, allJointRows.find(r => r.key === key)?.label ?? formatJoint(key)))
   const problemAreas = topProblemAreasForAssessment(assessment)
 
   // FG-08: "Where you started" = the first full assessment by assessed_at (falls back to the oldest one loaded), vs the latest.
@@ -238,29 +250,35 @@ export function MyBody() {
   const estMinutes = Math.min(15, 6 + priorityCount)
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <PageHeader
         title="My Body"
         subtitle={`Assessed ${new Date(assessment.assessed_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}`}
       />
 
       {/* ROMood average: visually separate, never feeds the body score (Stacy conditions). */}
-      <Link to="/dashboard/mood" className="btn-secondary text-sm inline-block" data-testid="mybody-quick-mood">{ROMOOD_QUICK_COPY.myBodyButton}</Link>
+      <Link to="/dashboard/mood" className="btn-secondary text-sm inline-flex items-center min-h-[44px]" data-testid="mybody-quick-mood">{ROMOOD_QUICK_COPY.myBodyButton}</Link>
       <MoodAverageCard userId={user?.id} />
       <MoodScoreDivider />
 
       {/* Mobility band: approved Oct 26 concept mockup (white card, red to yellow to blue dial, dark text).
           The band tone lives only in the chips below, never as a card tint or solid dial color. */}
-      <div className="rounded-card border border-slate-200 bg-white p-4 text-center" data-testid="body-score-card">
+      <div className="rounded-card border border-slate-200 bg-white p-5 sm:p-6 text-center" data-testid="body-score-card">
         <div className="flex justify-between items-center text-left">
           <span className="text-xs font-bold tracking-wider uppercase text-cobalt">Mobility band</span>
-          <span className="text-[10px] text-slate-500">Body score</span>
         </div>
         <div className="relative" data-testid="body-score-gauge">
           {prs != null && overallBand != null && (
             <>
               <HalfDial value={prs} gradient="body" testid="body-score-dial" label={`Body score ${prs} out of 100`} />
-              <p className="text-xl font-bold leading-tight text-slate-900 -mt-1" data-testid="body-score-band">{formatScoreBand(prs, overallBand)}</p>
+              <p className="mt-3 text-2xl font-bold leading-tight text-slate-900" data-testid="body-score-band">{formatScoreBand(prs, overallBand)}</p>
+              <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-slate-600" data-testid="body-band-explanation">
+                Your score is based on the average of your measured joints. Your band reflects the joint that needs the most work
+                {overallBand !== 3 && bandJoints.length > 0 && (
+                  <>: {bandJoints.slice(0, 3).join(', ')}{bandJoints.length > 3 ? ' and ' + String(bandJoints.length - 3) + ' more' : ''}</>
+                )}.
+                {overallBand !== 3 && ' The displayed score is also limited by that band.'}
+              </p>
             </>
           )}
           {(prs == null || overallBand == null) && (
@@ -279,7 +297,9 @@ export function MyBody() {
           <p className="text-xs text-slate-500">Retest every 6 weeks to track progress</p>
         </div>
         {/* Band legend: always show Needs focus · Building · Steady */}
-        <div className="flex flex-wrap justify-center gap-1.5 mt-3">
+        <details className="mt-3 border-t border-slate-100 pt-1">
+        <summary className="mx-auto flex min-h-[44px] w-fit min-w-[44px] cursor-pointer items-center justify-center px-3 text-sm font-medium text-cobalt">What these mean</summary>
+        <div className="flex flex-wrap justify-center gap-2 mt-1 pb-1">
           {BAND_LEGEND.map(entry => (
             <span
               key={entry.score}
@@ -293,6 +313,8 @@ export function MyBody() {
             </span>
           ))}
         </div>
+        <p className="pb-1 text-sm text-slate-600 leading-relaxed">Each joint is compared with its Base target. Steady means at or above target, Building means at least 90% of target, and Needs focus means below 90%.</p>
+        </details>
       </div>
 
 
@@ -323,7 +345,7 @@ export function MyBody() {
             </p>
             <Link
               to="/onboarding/assessment"
-              className="inline-block mt-2 text-xs font-semibold text-cobalt hover:underline"
+              className="inline-flex items-center min-h-[44px] mt-1 text-sm font-semibold text-cobalt hover:underline"
             >
               Reassess when ready
             </Link>
@@ -343,37 +365,30 @@ export function MyBody() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <SectionCard title="ROM Profile">
           <BaseRadar rows={radarRows} earlier={earlierShapes} latestLabel={radarDate(assessment.assessed_at)} />
-          <p className="text-[11px] text-slate-500 mt-1.5 text-center">
+          <p className="text-xs leading-relaxed text-slate-600 mt-3 text-center">
             Each line is one side of your body, as a % of your Base target. The dashed circle is <span className={cn('font-semibold', BAND_TONE[3].color)}>Steady</span>. Dents and gaps between the lines show where to focus.
           </p>
         </SectionCard>
 
-        <SectionCard title="Summary">
-          <div className="space-y-3 mt-2">
+        <SectionCard title="Your stiffest, most uneven joints, the ones that need the most work">
+          <div className="space-y-4 mt-2">
             {problemAreas.length > 0 && (
               <div>
-                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">Top problem areas</p>
-                <div className="flex flex-wrap gap-1.5">
+                <ul className="divide-y divide-slate-100">
                   {problemAreas.map(j => {
                     const jb = scoreMap.get(jointKeyBase(j)) ?? 1
                     const tone = BAND_TONE[jb]
                     return (
-                      <span
-                        key={j}
-                        className={cn(
-                          'text-xs px-2.5 py-1 rounded-full font-medium border inline-flex items-center gap-1.5',
-                          tone.chip,
-                        )}
-                      >
-                        {formatJoint(j)}
-                        <span className="font-bold">{bandChip(jb)}</span>
-                      </span>
+                      <li key={j} className="flex items-center justify-between gap-3 py-3 text-sm">
+                        <span className="min-w-0 font-medium text-slate-800">{fullJointName(j, formatJoint(j))}</span>
+                        <span className={cn('shrink-0 text-xs px-2.5 py-1 rounded-full font-semibold border', tone.chip)}>{bandChip(jb)}</span>
+                      </li>
                     )
                   })}
-                </div>
+                </ul>
               </div>
             )}
 
@@ -387,34 +402,34 @@ export function MyBody() {
             {/* Consistency block */}
             <div className="grid grid-cols-3 gap-2 pt-3 border-t border-cobalt/10">
               <div className="rounded-lg bg-orange-50 border border-orange-100 px-2.5 py-2 text-center">
-                <div className="flex items-center justify-center gap-1 text-orange-600">
+                <div className="flex items-center justify-center gap-1 text-orange-700">
                   <Flame size={12} />
-                  <span className="text-[10px] font-bold uppercase tracking-wide">Streak</span>
+                  <span className="text-xs font-bold uppercase tracking-wide">Streak</span>
                 </div>
                 <p className="text-lg font-bold text-orange-700 leading-tight mt-0.5">{streak}</p>
-                <p className="text-[10px] text-orange-600/70">day{streak === 1 ? '' : 's'}</p>
+                <p className="text-xs text-orange-700">day{streak === 1 ? '' : 's'}</p>
               </div>
               <div className="rounded-lg bg-cobalt/5 border border-cobalt/10 px-2.5 py-2 text-center">
                 <div className="flex items-center justify-center gap-1 text-cobalt">
                   <CheckCircle2 size={12} />
-                  <span className="text-[10px] font-bold uppercase tracking-wide">Logged</span>
+                  <span className="text-xs font-bold uppercase tracking-wide">Logged</span>
                 </div>
                 <p className="text-lg font-bold text-cobalt-ink leading-tight mt-0.5">{totalSessions}</p>
-                <p className="text-[10px] text-slate-500">total</p>
+                <p className="text-xs text-slate-600">total</p>
               </div>
               <div className="rounded-lg bg-slate-50 border border-slate-200 px-2.5 py-2 text-center">
                 <div className="flex items-center justify-center gap-1 text-slate-600">
                   <Clock size={12} />
-                  <span className="text-[10px] font-bold uppercase tracking-wide">Today</span>
+                  <span className="text-xs font-bold uppercase tracking-wide">Today</span>
                 </div>
                 <p className="text-lg font-bold text-slate-700 leading-tight mt-0.5">~{estMinutes}</p>
-                <p className="text-[10px] text-slate-500">min</p>
+                <p className="text-xs text-slate-600">min</p>
               </div>
             </div>
 
             <Link
               to="/dashboard/my-protocol"
-              className="btn-primary text-sm w-full text-center block"
+              className="btn-primary text-sm w-full text-center min-h-[44px]"
             >
               Start Today's Session →
             </Link>
@@ -431,14 +446,14 @@ export function MyBody() {
                     {retestDue ? 'Retest available now' : `Next retest: ${retestDateStr}`}
                   </p>
                   {!retestDue && (
-                    <p className="text-[10px] text-slate-500">{daysUntilRetest} day{daysUntilRetest === 1 ? '' : 's'} to go</p>
+                    <p className="text-xs text-slate-600">{daysUntilRetest} day{daysUntilRetest === 1 ? '' : 's'} to go</p>
                   )}
                 </div>
               </div>
               <Link
                 to="/onboarding/assessment"
                 className={cn(
-                  'text-xs font-semibold px-2.5 py-1 rounded-md shrink-0',
+                  'text-xs font-semibold px-2.5 py-1 rounded-md shrink-0 inline-flex items-center justify-center min-h-[44px] min-w-[44px]',
                   retestDue ? 'bg-cobalt text-white hover:bg-cobalt/90' : 'text-cobalt hover:bg-cobalt/10'
                 )}
               >
@@ -452,11 +467,15 @@ export function MyBody() {
       {/* P1-10: calendar of done days and milestone badges (renders nothing until Stacy's words are in) */}
       <ProgressCalendar sessionDates={sessionDates} />
 
-      <SectionCard title="Joint Breakdown" subtitle="Worse side shown - % of your Base target">
+      <SectionCard title="Joint Breakdown" subtitle="Paired values show left (L), then right (R). Each percentage compares your lower side with that joint's Base target.">
         <div className="divide-y divide-cobalt/10">
           {jointRows.map(row => <JointBar key={row.key} row={row} />)}
           {hideLumbar && <p className="py-2 text-xs text-slate-500" data-low-back-not-measured>{LOW_BACK_NOT_MEASURED}</p>}
         </div>
+        {(startedVsNow || trendRows.length > 0) && (
+        <details className="mt-5 border-t border-slate-100 pt-2" data-testid="mybody-progress-disclosure">
+          <summary className="flex min-h-[44px] cursor-pointer items-center text-sm font-semibold text-cobalt">See your progress over time</summary>
+          <div className="pt-3">
         {/* FG-08: Where you started (first assessment) vs Where you are now (latest), Body score and each joint. Only with 2+ assessments. */}
         {startedVsNow && <StartedVsNowTable data={startedVsNow} />}
         {/* FG-08: per-joint trend across assessments. Headings are the existing joint names; each point's date and % is listed under its line. */}
@@ -464,6 +483,9 @@ export function MyBody() {
           <div className="mt-3 border-t border-cobalt/10 pt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3" data-joint-trends>
             {trendRows.map(t => <JointTrend key={t.key} label={t.label} points={t.series.points} n={t.series.n} />)}
           </div>
+        )}
+          </div>
+        </details>
         )}
       </SectionCard>
     </div>

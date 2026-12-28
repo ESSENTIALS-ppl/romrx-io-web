@@ -113,11 +113,11 @@ export function Login() {
   }
 
   return (
-    <div className="min-h-screen bg-surface flex items-center justify-center px-4">
+    <main className="auth-page min-h-screen bg-surface flex items-center justify-center px-4 py-10">
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
           <h1 className="font-display font-bold text-cobalt text-3xl">ROMRx</h1>
-          <p className="text-slate-500 text-sm mt-1">Athlete Dashboard</p>
+          <p className="text-slate-600 text-sm mt-1">Sign in to ROMRx Base</p>
           {fromPack && (
             <p className="text-slate-600 text-sm mt-3" data-testid="pack-assessment-signin-note">
               Sign in to take your assessment. Use the same email and password you use on your sport site.
@@ -149,10 +149,11 @@ export function Login() {
           {mode === 'password' ? (
             <form onSubmit={handlePassword} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">
+                <label htmlFor="login-email" className="block text-sm font-semibold text-slate-600 mb-1.5">
                   Email
                 </label>
                 <input
+                  id="login-email"
                   type="email" value={email} onChange={e => setEmail(e.target.value)}
                   placeholder="you@example.com" required autoFocus
                   className="input"
@@ -160,21 +161,22 @@ export function Login() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">
+                <label htmlFor="login-password" className="block text-sm font-semibold text-slate-600 mb-1.5">
                   Password
                 </label>
                 <div className="relative">
                   <input
+                  id="login-password"
                     type={showPw ? 'text' : 'password'}
                     value={password} onChange={e => setPassword(e.target.value)}
                     placeholder="••••••••" required
-                    className="input pr-10"
+                    className="input pr-12"
                   />
                   <button type="button" onClick={() => setShowPw(s => !s)}
                     aria-label={showPw ? 'Hide password' : 'Show password'}
                     aria-pressed={showPw}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-cobalt">
-                    {showPw ? <EyeOff size={15} /> : <Eye size={15} />}
+                    className="absolute right-0 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-card text-slate-500 hover:text-cobalt">
+                    {showPw ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
                 </div>
               </div>
@@ -215,10 +217,11 @@ export function Login() {
           ) : (
             <form onSubmit={handleMagic} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">
+                <label htmlFor="login-magic-email" className="block text-sm font-semibold text-slate-600 mb-1.5">
                   Email
                 </label>
                 <input
+                  id="login-magic-email"
                   type="email" value={email} onChange={e => setEmail(e.target.value)}
                   placeholder="you@example.com" required autoFocus
                   className="input"
@@ -237,13 +240,13 @@ export function Login() {
 
         {!magicSent && (
           <p className="text-center text-xs text-slate-500 mt-4">
-            New athlete?{' '}
+            New to ROMRx?{' '}
             <Link to="/signup" className="text-cobalt underline">Create an account</Link>
           </p>
         )}
         <p className="text-center text-xs text-slate-500 mt-3">ROMRx™ and related marks are trademarks of ROMRx LLC. All rights reserved.</p>
         <div className="text-center mt-4"><DoNotSellLink /></div>
       </div>
-    </div>
+    </main>
   )
 }

@@ -72,8 +72,8 @@ export const STEPS_PART2: Step[] = [
 {
     id: 'ankle_df',
     title: 'Ankle Dorsiflexion (Knee-to-Wall, cm)',
-    why: 'This is one test, the standing knee-to-wall test, and you record it in centimeters (cm) for each foot. Do not convert it to degrees.',
-    tool: 'Tape measure or ruler. A slip of paper (to check your heel). Standing knee-to-wall test. Measure in centimeters (cm).',
+    why: 'Record each foot in centimeters (cm). Do not convert to degrees.',
+    tool: 'You need: tape measure or ruler, and a slip of paper to mark your heel.',
     position: [
       'Remove your shoes. Stand barefoot facing a wall with a tape measure on the floor pointing straight out from the wall.',
       'Line up the middle of your heel and your second toe along the tape, so your foot points straight at the wall.',

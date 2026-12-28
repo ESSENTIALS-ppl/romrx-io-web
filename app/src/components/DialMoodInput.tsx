@@ -88,7 +88,7 @@ export function DialMoodInput({ value, onChange }: MoodInputProps) {
 
       <div>
         <label className="text-sm font-medium" htmlFor="romood-p">{C.pleasantness.label}</label>
-        <input id="romood-p" type="range" min={0} max={100} value={pleasantness} className="w-full"
+        <input id="romood-p" type="range" min={0} max={100} value={pleasantness} className="w-full min-h-[44px]"
           style={{ accentColor: color }} aria-valuetext={`${C.pleasantness.label}: ${pText}`}
           data-testid="mood-bar" onChange={e => setP(Number(e.target.value))} />
         <div className="flex justify-between text-xs text-slate-500"><span>{C.pleasantness.low}</span><span>{pText}</span><span>{C.pleasantness.high}</span></div>
@@ -103,11 +103,11 @@ export function DialMoodInput({ value, onChange }: MoodInputProps) {
             <div key={q} role="group" aria-label={QUADRANT_NAMES[q]} className="flex flex-wrap gap-1">
               {FEELING_WORDS.filter(w => w.quadrant === q).map(w => (
                 <button key={w.word} type="button" aria-pressed={word?.word === w.word} onClick={() => pick(w)}
-                  className="rounded-full px-3 py-1 text-xs font-semibold border">{w.word}</button>
+                  className="min-h-[44px] min-w-[44px] rounded-full px-3 py-1 text-sm font-semibold border">{w.word}</button>
               ))}
             </div>
           ))}
-          <button type="button" className="text-xs underline" onClick={() => setPicker(false)} data-testid="mood-picker-close">{C.back}</button>
+          <button type="button" className="min-h-[44px] min-w-[44px] px-2 text-sm underline" onClick={() => setPicker(false)} data-testid="mood-picker-close">{C.back}</button>
         </div>
       )}
     </div>

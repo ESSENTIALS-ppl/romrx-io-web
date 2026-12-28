@@ -124,6 +124,16 @@
     Cache-Control = "public, max-age=31536000, immutable"
 
 [[redirects]]
+  from = "/login"
+  to = "/app/login"
+  status = 301
+
+[[redirects]]
+  from = "/results"
+  to = "/app/onboarding/results"
+  status = 301
+
+[[redirects]]
   from = "/api/attribution/meta"
   to = "/.netlify/functions/meta-capi"
   status = 200

@@ -426,15 +426,15 @@ export function Settings() {
 
   return (
     <>
-      <div className="space-y-5 pb-16">
-        <PageHeader title="Settings" subtitle="Manage your profile, subscription, notifications, and account" />
+      <div className="space-y-4 pb-16">
+        <PageHeader title="Settings" />
 
         {/* ── PROFILE ────────────────────────────────────────────────── */}
-        <SectionCard title="Profile">
+        <SectionCard title="Profile" collapsible defaultOpen>
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Full name</label>
-              <input type="text" value={fullName} onChange={e => setFullName(e.target.value)} className="input" />
+              <label htmlFor="settings-full-name" className="block text-sm font-semibold text-slate-600 mb-1.5">Full name</label>
+              <input id="settings-full-name" type="text" value={fullName} onChange={e => setFullName(e.target.value)} className="input" />
             </div>
 
             {/* FG-22: hidden. Restore by setting SHOW_GENDER_HEIGHT_WEIGHT = true. No new copy. */}
@@ -463,8 +463,8 @@ export function Settings() {
 
             <div className={SHOW_GENDER_HEIGHT_WEIGHT ? 'grid grid-cols-1 sm:grid-cols-3 gap-4' : undefined}>
               <div>
-                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Age group</label>
-                <select value={ageBucket} onChange={e => setAgeBucket(e.target.value)} className="input">
+                <label htmlFor="settings-age-group" className="block text-sm font-semibold text-slate-600 mb-1.5">Age group</label>
+                <select id="settings-age-group" value={ageBucket} onChange={e => setAgeBucket(e.target.value)} className="input">
                   <option value="">Select...</option>
                   {AGE_BUCKETS.map(b => (<option key={b.v} value={b.v}>{b.l}</option>))}
                 </select>
@@ -472,15 +472,15 @@ export function Settings() {
               {SHOW_GENDER_HEIGHT_WEIGHT && (
               <>
               <div>
-                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Height</label>
-                <select value={heightBucket} onChange={e => setHeightBucket(e.target.value)} className="input">
+                <label htmlFor="settings-height" className="block text-sm font-semibold text-slate-600 mb-1.5">Height</label>
+                <select id="settings-height" value={heightBucket} onChange={e => setHeightBucket(e.target.value)} className="input">
                   <option value="">Select...</option>
                   {HEIGHT_BUCKETS.map(b => (<option key={b.v} value={b.v}>{b.l}</option>))}
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Weight</label>
-                <select value={weightBucket} onChange={e => setWeightBucket(e.target.value)} className="input">
+                <label htmlFor="settings-weight" className="block text-sm font-semibold text-slate-600 mb-1.5">Weight</label>
+                <select id="settings-weight" value={weightBucket} onChange={e => setWeightBucket(e.target.value)} className="input">
                   <option value="">Select...</option>
                   {WEIGHT_BUCKETS.map(b => (<option key={b.v} value={b.v}>{b.l}</option>))}
                 </select>
@@ -500,19 +500,25 @@ export function Settings() {
         </SectionCard>
 
         {/* ── ACCOUNT (email + password) ─────────────────────────────── */}
-        <SectionCard title="Account">
+        <SectionCard title="Account" collapsible>
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Email</label>
-              <input type="email" value={profile?.email ?? user?.email ?? ''} disabled className="input opacity-60" />
+              <label htmlFor="settings-email" className="block text-sm font-semibold text-slate-600 mb-1.5">Email</label>
+              <input id="settings-email" type="email" value={profile?.email ?? user?.email ?? ''} disabled className="input opacity-60" />
             </div>
 
             <div className="border-t border-slate-200 pt-4 space-y-3">
               <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide flex items-center gap-1.5">
                 <KeyRound size={12} /> Change password
               </p>
-              <input type="password" value={newPassword} onChange={e => setNewPassword(e.target.value)} placeholder="New password" className="input" />
-              <input type="password" value={confirmPw} onChange={e => setConfirmPw(e.target.value)} placeholder="Confirm new password" className="input" />
+              <div>
+                <label htmlFor="settings-new-password" className="block text-sm font-semibold text-slate-600 mb-1.5">New password</label>
+                <input id="settings-new-password" type="password" autoComplete="new-password" value={newPassword} onChange={e => setNewPassword(e.target.value)} placeholder="New password" className="input" />
+              </div>
+              <div>
+                <label htmlFor="settings-confirm-password" className="block text-sm font-semibold text-slate-600 mb-1.5">Confirm new password</label>
+                <input id="settings-confirm-password" type="password" autoComplete="new-password" value={confirmPw} onChange={e => setConfirmPw(e.target.value)} placeholder="Confirm new password" className="input" />
+              </div>
               {pwMsg && (
                 <p className={cn('text-xs font-medium flex items-center gap-1.5', pwMsg.type === 'ok' ? 'text-cobalt' : 'text-red-700')}>
                   {pwMsg.type === 'ok' && <CheckCircle2 size={12} />}
@@ -539,10 +545,13 @@ export function Settings() {
         </SectionCard>
 
         {/* ── SUBSCRIPTION ─────────────────────────────────────────── */}
-        <SectionCard title="Subscription">
+        <SectionCard title="Subscription" collapsible>
           <div className="space-y-3">
             <div className="flex justify-between items-center py-2 border-b border-cobalt/10">
-              <span className="text-sm text-slate-500">Base plan</span>
+              <div>
+                <span className="block text-sm font-semibold text-cobalt-ink">ROMRx Base</span>
+                <span className="block text-xs text-slate-600">Separate subscription</span>
+              </div>
               <span data-testid="base-status" className="text-sm font-semibold text-cobalt-ink capitalize">{statusLabel(profile?.base_status, cancelStatus.base?.state, cancelStatusLoading)}</span>
             </div>
             {canceledMessage(cancelStatus.base?.state) && (
@@ -557,7 +566,10 @@ export function Settings() {
                   return (
                     <div key={e.sport} className="py-1.5 space-y-1">
                       <div className="flex justify-between items-center">
-                        <span className="text-sm text-cobalt-ink capitalize">{e.sport}</span>
+                        <div>
+                          <span className="block text-sm font-semibold text-cobalt-ink">{e.sport === 'bjj' ? 'ROMRx +BJJ' : e.sport === 'bodybuilding' ? 'ROMRx +Bodybuilding' : e.sport === 'yoga' ? 'ROMRx +Yoga' : e.sport}</span>
+                          <span className="block text-xs text-slate-600">Separate subscription</span>
+                        </div>
                         <span className="text-xs font-bold bg-cobalt-light text-cobalt px-2 py-0.5 rounded-full capitalize">{statusLabel(e.status, srv?.state, cancelStatusLoading)}</span>
                       </div>
                       {msg && <p className="text-xs text-cobalt-ink">{msg}</p>}
@@ -602,7 +614,7 @@ export function Settings() {
         </SectionCard>
 
         {/* ── ASSESSMENT HISTORY ─────────────────────────────────── */}
-        <SectionCard title="Assessment History">
+        <SectionCard title="Assessment History" collapsible>
           <div className="mb-1">
             <p className="text-xs text-slate-500">Your past ROM snapshots</p>
           </div>
@@ -660,7 +672,7 @@ export function Settings() {
         {/* ── NOTIFICATIONS ──────────────────────────────────────── */}
         {/* FG-04: whole section hidden. send-whats-new is retired, so 'Email product updates' has no sender; other reminders have none either. Restore when FG-09 to FG-12 ship. */}
         {SHOW_NOTIFICATIONS && (
-        <SectionCard title={R.title}>
+        <SectionCard title={R.title} collapsible>
           {notifLoading ? (
             <div className="flex items-center gap-2 py-2">
               <Loader2 size={14} className="animate-spin text-cobalt" />
@@ -778,7 +790,7 @@ export function Settings() {
         )}
 
         {/* ── SUPPORT ────────────────────────────────────────────── */}
-        <SectionCard title="Support">
+        <SectionCard title="Support" collapsible>
           <div className="space-y-2">
             <a
               href="mailto:hello@romrx.io"
@@ -816,7 +828,7 @@ export function Settings() {
         </SectionCard>
 
         {/* ── FEEDBACK ───────────────────────────────────────────── */}
-        <SectionCard title="Send feedback">
+        <SectionCard title="Send feedback" collapsible>
           <div className="flex items-center gap-2 text-xs text-slate-500 mb-3">
             <MessageSquarePlus size={14} className="text-cobalt" />
             Found a bug or have an idea? Your account is attached automatically.
@@ -825,14 +837,18 @@ export function Settings() {
         </SectionCard>
 
         {/* ── ADS MEASUREMENT (consent log, Legal 2026-09-24) ─────── */}
+        <SectionCard title="Privacy" collapsible>
+          <div className="space-y-4">
         <AdsMeasurementSettings userId={user?.id} />
 
         {/* ROMood check-ins: delete + turn saving off (Stacy pass 8c61152). Hidden while saving flag is OFF. */}
         <MoodSettings userId={user?.id} />
+          </div>
+        </SectionCard>
         <div className="rounded-card bg-white border border-slate-200 p-4"><CrisisHelp /></div>
 
         {/* ── YOUR DATA (P1-23): export (behind SHOW_EXPORT_MY_DATA) and delete, folded into one section (Stacy note 8) ── */}
-        <SectionCard title={YD.title}>
+        <SectionCard title={YD.title} collapsible>
           {/* The intro offers a download, so it shows only with export on (Vera F1) */}
           {SHOW_EXPORT_MY_DATA && <p className="text-sm text-slate-600 mb-3">{YD.intro}</p>}
           {SHOW_EXPORT_MY_DATA && (

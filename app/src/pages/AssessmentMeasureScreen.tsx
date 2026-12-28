@@ -6,7 +6,7 @@ import { cn } from '../lib/cn'
 import { STEPS as ALL_STEPS } from './assessmentSteps'
 import { MeasureInput } from './AssessmentMeasure'
 import { HIP_FLEX_LEFT_RIGHT_DIFFERENT, HIP_FLEX_RANGE_SOURCE, HIP_FLEX_TYPICAL_RANGE, SHOW_SLR_TYPICAL_RANGE, hipFlexScreenCopy } from '../lib/hipFlexCopy'
-import { useState, type Dispatch, type SetStateAction } from 'react'
+import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react'
 import { PhoneMeter } from '../components/PhoneMeter'
 import { meterLikelyAvailable } from '../lib/meterSensor'
 import { METER_COPY, MEASUREMENTS_HEADER, MORE_HELP_LABEL } from '../lib/meterCopy'
@@ -88,8 +88,70 @@ export function AssessmentMeasureScreen(p: {
   const [help, setHelp] = useState<{ step: number; open: boolean }>({ step: stepIdx, open: false })
   const helpOpen = help.step === stepIdx && help.open
   const allMeterSaved = meterOn && meterFields.every(f => (values[f.key] ?? '') !== '') && meterFields.some(f => savedByMeter[f.key])
+  const [undoSkip, setUndoSkip] = useState<{ index: number; title: string; previous: Record<string, string> } | null>(null)
+  const [review, setReview] = useState<{ skipped: boolean } | null>(null)
+  const [returnToReview, setReturnToReview] = useState(false)
+  const reviewRef = useRef<HTMLDivElement>(null)
+  const isLast = stepIdx === STEPS.length - 1
+  const Root = p.steps ? 'div' : 'main'
+  const Heading = p.steps ? 'h2' : 'h1'
+
+  useEffect(() => {
+    if (review) {
+      reviewRef.current?.focus({ preventScroll: true })
+      reviewRef.current?.scrollIntoView?.({ block: 'start' })
+    }
+  }, [review])
+
+  const advance = () => {
+    setUndoSkip(null)
+    if (isLast) { setReview({ skipped: false }); return }
+    if (returnToReview) {
+      setReturnToReview(false)
+      p.setStepIdx(STEPS.length - 1)
+      setReview({ skipped: false })
+      return
+    }
+    p.handleNext()
+  }
+  const skip = () => {
+    const previous: Record<string, string> = {}
+    for (const field of step.fields) previous[field.key] = values[field.key] ?? ''
+    if (isLast) {
+      for (const field of step.fields) p.handleChange(field.key, '')
+      setUndoSkip({ index: stepIdx, title: step.title, previous })
+      setReview({ skipped: true })
+      return
+    }
+    if (returnToReview) {
+      for (const field of step.fields) p.handleChange(field.key, '')
+      setUndoSkip({ index: stepIdx, title: step.title, previous })
+      setReturnToReview(false)
+      p.setStepIdx(STEPS.length - 1)
+      setReview({ skipped: false })
+      return
+    }
+    for (const field of step.fields) p.handleChange(field.key, '')
+    setUndoSkip({ index: stepIdx, title: step.title, previous })
+    p.handleNext({ skipped: true })
+  }
+  const restoreSkip = () => {
+    if (!undoSkip) return
+    for (const [key, value] of Object.entries(undoSkip.previous)) p.handleChange(key, value)
+    p.setStepIdx(undoSkip.index)
+    setUndoSkip(null)
+    setReview(null)
+    window.scrollTo({ top: 0 })
+  }
+  const jumpToEntry = () => {
+    const area = document.getElementById('assessment-measurements')
+    area?.scrollIntoView?.({ block: 'start' })
+    const input = area?.querySelector<HTMLInputElement>('input')
+    input?.focus({ preventScroll: true })
+  }
+
   return (
-    <div className="min-h-screen bg-surface py-6 px-4">
+    <Root className="min-h-screen bg-surface py-6 px-4">
       <div className="max-w-lg mx-auto space-y-4">
         {/* Progress */}
         <div className="flex items-center gap-3">
@@ -101,11 +163,18 @@ export function AssessmentMeasureScreen(p: {
         </div>
 
         {/* Joint card */}
-        <div className="bg-white rounded-card border border-cobalt/10 shadow-sm overflow-hidden">
+        {undoSkip && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-card border border-cobalt/20 bg-cobalt-light px-4 py-2 text-sm text-cobalt-ink" role="status" data-testid="skip-undo">
+            <span>Skipped {undoSkip.title}.</span>
+            <button type="button" onClick={restoreSkip} disabled={loading} className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 font-semibold text-cobalt underline underline-offset-4">Undo skip</button>
+          </div>
+        )}
+        <div className="bg-white rounded-card border border-cobalt/10 shadow-sm overflow-clip">
           {/* Header */}
-          <div className="bg-cobalt px-5 py-4">
-            <h2 className="font-display font-bold text-xl text-white">{step.title}</h2>
-            <p className="text-cobalt-light text-xs mt-0.5">{isHip ? hipCopy.why : step.why}</p>
+          <div className="bg-cobalt px-5 py-5">
+            <Heading className="font-display font-bold text-xl sm:text-2xl text-white">{step.title}</Heading>
+            <p className="text-white text-sm leading-relaxed mt-1">{isHip ? hipCopy.why : step.why}</p>
+            <button type="button" onClick={jumpToEntry} className="mt-1 inline-flex min-h-[44px] items-center text-sm font-semibold text-white underline underline-offset-4">Enter measurement</button>
           </div>
 
           <div className="p-5 space-y-5">
@@ -123,7 +192,7 @@ export function AssessmentMeasureScreen(p: {
               <p className="text-xs font-bold text-cobalt-ink uppercase tracking-wide mb-2">Setup</p>
               <ol className="space-y-1.5">
                 {step.position.map((s, i) => (
-                  <li key={i} className="flex gap-2.5 text-sm text-slate-500 leading-snug">
+                  <li key={i} className="flex gap-2.5 text-sm text-slate-600 leading-relaxed">
                     <span className="w-5 h-5 bg-cobalt-light text-cobalt text-xs font-bold rounded-full flex items-center justify-center shrink-0 mt-0.5">
                       {i + 1}
                     </span>
@@ -149,7 +218,7 @@ export function AssessmentMeasureScreen(p: {
               <p className="text-xs font-bold text-cobalt-ink uppercase tracking-wide mb-2">How to Measure</p>
               <ol className="space-y-1.5">
                 {step.howTo.map((s, i) => (
-                  <li key={i} className="flex gap-2.5 text-sm text-slate-500 leading-snug">
+                  <li key={i} className="flex gap-2.5 text-sm text-slate-600 leading-relaxed">
                     <span className="w-5 h-5 bg-surface border border-cobalt/10 text-slate-500 text-xs font-bold rounded-full flex items-center justify-center shrink-0 mt-0.5">
                       {i + 1}
                     </span>
@@ -170,13 +239,13 @@ export function AssessmentMeasureScreen(p: {
             </div>
 
             {/* Hands-free tip on meter steps: the meter locks on hold (moved under More help, item 9) */}
-            {moreHelp && (
-              <p className="text-xs text-slate-500" data-lock-tip>🔒 Can't see the screen at the end? Hold still. The number locks and dings, so you can read it after.</p>
-            )}
             </div>)}
+            {moreHelp && (
+              <p className="text-sm text-slate-600" data-lock-tip>🔒 Can't see the screen at the end? Hold still. The number locks and dings, so you can read it after.</p>
+            )}
 
             {/* Input fields */}
-            <div className="space-y-4 pt-2 border-t border-cobalt/10">
+            <div id="assessment-measurements" className="space-y-4 pt-4 border-t border-cobalt/10 scroll-mt-20">
               <p className="text-xs font-bold text-cobalt-ink uppercase tracking-wide" data-measurements-header>{MEASUREMENTS_HEADER}</p>
               {step.meter && !meterAvail && <p className="text-xs text-slate-500" data-desktop-note>{METER_COPY.desktopNote}</p>}
               {step.fields.map(f => {
@@ -214,7 +283,7 @@ export function AssessmentMeasureScreen(p: {
               )}
               {(() => {
                 const src = [...new Set(step.fields.filter(f => f.rangeSource && f.normalLow != null).map(f => f.rangeSource!))]
-                return src.length ? <p className="text-[11px] text-slate-400" data-range-source>Source: {src.join('; ')}</p> : null
+                return src.length ? <p className="text-xs text-slate-600" data-range-source>Source: {src.join('; ')}</p> : null
               })()}
               {isHip && (
                 <div className="text-xs text-slate-500 space-y-1" data-unscored-note>
@@ -242,36 +311,84 @@ export function AssessmentMeasureScreen(p: {
               </p>
             ) : null}
 
+            {review && (
+              <div ref={reviewRef} tabIndex={-1} role="region" aria-labelledby="assessment-review-title" className="rounded-card border border-cobalt/20 bg-surface p-4 scroll-mt-20 outline-none" data-testid="assessment-review">
+                <h2 id="assessment-review-title" className="font-display text-lg font-bold text-cobalt-ink">Review your measurements</h2>
+                <p className="mt-1 text-sm text-slate-600">Check what you completed before submitting. You can go back to any step.</p>
+                <ul className="mt-3 divide-y divide-slate-200">
+                  {STEPS.map((st, i) => {
+                    const vals = st.fields.map(field => (i === stepIdx && review.skipped ? '' : (values[field.key] ?? '').trim()))
+                    const filled = vals.filter(v => v !== '').length
+                    const status = filled === 0 ? 'Skipped' : filled === st.fields.length ? 'Completed' : 'Partially completed'
+                    return (
+                      <li key={st.id} className="flex items-center justify-between gap-3 py-2">
+                        <div className="min-w-0">
+                          <p className="text-sm font-medium text-slate-800">{st.title}</p>
+                          <p className={cn('text-xs mt-0.5', filled === 0 ? 'text-slate-600' : 'text-cobalt-ink')}>{status}</p>
+                        </div>
+                        <button type="button" disabled={loading} aria-label={'Edit ' + st.title}
+                          onClick={() => {
+                            setReview(null)
+                            if (i !== stepIdx) {
+                              setReturnToReview(true)
+                              p.setStepIdx(i)
+                            }
+                            window.scrollTo({ top: 0 })
+                          }}
+                          className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center px-2 text-sm font-semibold text-cobalt underline underline-offset-4">Edit</button>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
+            )}
+
             {/* Navigation */}
-            <div className="flex items-center justify-between pt-2">
+            <div className="sticky bottom-0 z-10 -mx-5 -mb-5 flex items-center justify-between gap-2 border-t border-slate-200 bg-white px-3 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] shadow-[0_-4px_12px_rgba(15,23,42,0.06)] sm:px-5" data-testid="assessment-actions">
               <button
                 type="button"
-                onClick={() => { if (stepIdx > 0) { p.setStepIdx(s => s - 1); window.scrollTo({ top: 0 }) } else if (p.onBackFirst) p.onBackFirst(); else p.setPhase('mood') }}
-                className="flex items-center gap-1 text-sm text-slate-500 hover:text-cobalt px-3 py-2 rounded-card hover:bg-cobalt-light transition-colors"
+                disabled={loading}
+                onClick={() => {
+                  if (review) { setReview(null); return }
+                  setUndoSkip(null)
+                  if (stepIdx > 0) { p.setStepIdx(s => s - 1); window.scrollTo({ top: 0 }) } else if (p.onBackFirst) p.onBackFirst(); else p.setPhase('mood')
+                }}
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 text-sm text-slate-600 hover:text-cobalt px-3 py-2 rounded-card hover:bg-cobalt-light transition-colors"
               >
                 <ChevronLeft size={15} /> Back
               </button>
 
               <div className="flex items-center gap-2">
+                {!review && (
                 <button
                   type="button"
-                  onClick={() => { for (const f of step.fields) p.handleChange(f.key, ''); p.handleNext({ skipped: true }) }}
-                  className="flex items-center gap-1 text-xs text-slate-500 hover:text-cobalt-ink px-3 py-2 rounded-card hover:bg-surface transition-colors"
+                  disabled={loading}
+                  onClick={skip}
+                  className="flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 text-sm text-slate-600 hover:text-cobalt-ink px-3 py-2 rounded-card hover:bg-surface transition-colors"
                 >
                   <SkipForward size={13} /> Skip
                 </button>
+                )}
 
                 <button
                   type="button"
-                  onClick={() => p.handleNext()}
+                  onClick={() => {
+                    if (!review) { advance(); return }
+                    if (review.skipped) {
+                      for (const field of step.fields) p.handleChange(field.key, '')
+                      p.handleNext({ skipped: true })
+                    } else p.handleNext()
+                  }}
                   disabled={loading}
-                  className="btn-primary flex items-center gap-2"
+                  className="btn-primary min-h-[44px] min-w-[44px] flex items-center gap-2"
                 >
                   {loading
                     ? <><Loader2 size={14} className="animate-spin" /> Submitting...</>
-                    : stepIdx === STEPS.length - 1
+                    : review
                       ? <><CheckCircle2 size={14} /> Submit</>
-                      : <>Next <ChevronRight size={14} /></>
+                      : isLast
+                        ? <>Review <ChevronRight size={14} /></>
+                        : <>Next <ChevronRight size={14} /></>
                   }
                 </button>
               </div>
@@ -289,6 +406,6 @@ export function AssessmentMeasureScreen(p: {
           ))}
         </div>
       </div>
-    </div>
+    </Root>
   )
 }

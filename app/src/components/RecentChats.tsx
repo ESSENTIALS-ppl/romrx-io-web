@@ -44,14 +44,14 @@ export function RecentChats({ accessToken, onOpen }: { accessToken?: string; onO
 
   return (
     <div className="relative">
-      <button onClick={toggle} aria-label="Recent chats" className="p-2 rounded-card hover:bg-surface text-slate-500 transition-colors" data-testid="recent-chats-button">
+      <button onClick={toggle} aria-label="Recent chats" className="inline-flex h-11 w-11 items-center justify-center rounded-card hover:bg-surface text-slate-500 transition-colors" data-testid="recent-chats-button">
         <History size={15} />
       </button>
       {open && rows.length > 0 && (
         <ul className="absolute right-0 mt-1 w-72 max-h-80 overflow-y-auto rounded-xl border border-black/10 bg-white shadow-lg z-20" data-testid="recent-chats-list">
           {rows.map(r => (
             <li key={r.id}>
-              <button onClick={() => pick(r.id)} className="w-full text-left px-3 py-2 text-xs hover:bg-black/5">
+              <button onClick={() => pick(r.id)} className="w-full min-h-[44px] text-left px-3 py-2 text-sm hover:bg-black/5">
                 <span className="opacity-60 mr-2">{new Date(r.updated_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</span>
                 <span>{r.title ?? ''}</span>
               </button>

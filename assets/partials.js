@@ -52,7 +52,7 @@ const RX_NAV = `
            redirects and app/vite.config.ts base + App.tsx basename="/app"), so its login route is /app/login. -->
       <a href="/app/login" class="nav-login mobile-hide-ok">Log in</a>
     </div>
-    <a href="/app/signup" class="rx-cta primary mobile-hide-ok">Start your assessment →</a>
+    <a href="/app/signup" class="rx-cta primary mobile-hide-ok"><span class="rx-nav-start-full">Start your assessment →</span><span class="rx-nav-start-short">Start assessment</span></a>
   </div>
 </nav>
 `;
@@ -70,7 +70,7 @@ const RX_NAV_MINIMAL = `
       <a href="/universe" data-nav="universe" class="nav-universe mobile-hide-ok">Universe</a>
       <a href="/app/login" class="nav-login mobile-hide-ok">Log in</a>
     </div>
-    <a href="/app/signup" class="rx-cta primary mobile-hide-ok">Start your assessment →</a>
+    <a href="/app/signup" class="rx-cta primary mobile-hide-ok"><span class="rx-nav-start-full">Start your assessment →</span><span class="rx-nav-start-short">Start assessment</span></a>
   </div>
 </nav>
 `;
@@ -165,7 +165,7 @@ const RX_UNIVERSE = ({ here, headline = false }) => {
   const html = rows.map(r => {
     const isHere = here === r.key;
     const cls = isHere ? 'rx-uni-row here' : 'rx-uni-row';
-    const statusLabel = isHere ? 'YOU ARE HERE' : (r.beta ? RX_PACK_COPY.betaStatus.toUpperCase() : RX_PACK_COPY.comingStatus);
+    const statusLabel = isHere ? 'You are here' : (r.beta ? RX_PACK_COPY.betaStatus : 'Coming soon');
     const statusCls = isHere ? 'here' : r.status;
     const inner = `
       <div>
@@ -197,7 +197,8 @@ const RX_LEGAL = `
 <footer class="rx-legal">
   <div class="rx-legal-inner">
     <div>© 2026 ROMRx LLC · Dublin, Ohio</div>
-    <div>
+    <div class="rx-legal-links">
+      <a href="/universe" class="rx-footer-universe">Universe</a>
       <a href="/articles">Articles</a> ·
       <a href="/legal#privacy">Terms, Privacy &amp; Refund</a>
       <!-- FAQ / Investors / Partners / RSS: pages+mailto stay; footer links hidden. -->

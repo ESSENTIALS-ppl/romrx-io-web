@@ -26,6 +26,31 @@ function formatLines(text: string) {
     .split('\n').filter(Boolean)
 }
 
+function AssistantMessage({ text }: { text: string }) {
+  const lines = formatLines(text)
+  const blocks: { kind: 'p' | 'ul' | 'ol'; items: string[]; start?: number }[] = []
+  for (const line of lines) {
+    const bullet = line.match(/^\s*[-*•]\s+(.*)$/)
+    const numbered = line.match(/^\s*(\d+)[.)]\s+(.*)$/)
+    if (bullet) {
+      const last = blocks[blocks.length - 1]
+      if (last?.kind === 'ul') last.items.push(bullet[1])
+      else blocks.push({ kind: 'ul', items: [bullet[1]] })
+    } else if (numbered) {
+      const last = blocks[blocks.length - 1]
+      if (last?.kind === 'ol') last.items.push(numbered[2])
+      else blocks.push({ kind: 'ol', items: [numbered[2]], start: Number(numbered[1]) })
+    } else {
+      blocks.push({ kind: 'p', items: [line] })
+    }
+  }
+  return <>{blocks.map((b, j) => {
+    if (b.kind === 'ul') return <ul key={j} className="list-disc pl-5 my-2 space-y-1">{b.items.map((item, k) => <li key={k} dangerouslySetInnerHTML={{ __html: item }} />)}</ul>
+    if (b.kind === 'ol') return <ol key={j} start={b.start} className="list-decimal pl-5 my-2 space-y-1">{b.items.map((item, k) => <li key={k} dangerouslySetInnerHTML={{ __html: item }} />)}</ol>
+    return <p key={j} dangerouslySetInnerHTML={{ __html: b.items[0] }} className={j > 0 ? 'mt-1' : ''} />
+  })}</>
+}
+
 export function ROMBot() {
   const { user, session } = useAuth()
   const { profile, loading: profileLoading } = useProfile(user?.id)
@@ -34,6 +59,7 @@ export function ROMBot() {
   const [busy, setBusy] = useState(false)
   const [convId, setConvId] = useState<string | undefined>()
   const [error, setError] = useState('')
+  const [failedMessage, setFailedMessage] = useState<string | null>(null)
   const endRef = useRef<HTMLDivElement>(null)
   const chatRef = useRef<HTMLDivElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
@@ -108,8 +134,13 @@ export function ROMBot() {
   const send = async () => {
     if (!input.trim() || busy || !session) return
     const msg = input.trim()
-    setInput(''); setError('')
+    setInput('')
     setMessages(p => [...p, { role: 'user', content: msg }])
+    await deliver(msg)
+  }
+  const deliver = async (msg: string) => {
+    if (!session) return
+    setError(''); setFailedMessage(null)
     setBusy(true)
     try {
       const res = await fetch(AI_CHAT_URL, {
@@ -125,8 +156,9 @@ export function ROMBot() {
       if (data.error) throw new Error(data.error)
       setConvId(data.conversation_id)
       setMessages(p => [...p, { role: 'assistant', content: data.reply }])
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'Something went wrong')
+    } catch {
+      setError('Your message could not be sent. Please try again.')
+      setFailedMessage(msg)
     } finally {
       setBusy(false)
     }
@@ -143,12 +175,12 @@ export function ROMBot() {
     <div ref={chatRef} className="rombot-chat flex flex-col">
       <PageHeader
         title="ROMBot"
-        subtitle="Your mobility intelligence assistant"
+        subtitle="Ask about your results and plan."
         action={
           <div className="flex gap-1">
             <RecentChats accessToken={session?.access_token} onOpen={c => { setConvId(c.id); setMessages(c.messages) }} />
             <button onClick={() => { setMessages([]); setConvId(undefined); if (freshKey) localStorage.setItem(freshKey, String(Date.now())) }}
-              className="p-2 rounded-card hover:bg-red-50 text-slate-500 hover:text-red-700 transition-colors" title="Clear chat">
+              className="inline-flex h-11 w-11 items-center justify-center rounded-card hover:bg-red-50 text-slate-500 hover:text-red-700 transition-colors" title="Clear chat" aria-label="Clear chat">
               <Trash2 size={15} />
             </button>
           </div>
@@ -163,18 +195,20 @@ export function ROMBot() {
       </div>
 
       {/* Messages */}
-      <div ref={listRef} data-testid="rombot-messages" className="flex-1 overflow-y-auto overscroll-contain space-y-3 pb-3 min-h-0">
+      <div ref={listRef} data-testid="rombot-messages" role="log" aria-label="ROMBot messages" tabIndex={0} className="flex-1 overflow-y-auto overscroll-contain space-y-3 pb-6 min-h-0 rounded-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-cobalt">
         {messages.map((m, i) => (
           <div key={i} className={cn('flex', m.role === 'user' ? 'justify-end' : 'justify-start')}>
             <div className={cn(
-              'max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-relaxed',
+              'max-w-[92%] sm:max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-relaxed',
               m.role === 'user'
                 ? 'bg-cobalt text-white rounded-br-sm'
                 : 'bg-white border border-cobalt/10 text-cobalt-ink rounded-bl-sm'
             )}>
-              {formatLines(m.content).map((line, j) => (
-                <p key={j} dangerouslySetInnerHTML={{ __html: line }} className={j > 0 ? 'mt-1' : ''} />
-              ))}
+              {m.role === 'assistant'
+                ? <AssistantMessage text={m.content} />
+                : formatLines(m.content).map((line, j) => (
+                  <p key={j} dangerouslySetInnerHTML={{ __html: line }} className={j > 0 ? 'mt-1' : ''} />
+                ))}
               {i === noteIdx && checkin && user && (
                 <RombotCheckinButton checkin={checkin} onRead={() => markCheckinRead(user.id, checkin.conversationId)} />
               )}
@@ -193,22 +227,30 @@ export function ROMBot() {
             </div>
           </div>
         )}
-        {error && <p className="text-xs text-center text-red-700 bg-red-50 rounded-xl px-3 py-2">{error}</p>}
+        {error && (
+          <div className="text-sm text-center text-red-700 bg-red-50 rounded-xl px-3 py-2" role="alert">
+            <p>{error}</p>
+            {failedMessage && (
+              <button type="button" disabled={busy} onClick={() => { void deliver(failedMessage) }}
+                className="mt-1 inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-3 font-semibold underline underline-offset-4">Retry</button>
+            )}
+          </div>
+        )}
         <div ref={endRef} />
       </div>
 
       {/* Input */}
-      <div data-testid="rombot-input" className="shrink-0 pt-3 border-t border-cobalt/10 mt-2">
-        <p className="text-[11px] text-slate-500 mb-1.5">AI · ROMRx plan only</p>
+      <div data-testid="rombot-input" className="shrink-0 pt-3 pb-3 border-t border-cobalt/10 mt-2">
         <div className="flex gap-2">
           <textarea
+            aria-label="Message ROMBot"
             value={input} onChange={e => setInput(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send() } }}
-            placeholder="Ask about your ROMRx assessment, plan, or a move"
-            rows={1} className="flex-1 px-4 py-2.5 rounded-card border border-cobalt/10 bg-surface text-sm resize-none focus:outline-none focus:border-cobalt focus:bg-white transition-colors"
+            placeholder="Ask about your plan or a move"
+            rows={1} className="flex-1 px-4 py-2.5 rounded-card border border-cobalt/10 bg-surface text-base resize-none focus:outline-none focus:border-cobalt focus:bg-white transition-colors"
             style={{ minHeight: 44, maxHeight: 120 }}
           />
-          <button onClick={send} disabled={busy || !input.trim()} className="btn-primary px-4 flex items-center gap-1.5 shrink-0">
+          <button type="button" onClick={send} aria-label="Send message" disabled={busy || !input.trim()} className="btn-primary min-h-[44px] min-w-[44px] px-4 flex items-center gap-1.5 shrink-0">
             {busy ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
           </button>
         </div>

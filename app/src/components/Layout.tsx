@@ -156,9 +156,9 @@ export function Layout() {
         <Outlet />
       </main>
 
-      <footer className="border-t border-cobalt/10 py-4 px-4 text-center">
+      <footer className="app-footer border-t border-cobalt/10 py-4 px-4 text-center">
         <DoNotSellLink />
-        <div className="mt-2 text-xs text-slate-400">
+        <div className="mt-2 text-xs text-slate-600">
           <a href="https://romrx.io/legal#privacy" className="underline hover:text-slate-600">Privacy Policy</a>
         </div>
       </footer>

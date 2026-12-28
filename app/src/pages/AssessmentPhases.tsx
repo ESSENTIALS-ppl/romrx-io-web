@@ -56,7 +56,7 @@ if (phase === 'setup') {
           </div>
 
           {/* Intro video (Grant Oct 21 2026): /videos/intro.mp4, hidden if missing (components/StepVideo). */}
-          <StepVideo stepId="intro" title="ROM Self-Assessment intro" />
+          <StepVideo stepId="intro" title="ROM Self-Assessment intro" compact />
 
           <div className="card p-6 space-y-4">
             <p className="text-sm font-semibold text-cobalt-ink">Before you start:</p>
@@ -75,7 +75,7 @@ if (phase === 'setup') {
           <button onClick={() => { track('assessment_started'); p.setPhase('mood') }} className="btn-primary w-full flex items-center justify-center gap-2 text-base py-3">
             I'm ready - Start assessment <ChevronRight size={18} />
           </button>
-          <p className="text-center text-xs text-slate-500">You can skip any measurement you can't do and retest later.</p>
+          <p className="text-center text-sm text-slate-600">You can skip any measurement you can't do and retest later. Sport results that need a skipped joint will show as Unrated.</p>
         </div>
       </div>
     )
@@ -100,7 +100,7 @@ if (phase === 'setup') {
             <button type="button" onClick={r.onResume} data-resume-go className="btn-primary w-full flex items-center justify-center gap-2 text-base py-3">
               {RESUME_BUTTON} <ChevronRight size={18} />
             </button>
-            <button type="button" onClick={r.onStartOver} data-resume-start-over className="w-full text-sm text-slate-500 hover:text-cobalt py-2">
+            <button type="button" onClick={r.onStartOver} data-resume-start-over className="w-full min-h-[44px] text-sm text-slate-600 hover:text-cobalt py-2">
               {r.startOverArmed ? START_OVER_CONFIRM : START_OVER_BUTTON}
             </button>
           </div>
@@ -214,7 +214,7 @@ if (phase === 'setup') {
             </p>
             <div className="flex gap-3">
               <button type="button" onClick={p.leave.onStay} data-leave-stay className="btn-primary flex-1">{LEAVE_STAY}</button>
-              <button type="button" onClick={p.leave.onLeave} data-leave-leave className="flex-1 text-sm text-slate-600 border border-slate-300 rounded-card py-2">{LEAVE_LEAVE}</button>
+              <button type="button" onClick={p.leave.onLeave} data-leave-leave className="flex-1 min-h-[44px] text-sm text-slate-600 border border-slate-300 rounded-card py-2">{LEAVE_LEAVE}</button>
             </div>
           </div>
         </div>

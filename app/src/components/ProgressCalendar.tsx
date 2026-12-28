@@ -24,17 +24,17 @@ export function ProgressCalendar({ sessionDates }: { sessionDates: string[] }) {
         {copy.subtitle && <p className="text-xs text-slate-500">{copy.subtitle}</p>}
       </div>
       <div className="flex items-center justify-between">
-        <button type="button" aria-label={copy.prevMonth} className="p-1 rounded hover:bg-slate-100" onClick={() => setMonth(m => shiftMonth(m, -1))}><ChevronLeft size={16} /></button>
+        <button type="button" aria-label={copy.prevMonth} className="inline-flex h-11 w-11 items-center justify-center rounded-lg hover:bg-slate-100" onClick={() => setMonth(m => shiftMonth(m, -1))}><ChevronLeft size={16} /></button>
         <p className="text-xs font-semibold text-slate-600">{monthTitle(month)}</p>
-        <button type="button" aria-label={copy.nextMonth} className="p-1 rounded hover:bg-slate-100" onClick={() => setMonth(m => shiftMonth(m, 1))}><ChevronRight size={16} /></button>
+        <button type="button" aria-label={copy.nextMonth} className="inline-flex h-11 w-11 items-center justify-center rounded-lg hover:bg-slate-100" onClick={() => setMonth(m => shiftMonth(m, 1))}><ChevronRight size={16} /></button>
       </div>
       <div className="grid grid-cols-7 gap-1 text-center">
-        {initials.map((w, i) => <span key={i} className="text-[10px] font-semibold text-slate-400">{w}</span>)}
+        {initials.map((w, i) => <span key={i} className="text-xs font-semibold text-slate-600">{w}</span>)}
         {weeks.flat().map((c, i) => c ? (
           <span
             key={c.iso}
             data-done={c.done ? 'true' : 'false'}
-            className={cn('h-7 flex items-center justify-center rounded-full text-[11px]',
+            className={cn('h-7 flex items-center justify-center rounded-full text-xs',
               c.done ? 'bg-cobalt text-white font-semibold' : 'text-slate-600',
               c.today && !c.done && 'ring-1 ring-cobalt')}
           >
@@ -51,7 +51,7 @@ export function ProgressCalendar({ sessionDates }: { sessionDates: string[] }) {
               key={m.id}
               data-earned={got ? 'true' : 'false'}
               aria-disabled={got ? undefined : true}
-              className={cn('inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold border',
+              className={cn('inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold border',
                 got ? 'bg-cobalt-light text-cobalt-ink border-cobalt/30' : 'bg-slate-50 text-slate-500 border-dashed border-slate-300')}
             >
               {/* P1-10: shape, not only colour: a check when earned, an empty circle when not yet */}

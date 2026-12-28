@@ -179,6 +179,6 @@ describe('magic link never creates an account (no checkbox shown there)', () => 
     expect(fl).not.toContain('Link sent to')
     expect(fl).toContain('New here? Create an account .')
     expect(login).toMatch(/data-testid="magic-new-here">New here\? <Link to="\/signup"[^>]*>Create an account<\/Link>\.<\/p>/)
-    expect(login).toMatch(/\{!magicSent && \(\s*<p[^>]*>\s*New athlete\?/)
+    expect(login).toMatch(/\{!magicSent && \(\s*<p[^>]*>\s*New to ROMRx\?/)
   })
 })
