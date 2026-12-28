@@ -84,6 +84,30 @@
   .auth-page h1 + p {
     color: #D6DEEF;
   }
+  /* YBH-19: the login navy band follows the brand block instead of a fixed 180px stop,
+     so the title and "Sign in to ROMRx Base" stay on navy in every mode and viewport.
+     The band is painted with a spread shadow, clipped above and beside the block and
+     50px below it, so the card overlaps the band edge by about 18px. Signup keeps the fixed band. */
+  .auth-page-login {
+    background: #F8FAFC;
+    overflow-x: clip;
+  }
+  .auth-page-login .auth-brand {
+    position: relative;
+    isolation: isolate;
+  }
+  .auth-page-login .auth-brand::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #0A1020;
+    box-shadow: 0 0 0 100vmax #0A1020;
+    clip-path: inset(-100vh -100vmax -50px -100vmax);
+  }
+  .auth-page-login .auth-brand [data-testid="pack-assessment-signin-note"] {
+    color: #D6DEEF;
+  }
   .auth-page .card {
     padding: 28px;
     box-shadow: 0 16px 40px rgba(10, 16, 32, 0.12);

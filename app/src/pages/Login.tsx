@@ -113,9 +113,9 @@ export function Login() {
   }
 
   return (
-    <main className="auth-page min-h-screen bg-surface flex items-center justify-center px-4 py-10">
+    <main className="auth-page auth-page-login min-h-screen bg-surface flex items-center justify-center px-4 py-10">
       <div className="w-full max-w-sm">
-        <div className="text-center mb-8">
+        <div className="auth-brand text-center mb-8">
           <h1 className="font-display font-bold text-cobalt text-3xl">ROMRx</h1>
           <p className="text-slate-600 text-sm mt-1">Sign in to ROMRx Base</p>
           {fromPack && (
