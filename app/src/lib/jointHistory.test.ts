@@ -28,13 +28,13 @@ describe('FG-08 trends from my_joint_history', () => {
     expect(s.find(x => x.key === 'ankle_df')!.points.map(p => p.i)).toEqual([0, 2])
     expect(s.find(x => x.key === 'hip_abd')!.points.every(p => p.pct > 0)).toBe(true)
   })
-  it('hip flexion from before the cutover is dropped; at or after it counts at 120', () => {
+  it('hip flexion from before the cutover is dropped; at or after it counts at 70 (SLR)', () => {
     setHipFlexScoredAtMs(Date.parse('2026-11-05T00:00:00Z'))
     try {
       const s = buildJointTrends([
         row('a', '2026-11-01T00:00:00Z', 'hip_flex', 60, 60),
-        row('b', '2026-11-08T00:00:00Z', 'hip_flex', 60, 60),
-        row('c', '2026-11-09T00:00:00Z', 'hip_flex', 120, 120),
+        row('b', '2026-11-08T00:00:00Z', 'hip_flex', 35, 35),
+        row('c', '2026-11-09T00:00:00Z', 'hip_flex', 70, 70),
       ])
       const hip = s.find(x => x.key === 'hip_flex')!
       expect(hip.points.map(p => p.i)).toEqual([1, 2])

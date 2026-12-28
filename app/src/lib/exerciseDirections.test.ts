@@ -65,7 +65,7 @@ describe('preview overlay of the staged Base text (no DB writes)', () => {
   it('flag follows the build: unset = rows untouched; the draft build sets it; both read public.exercises', () => {
     const on = import.meta.env.VITE_DIRECTIONS_PREVIEW === 'staging-20261130-v5'
     expect(DIRECTIONS_PREVIEW).toBe(on)
-    expect(EXERCISES_TABLE).toBe(import.meta.env.VITE_EXERCISES_SOURCE === 'exercises_base' && !on ? 'exercises_base' : 'exercises')
+    expect(EXERCISES_TABLE).toBe(import.meta.env.VITE_EXERCISES_SOURCE !== 'exercises' && !on ? 'exercises_base' : 'exercises')
     if (on) expect(baseRows(rows, true).length).toBe(96)
     else expect(baseRows(rows, true)).toBe(rows)
   })

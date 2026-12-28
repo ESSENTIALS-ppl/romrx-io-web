@@ -57,7 +57,7 @@ describe('Steady targets (range reset Oct 21): hips, shoulder flexion, ankle, ne
     const { hip_er, hip_ir, hip_abd, shoulder_flex, ankle_df, cervical_rot, cervical_lat, shoulder_er, cervical_flex, cervical_ext, ...rest } = JOINT_SCORE_TARGETS
     void hip_er; void hip_ir; void hip_abd; void shoulder_flex; void ankle_df; void cervical_rot; void cervical_lat; void shoulder_er; void cervical_flex; void cervical_ext
     expect(rest).toEqual({
-      hip_flex: 120, lumbar_flex: 60, lumbar_ext: 25,
+      hip_flex: 70, lumbar_flex: 60, lumbar_ext: 25,
     })
   })
 

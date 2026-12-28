@@ -248,16 +248,16 @@ describe('FG-36: hip flexion is scored at 120, from the cutover (scoring_cutover
   const POST = '2026-11-05T12:00:00Z'
   const PRE = '2026-10-20T12:00:00Z'
   const CUT = Date.parse('2026-11-03T00:00:00Z')
-  const lowRaise = { ...full, hip_flex_l: 68, hip_flex_r: 68 }
-  const goodRaise = { ...full, hip_flex_l: 125, hip_flex_r: 125 }
+  const lowRaise = { ...full, hip_flex_l: 55, hip_flex_r: 55 }
+  const goodRaise = { ...full, hip_flex_l: 75, hip_flex_r: 75 }
 
-  it('no joint is unscored and the target is 120', () => {
+  it('no joint is unscored and the target is 70 (SLR)', () => {
     expect(isUnscoredJoint('hip_flex')).toBe(false)
     expect(isUnscoredJoint('hip_flex_l')).toBe(false)
-    expect(JOINT_SCORE_TARGETS.hip_flex).toBe(120)
+    expect(JOINT_SCORE_TARGETS.hip_flex).toBe(70)
   })
 
-  it('on an assessment at or after the cutover: 68 deg is Needs focus and hip flexion is in the /100; 125 deg is Steady', () => {
+  it('on an assessment at or after the cutover: 55 deg is Needs focus and hip flexion is in the /100; 75 deg is Steady', () => {
     setHipFlexScoredAtMs(CUT)
     try {
       const low = gateAssessment({ ...lowRaise, assessed_at: POST })
@@ -269,7 +269,7 @@ describe('FG-36: hip flexion is scored at 120, from the cutover (scoring_cutover
       expect(jointBandsForAssessment(good).get('hip_flex')).toBe(3)
       expect(overallBandForAssessment(good)).toBe(3)
       expect(radarSideRowsForAssessment(good).find(r => r.key === 'hip_flex')!.measured).toBe(true)
-      expect(sideBandsForJoint('hip_flex_l', { left: 125, right: 125 }, 3).left).toBe(3)
+      expect(sideBandsForJoint('hip_flex_l', { left: 75, right: 75 }, 3).left).toBe(3)
     } finally { setHipFlexScoredAtMs(null) }
   })
 
@@ -318,9 +318,9 @@ describe('FG-36: hip flexion is scored at 120, from the cutover (scoring_cutover
     expect(page).toMatch(/r\.key !== 'hip_flex' \|\| r\.measured/)
   })
 
-  it('live measure-screen chip works for hip flexion (target 120)', () => {
-    expect(getScore('68', { key: 'hip_flex_l', label: 'Left' })).toBe(1)
-    expect(getScore('130', { key: 'hip_flex_r', label: 'Right' })).toBe(3)
+  it('live measure-screen chip works for hip flexion (target 70 SLR)', () => {
+    expect(getScore('55', { key: 'hip_flex_l', label: 'Left' })).toBe(1)
+    expect(getScore('75', { key: 'hip_flex_r', label: 'Right' })).toBe(3)
   })
 })
 

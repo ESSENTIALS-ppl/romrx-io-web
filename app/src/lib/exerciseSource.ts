@@ -37,8 +37,9 @@ export const PREVIEW_ID = 'staging-20261130-v5'
 // Read import.meta.env.VITE_* directly so Vite inlines them; with the preview flag off the staged rows are dropped
 // from the bundle (checked on the build: no staged-only text in a flag-off bundle).
 export const DIRECTIONS_PREVIEW = import.meta.env.VITE_DIRECTIONS_PREVIEW === 'staging-20261130-v5'
+// Decision 5 (Jim approved, Dec 27 2026): default Base library to exercises_base (135 rows, 0 low-back, 0 rehabbing).
 export const EXERCISES_TABLE: 'exercises' | 'exercises_base' =
-  !DIRECTIONS_PREVIEW && import.meta.env.VITE_EXERCISES_SOURCE === 'exercises_base' ? 'exercises_base' : 'exercises'
+  !DIRECTIONS_PREVIEW && import.meta.env.VITE_EXERCISES_SOURCE !== 'exercises' ? 'exercises_base' : 'exercises'
 
 const STAGED: ReadonlyMap<string, StagedRow> = new Map(
   import.meta.env.VITE_DIRECTIONS_PREVIEW === 'staging-20261130-v5' || import.meta.env.MODE === 'test'

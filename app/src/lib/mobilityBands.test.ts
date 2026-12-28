@@ -141,7 +141,7 @@ describe('fixture 01 regression (cloned from real Sep 8 app result)', () => {
     // hip_abd 38/40 → 2, hip_ir 36/26 → 3, ankle_df 10.8/6 → 3, shoulder_flex 162/140 → 3; neck side bend 40/38 → 3 (was 40/45 → 1); shoulder ER 76/85 → 1 (standing goal-post target 85, Oct 6 8:19 PM; was 76/40 → 3)
     // T1 option A (Oct 21): hip_abd 38 + 5 >= 40 → 3; shoulder ER 76 + 5 = 81 >= 76.5 → 2 (was 1).
     ['ankle_df', 3], ['cervical_ext', 3], ['cervical_flex', 3], ['cervical_lat', 3], ['hip_abd', 3],
-    ['hip_er', 3], ['hip_flex', 2], ['hip_ir', 3], ['lumbar_ext', 3], ['lumbar_flex', 3],
+    ['hip_er', 3], ['hip_flex', 3], ['hip_ir', 3], ['lumbar_ext', 3], ['lumbar_flex', 3],
     ['shoulder_er', 2], ['shoulder_flex', 3],
   ].map(([joint_key, score]) => ({ joint_key: joint_key as string, score: score as number }))
 
@@ -258,7 +258,7 @@ const AUDIT_FIXTURES: Array<{ name: string; a: Record<string, number | null>; sc
     name: '02 LOW', score: 89, band: 1, text: '89/100 \u00B7 Needs focus',
     worst: ['lumbar_ext', 'shoulder_er_l', 'lumbar_flex', 'shoulder_er_r', 'cervical_lat_l'],
     pct: {
-      hip_er: 100, hip_ir: 91, hip_abd: 100, hip_flex: 79, shoulder_er: 72, shoulder_flex: 100,
+      hip_er: 100, hip_ir: 91, hip_abd: 100, hip_flex: 100, shoulder_er: 72, shoulder_flex: 100,
       ankle_df: 100, lumbar_flex: 75, lumbar_ext: 64, cervical_lat: 86, cervical_flex: 100, cervical_ext: 100,
     },
     a: {

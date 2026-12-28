@@ -80,7 +80,7 @@ describe('P1-11 what changed', () => {
       return {
         id, user_id: 'u1', assessed_at, created_at,
         hip_er_l: v(23), hip_er_r: v(23), hip_ir_l: v(24), hip_ir_r: v(24), hip_abd_l: v(40), hip_abd_r: v(40),
-        hip_flex_l: v(120), hip_flex_r: v(120), shoulder_er_l: v(85), shoulder_er_r: v(85),
+        hip_flex_l: v(70), hip_flex_r: v(70), shoulder_er_l: v(85), shoulder_er_r: v(85),
         shoulder_flex_l: v(141), shoulder_flex_r: v(141), ankle_df_l: v(6.1), ankle_df_r: v(6.1),
         lumbar_flex: null, lumbar_ext: null, cervical_rot_l: null, cervical_rot_r: null,
         cervical_lat_l: v(37), cervical_lat_r: v(37), cervical_flex: v(39), cervical_ext: v(48),
@@ -89,7 +89,7 @@ describe('P1-11 what changed', () => {
       }
     }
     function ebfe(id: string, at: string, ankle: number) {
-      return { ...mk(id, at, '2026-11-24T21:12:24.540Z', 1), hip_flex_l: 60, hip_flex_r: 60, shoulder_er_l: 70, shoulder_er_r: 70, ankle_df_l: ankle, ankle_df_r: ankle }
+      return { ...mk(id, at, '2026-11-24T21:12:24.540Z', 1), hip_flex_l: 35, hip_flex_r: 35, shoulder_er_l: 70, shoulder_er_r: 70, ankle_df_l: ankle, ankle_df_r: ankle }
     }
     const e10 = ebfe('b0d68db1', '2026-11-10T15:00:00Z', 3.8)
     const e17 = ebfe('a9b06108', '2026-11-17T15:00:00Z', 6.1)
