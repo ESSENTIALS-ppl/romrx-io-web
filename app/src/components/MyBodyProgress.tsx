@@ -45,7 +45,7 @@ export function JointTrend({ label, points, n }: { label: string; points: TrendP
   )
 }
 
-const pctText = (v: number | null) => (v == null ? '-' : `${v}%`)
+const pctText = (v: number | null) => (v == null ? 'Not measured' : `${v}%`)
 
 /** Signed change, the same way the My Body "vs <date>" chip writes its number: "+4", "-3", "0". */
 export function signedChange(delta: number): string {

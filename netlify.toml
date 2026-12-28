@@ -31,6 +31,25 @@
   to = "/app/dist/favicon.ico"
   status = 200
 
+# Vite prefixes public icons with /app/. Serve the built PNGs before the /app/* SPA fallback.
+[[redirects]]
+  from = "/app/apple-touch-icon.png"
+  to = "/app/dist/apple-touch-icon.png"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/app/icon-192.png"
+  to = "/app/dist/icon-192.png"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/app/icon-512.png"
+  to = "/app/dist/icon-512.png"
+  status = 200
+  force = true
+
 # P1-26 service worker: /app/sw.js must serve the built worker (app/dist/sw.js), not the SPA shell. Must stay BEFORE
 # the /app/* SPA rule below. A 200 rewrite keeps the URL /app/sw.js, so the worker can control scope /app/.
 [[redirects]]
@@ -93,6 +112,11 @@
     Cache-Control = "no-cache, max-age=0, must-revalidate"
     Content-Type = "application/javascript; charset=utf-8"
     Service-Worker-Allowed = "/app/"
+
+[[headers]]
+  for = "/app/apple-touch-icon.png"
+  [headers.values]
+    Content-Type = "image/png"
 
 [[headers]]
   for = "/app/assets/*"

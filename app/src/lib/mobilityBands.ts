@@ -735,7 +735,8 @@ export function jointDisplayRowsForAssessment(
   const bands = jointBandsForAssessment(assessment, jointScores)
   return BASE_DISPLAY_JOINTS.map(j => {
     const m = measuredFor(rec, j)
-    const band = bands.get(j.key) ?? null
+    // A skipped joint has no band, even if an old persisted score row remains.
+    const band = m.left == null && m.right == null && m.midline == null ? null : (bands.get(j.key) ?? null)
     return {
       key: j.key, label: j.label, short: j.short, unit: jointUnit(j.key),
       left: m.left, right: m.right, midline: m.midline,

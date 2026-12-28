@@ -10,6 +10,7 @@ import { Spinner } from '../components/Spinner'
 import { BaseRadar, type EarlierShape } from '../components/BaseRadar'
 import { SurveyCardB } from '../components/SurveyCardB'
 import { cn } from '../lib/cn'
+import { compareSides, formatMeasured, NOT_MEASURED } from '../lib/asymmetry'
 import { MoodAverageCard, MoodScoreDivider, HalfDial } from '../components/MoodAverageCard'
 import {
   bandChip,
@@ -62,12 +63,52 @@ function formatJoint(key: string): string {
 
 function JointBar({ row }: { row: JointDisplayRow }) {
   const { label, left, right, midline, band: jointBand, unit } = row
-  const pct = row.pct ?? 0
-  const asym = left != null && right != null ? Math.abs(left - right) : 0
+  const pct = row.pct
+  const comparison = compareSides(row.key, left, right)
+  const asym = comparison?.gap ?? 0
 
   // Single source of truth: band from joint_scores / compute_joint_scores formula.
   // Name, bar, % and chip colours all derive from this band (no separate threshold).
   const tone = jointBand != null ? BAND_TONE[jointBand] : null
+  const unmeasured = left == null && right == null && midline == null
+
+  if (unmeasured) {
+    return (
+      <div className="flex items-center justify-between gap-3 py-2" data-joint={row.key} data-pct="" data-band="">
+        <p className="text-xs font-medium text-slate-500">{label}</p>
+        <span className="text-xs text-slate-500">{NOT_MEASURED}</span>
+      </div>
+    )
+  }
+
+  if (midline == null && (left == null || right == null)) {
+    return (
+      <div className="py-2" data-joint={row.key} data-pct={pct ?? ''} data-band={jointBand ?? ''}>
+        <div className="flex items-center justify-between gap-3">
+          <p className={cn('text-xs font-medium', tone ? tone.label : 'text-slate-500')}>{label}</p>
+          {jointBand != null && tone && (
+            <span className={cn('text-[10px] font-bold px-1.5 py-0.5 rounded-full border whitespace-nowrap', tone.chip)}>
+              {bandChip(jointBand)}
+            </span>
+          )}
+        </div>
+        <div className="mt-1.5 flex items-center gap-3">
+          <div className="min-w-0 h-2 flex-1 bg-gray-100 rounded-full overflow-hidden">
+            <div
+              className={cn('h-full rounded-full transition-all duration-500', tone ? tone.bar : 'bg-slate-300')}
+              style={{ width: String(pct ?? 0) + '%' }}
+            />
+          </div>
+          <span className={cn('w-8 text-right text-xs font-bold', tone ? tone.color : 'text-slate-500')}>
+            {pct != null ? String(pct) + '%' : '-'}
+          </span>
+        </div>
+        <p className="mt-1 text-xs text-slate-500">
+          L {formatMeasured(left, unit)} / R {formatMeasured(right, unit)}
+        </p>
+      </div>
+    )
+  }
 
   // Layout: phones (< sm) use a 2-row grid so the row never needs more width than the card:
   // [label ......... chip] then [bar | value | %], with fixed value/% columns so every bar
@@ -75,13 +116,13 @@ function JointBar({ row }: { row: JointDisplayRow }) {
   return (
     <div
       className="grid grid-cols-[minmax(0,1fr)_4.5rem_2.5rem] items-center gap-x-3 gap-y-1.5 py-2 sm:flex sm:gap-3"
-      data-joint={row.key} data-pct={pct} data-band={jointBand ?? ''}
+      data-joint={row.key} data-pct={pct ?? ''} data-band={jointBand ?? ''}
     >
       <div className="col-start-1 row-start-1 min-w-0 sm:w-32 sm:shrink-0">
         <p className={cn('text-xs font-medium', tone ? tone.label : 'text-slate-500')}>{label}</p>
-        {asym > 10 && (
+        {comparison?.significant && (
           <p className="text-xs text-yellow-600 flex items-center gap-0.5 mt-0.5">
-            <AlertTriangle size={9} /> {formatMeasure(asym)}{unit} gap
+            <AlertTriangle size={9} /> {formatMeasure(asym)}{unit === 'cm' ? ' cm' : unit} gap ({comparison.pct}%)
           </p>
         )}
       </div>
@@ -94,11 +135,11 @@ function JointBar({ row }: { row: JointDisplayRow }) {
       <div className="col-start-2 row-start-2 text-right whitespace-nowrap text-xs text-slate-500 sm:w-20 sm:shrink-0">
         {midline != null
           ? `${formatMeasure(midline)}${unit}`
-          : `${formatMeasure(left ?? 0)}${unit} / ${formatMeasure(right ?? 0)}${unit}`}
+          : `${formatMeasure(left)}${unit} / ${formatMeasure(right)}${unit}`}
       </div>
       <div className="col-start-3 row-start-2 justify-self-end w-8 text-right sm:shrink-0">
         <span className={cn('text-xs font-bold', tone ? tone.color : 'text-slate-500')}>
-          {pct}%
+          {pct != null ? String(pct) + '%' : '-'}
         </span>
       </div>
       <div className="col-start-2 col-end-4 row-start-1 justify-self-end flex justify-end sm:w-20 sm:shrink-0">
@@ -221,6 +262,9 @@ export function MyBody() {
               <HalfDial value={prs} gradient="body" testid="body-score-dial" label={`Body score ${prs} out of 100`} />
               <p className="text-xl font-bold leading-tight text-slate-900 -mt-1" data-testid="body-score-band">{formatScoreBand(prs, overallBand)}</p>
             </>
+          )}
+          {(prs == null || overallBand == null) && (
+            <p className="py-6 text-sm text-slate-500" data-testid="body-score-not-measured">{NOT_MEASURED}</p>
           )}
         </div>
         <div className="mt-1">

@@ -85,8 +85,11 @@ describe('scoring with no lumbar (null, never 0)', () => {
 
 describe('My Body wiring', () => {
   const page = readFileSync(join(SRC, 'pages', 'MyBody.tsx'), 'utf8')
-  it('bar never prints a fake 0 for null pct when flag OFF it renders exactly as before (pct ?? 0)', () => {
-    expect(page).toMatch(/const pct = row\.pct \?\? 0/)
+  it('bar never prints a fake 0 for null pct or a skipped joint', () => {
+    expect(page).toMatch(/const pct = row\.pct\n/)
+    expect(page).not.toMatch(/const pct = row\.pct \?\? 0/)
+    expect(page).not.toMatch(/formatMeasure\((left|right) \?\? 0\)/)
+    expect(page).toContain('{NOT_MEASURED}')
   })
   it('lumbar rows replaced by "Low back: not measured" for ALL users; lumbar radar axes dropped (Grant Oct 21 2026 7:10 PM)', async () => {
     expect(page).toMatch(/const hideLumbar = lumbarOff\n/)

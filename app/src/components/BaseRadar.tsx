@@ -26,7 +26,7 @@ const R = 112
 
 type RadiusFn = (pct: number | null | undefined) => number
 function fmt(p: number | null): string {
-  return p == null ? '-' : `${p}%`
+  return p == null ? 'Not measured' : `${p}%`
 }
 
 /** FG-07: up to 3 earlier assessments, drawn as thin worse-side outlines. Legend text is dates only. */
@@ -45,8 +45,9 @@ export function BaseRadar({ rows, radius = radarRadius, earlier = [], latestLabe
     const r = R * radius(pct)
     return [CX + r * Math.cos(a), CY + r * Math.sin(a)]
   }
-  const polygon = (values: number[]): string =>
-    values.map((v, i) => point(i, values.length, v).map(x => x.toFixed(1)).join(',')).join(' ')
+  // Unmeasured joints are left out of the outline instead of being drawn at the centre as 0.
+  const polygon = (side: 'left' | 'right'): string =>
+    rows.flatMap((r, i) => r.measured ? [point(i, rows.length, r[side]).map(x => x.toFixed(1)).join(',')] : []).join(' ')
   const n = rows.length
   if (n < 3) return null
   const ringR = R * radius(BUILDING_RING_PCT)
@@ -97,12 +98,12 @@ export function BaseRadar({ rows, radius = radarRadius, earlier = [], latestLabe
 
         {/* Right (dashed teal) then Left (solid slate) on top */}
         <polygon
-          points={polygon(rows.map(r => r.right))}
+          points={polygon('right')}
           fill="none" stroke={RADAR_RIGHT_COLOR} strokeWidth={2} strokeDasharray={RIGHT_DASH} strokeLinejoin="round"
           data-series="right"
         />
         <polygon
-          points={polygon(rows.map(r => r.left))}
+          points={polygon('left')}
           fill="none" stroke={RADAR_LEFT_COLOR} strokeWidth={2} strokeLinejoin="round"
           data-series="left"
         />

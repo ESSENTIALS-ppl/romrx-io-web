@@ -9,7 +9,11 @@ export const SCREEN_VIDEO_IDS = ['intro', 'outro'] as const
 export type VideoStepId = typeof VIDEO_STEP_IDS[number]
 export const VIDEO_BASE = '/videos'
 
+/** Videos awaiting a reshoot. Do not request their missing files; the written instructions remain the guide. */
+export const PENDING_VIDEO_STEP_IDS: readonly string[] = ['hip_flex', 'shoulder_er']
+
 export function stepVideo(stepId: string): { src: string; poster: string } | null {
   if (!(VIDEO_STEP_IDS as readonly string[]).includes(stepId)) return null
+  if (PENDING_VIDEO_STEP_IDS.includes(stepId)) return null
   return { src: `${VIDEO_BASE}/${stepId}.mp4`, poster: `${VIDEO_BASE}/${stepId}.jpg` }
 }

@@ -25,13 +25,13 @@ describe('step video slots', () => {
     expect(stepVideo('lumbar')).toBeNull()
   })
   it('hidden until the poster loads, then a 1:1 square video with controls, no autoplay, preload none', () => {
-    mount('shoulder_er')
+    mount('shoulder_flex')
     expect(host.querySelector('video')).toBeNull()
     expect(host.querySelector('[data-step-video]')!.className).toBe('hidden')
     act(() => { host.querySelector('[data-step-video-probe]')!.dispatchEvent(new Event('load')) })
     const v = host.querySelector('video')!
-    expect(v.getAttribute('src')).toBe('/videos/shoulder_er.mp4')
-    expect(v.getAttribute('poster')).toBe('/videos/shoulder_er.jpg')
+    expect(v.getAttribute('src')).toBe('/videos/shoulder_flex.mp4')
+    expect(v.getAttribute('poster')).toBe('/videos/shoulder_flex.jpg')
     expect(v.hasAttribute('controls')).toBe(true)
     expect(v.hasAttribute('autoplay')).toBe(false)
     expect(v.getAttribute('preload')).toBe('none')
@@ -59,7 +59,12 @@ describe('step video slots', () => {
     expect(host.querySelector('video')).not.toBeNull()
     act(() => { root.render(createElement(StepVideo, { key: 'hip_flex', stepId: 'hip_flex', title: 'T' })) })
     expect(host.querySelector('video')).toBeNull()
-    expect(host.querySelector('[data-step-video]')!.className).toBe('hidden')
+    expect(host.innerHTML).toBe('')
+  })
+  it.each(['hip_flex', 'shoulder_er'])('%s awaiting a reshoot requests no missing poster or video', id => {
+    expect(stepVideo(id)).toBeNull()
+    mount(id)
+    expect(host.innerHTML).toBe('')
   })
   it('a step with no slot renders nothing', () => {
     mount('lumbar')

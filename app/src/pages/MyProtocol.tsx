@@ -48,6 +48,7 @@ import {
   type BandScore,
 } from '../lib/mobilityBands'
 import { skipQuick } from '../lib/assessmentReads'
+import { compareSides, formatMeasured, measuredValue, NOT_MEASURED } from '../lib/asymmetry'
 import {
   AlertTriangle, ChevronDown, ChevronUp, CheckCircle2, Circle,
   ClipboardList, Dumbbell, Flame, PersonStanding,
@@ -216,9 +217,9 @@ interface ScoredJoint {
 function scoreJoints(assessment: Assessment, bands: Map<string, BandScore>): ScoredJoint[] {
   const rec = assessment as unknown as Record<string, number | null>
   return JOINTS.map(def => {
-    const left   = def.leftKey   ? (rec[def.leftKey]   ?? null) : null
-    const right  = def.rightKey  ? (rec[def.rightKey]  ?? null) : null
-    const single = def.singleKey ? (rec[def.singleKey] ?? null) : null
+    const left   = def.leftKey   ? measuredValue(rec[def.leftKey])   : null
+    const right  = def.rightKey  ? measuredValue(rec[def.rightKey])  : null
+    const single = def.singleKey ? measuredValue(rec[def.singleKey]) : null
 
     let asymmetry = 0
     let severity  = 0
@@ -236,7 +237,7 @@ function scoreJoints(assessment: Assessment, bands: Map<string, BandScore>): Sco
       severity = target != null ? Math.max(0, target - single) : 0
       gap = `${formatMeasure(single)}${unit} (target ${target ?? '-'}${unit})`
     }
-    const band = bands.get(def.key) ?? null
+    const band = left == null && right == null && single == null ? null : (bands.get(def.key) ?? null)
     return { def, left, right, single, asymmetry, severity, band, gap }
   })
 }
@@ -964,7 +965,9 @@ function IssueCard({ ranked, rxLibrary, rank }: {
   const rankColor = rankBadgeClass(band)
 
   const isBilateral = left !== null && right !== null
-  const hasAsymmetry = isBilateral && asymmetry > 0
+  const comparison = compareSides(def.key, left, right)
+  const hasAsymmetry = isBilateral && comparison?.significant === true
+  const showSides = isBilateral || Boolean((def.leftKey || def.rightKey) && (left !== null || right !== null))
   // Unit as measured/stored (Ankle DF = knee-to-wall cm, everything else degrees).
   const unit = jointUnit(def.key)
   // Each side coloured by Base band (side / JOINT_SCORE_TARGETS); the worse side = card band.
@@ -999,14 +1002,14 @@ function IssueCard({ ranked, rxLibrary, rank }: {
         </div>
 
         <div className="px-5 pb-4 flex flex-wrap gap-3">
-          {isBilateral ? (
+          {showSides ? (
             <>
               <div className="bg-slate-50 rounded-xl px-3 py-1.5 text-center">
                 <p className="text-[10px] font-medium uppercase tracking-wide inline-flex items-center gap-1" style={{ color: RADAR_LEFT_COLOR }}>
                   <SideSwatch side="left" />Left
                 </p>
                 <p className={cn('text-sm font-bold', valueToneClass(sideBands.left))} data-band={sideBands.left ?? ''}>
-                  {formatMeasure(left)}{unit}
+                  {formatMeasured(left, unit)}
                 </p>
               </div>
               <div className="bg-slate-50 rounded-xl px-3 py-1.5 text-center">
@@ -1014,13 +1017,13 @@ function IssueCard({ ranked, rxLibrary, rank }: {
                   <SideSwatch side="right" />Right
                 </p>
                 <p className={cn('text-sm font-bold', valueToneClass(sideBands.right))} data-band={sideBands.right ?? ''}>
-                  {formatMeasure(right)}{unit}
+                  {formatMeasured(right, unit)}
                 </p>
               </div>
               {hasAsymmetry && (
                 <div className="bg-slate-50 rounded-xl px-3 py-1.5 text-center">
                   <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wide">Asymmetry</p>
-                  <p className="text-sm font-bold text-slate-700">{formatMeasure(asymmetry)}{unit} gap</p>
+                  <p className="text-sm font-bold text-slate-700">{formatMeasured(asymmetry, unit)} gap ({comparison?.pct}%)</p>
                 </div>
               )}
             </>
@@ -1039,7 +1042,11 @@ function IssueCard({ ranked, rxLibrary, rank }: {
                 </div>
               )}
             </>
-          ) : null}
+          ) : (
+            <div className="bg-slate-50 rounded-xl px-3 py-1.5">
+              <p className="text-sm font-medium text-slate-500">{NOT_MEASURED}</p>
+            </div>
+          )}
           {targetValue != null && (
             <div className="bg-slate-50 rounded-xl px-3 py-1.5">
               {/* "Steady" is a band name: Steady cobalt (BAND_TONE[3]), never black/grey. */}

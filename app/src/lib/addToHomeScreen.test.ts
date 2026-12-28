@@ -18,6 +18,23 @@ describe('P1-13 Add to Home Screen', () => {
     expect(m.display).toBe('standalone')
     expect(m.icons.map((i: { sizes: string }) => i.sizes)).toEqual(['192x192', '512x512'])
   })
+  it('Netlify serves the /app/ Home Screen icons as PNG before the SPA fallback', () => {
+    const repo = join(process.cwd(), '..')
+    const toml = readFileSync(join(repo, 'netlify.toml'), 'utf8')
+    const fallback = toml.indexOf('from = "/app/*"')
+    expect(fallback).toBeGreaterThan(0)
+    for (const [name, size] of [['apple-touch-icon.png', 180], ['icon-192.png', 192], ['icon-512.png', 512]] as const) {
+      const rule = '[[redirects]]\n  from = "/app/' + name + '"\n  to = "/app/dist/' + name + '"\n  status = 200\n  force = true'
+      const at = toml.indexOf(rule)
+      expect(at, name).toBeGreaterThanOrEqual(0)
+      expect(at, name).toBeLessThan(fallback)
+      const png = readFileSync(join(repo, 'app', 'public', name))
+      expect(png.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a')
+      expect(png.readUInt32BE(16)).toBe(size)
+      expect(png.readUInt32BE(20)).toBe(size)
+    }
+  })
+
   it('platform and standalone detection', () => {
     expect(a2hsPlatform('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Safari/604.1')).toBe('ios')
     expect(a2hsPlatform('Mozilla/5.0 (iPhone) CriOS/120')).toBe('other')

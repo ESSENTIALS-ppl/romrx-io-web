@@ -80,8 +80,8 @@ export function DialMoodInput({ value, onChange }: MoodInputProps) {
         </svg>
         {/* Readout sits below the dial, outside the needle's sweep, so it is never overlapped. */}
         {shown && (
-          <button type="button" className="text-2xl font-extrabold underline decoration-dotted" data-testid="mood-word"
-            aria-haspopup="dialog" aria-label={`Feeling word: ${shown.word}. Tap to change.`} onClick={() => setPicker(true)}>{shown.word}</button>
+          <button type="button" className="inline-block min-h-11 px-2 pt-1 pb-2 text-2xl font-extrabold leading-normal" data-testid="mood-word"
+            aria-haspopup="dialog" aria-label={`Feeling word: ${shown.word}. Tap to change.`} onClick={() => setPicker(true)}><span className="inline-block border-b-2 border-dotted border-current leading-[1.15] pb-[2px]">{shown.word}</span></button>
         )}
         <p className="text-xs text-slate-500" data-testid="mood-energy-caption">{C.energy.label}: {eText}</p>
       </div>

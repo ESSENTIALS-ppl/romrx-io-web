@@ -47,7 +47,7 @@ describe('FG-08 StartedVsNowTable', () => {
     expect(ths[0].textContent).toBe(`Where you started${assessmentDate(data.started.date)}`)
     expect(ths[1].textContent).toBe(`Where you are now${assessmentDate(data.now.date)}`)
     const rows = [...d.querySelectorAll('tbody tr')].map(r => [...r.children].map(c => c.textContent))
-    expect(rows).toEqual([['Body score', '+13'], ['Hip ER', '50%', '95%'], ['Hip Flexion', '-', '92%']])
+    expect(rows).toEqual([['Body score', '+13'], ['Hip ER', '50%', '95%'], ['Hip Flexion', 'Not measured', '92%']])
     const change = d.querySelector('[data-compare-total-change]')!
     expect(change.getAttribute('colspan')).toBe('2')
     expect(d.querySelector('[data-compare-total]')!.textContent).not.toMatch(/\/100/)

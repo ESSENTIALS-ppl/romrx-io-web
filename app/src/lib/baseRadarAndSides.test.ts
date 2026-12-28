@@ -310,18 +310,20 @@ describe('radar hover: dots win over spoke hit areas (Reid Field 2026-09-24)', (
 describe('2026-09-29 cosmetics: asymmetry rounding, Ankle DF unit, band label colours, L/R indicators', () => {
   it('ResultsPreview asymmetry flags: gap rounded to 1 decimal and unit from jointUnit (Ankle DF cm)', () => {
     const s = read(join(SRC, 'pages', 'ResultsPreview.tsx'))
-    expect(s).toMatch(/Math\.round\(Math\.abs\(Number\(l\) - Number\(r\)\) \* 10\) \/ 10/)
+    const helper = read(join(SRC, 'lib', 'asymmetry.ts'))
+    expect(helper).toMatch(/Math\.round\(Math\.abs\(Number\(left\) - Number\(right\)\) \* 10\) \/ 10/)
+    expect(s).toMatch(/compareSides\(j\.key, assessment\[j\.l!\], assessment\[j\.r!\]\)/)
     expect(s).toMatch(/unit: jointUnit\(j\.key\)/)
-    expect(s).toMatch(/\{formatMeasure\(a\.gap\)\}\{a\.unit\} gap/)
-    expect(s).toMatch(/L \{formatMeasure\(a\.left\)\}\{a\.unit\} \/ R \{formatMeasure\(a\.right\)\}\{a\.unit\}/)
+    expect(s).toMatch(/\{formatMeasured\(a\.gap, a\.unit\)\} gap \(\{a\.pct\}%\)/)
+    expect(s).toMatch(/L \{formatMeasured\(a\.left, a\.unit\)\} \/ R \{formatMeasured\(a\.right, a\.unit\)\}/)
     // No hard-coded degree sign on the flags any more (Ankle DF is cm).
     expect(s).not.toMatch(/\{a\.gap\}°|\{a\.left\}°|\{a\.right\}°/)
   })
 
   it('every gap renderer rounds through formatMeasure (My Body, My Protocol, ResultsPreview)', () => {
-    expect(read(join(SRC, 'pages', 'MyBody.tsx'))).toMatch(/\{formatMeasure\(asym\)\}\{unit\} gap/)
-    expect(read(join(SRC, 'pages', 'MyProtocol.tsx'))).toMatch(/\{formatMeasure\(asymmetry\)\}\{unit\} gap/)
-    expect(read(join(SRC, 'pages', 'ResultsPreview.tsx'))).toMatch(/\{formatMeasure\(a\.gap\)\}\{a\.unit\} gap/)
+    expect(read(join(SRC, 'pages', 'MyBody.tsx'))).toContain("{formatMeasure(asym)}{unit === 'cm' ? ' cm' : unit} gap ({comparison.pct}%)")
+    expect(read(join(SRC, 'pages', 'MyProtocol.tsx'))).toMatch(/\{formatMeasured\(asymmetry, unit\)\} gap/)
+    expect(read(join(SRC, 'pages', 'ResultsPreview.tsx'))).toMatch(/\{formatMeasured\(a\.gap, a\.unit\)\} gap/)
   })
 
   it('"Steady target" labels use the Steady cobalt, not black/grey (My Protocol card + radar legend)', () => {

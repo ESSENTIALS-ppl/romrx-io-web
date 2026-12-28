@@ -13,12 +13,12 @@ import {
   overallBandForAssessment,
   ASSESSMENT_JOINTS,
   isUnscoredJoint,
-  formatMeasure,
   jointUnit,
   BAND_DESC,
   BAND_TONE,
   type BandScore,
 } from '../lib/mobilityBands'
+import { compareSides, formatMeasured, NOT_MEASURED } from '../lib/asymmetry'
 import { track } from '../lib/track'
 import { loadHipScoredIds, useHipFlexCutover } from '../lib/hipFlexCutover'
 import { gateAssessment } from '../lib/hipFlexGate'
@@ -61,24 +61,22 @@ function getBandTier(band: BandScore): { label: string; color: string; bg: strin
   return { label: bandFull(band), color: tone.color, bg: tone.bg, ring: tone.ring, desc: BAND_DESC[band] }
 }
 
-type AsymmetryFlag = { joint: string; gap: number; left: number; right: number; unit: '°' | 'cm' }
+type AsymmetryFlag = { joint: string; gap: number; pct: number; left: number; right: number; unit: '°' | 'cm' }
 
 function getTopAsymmetries(assessment: Record<string, number | null>): AsymmetryFlag[] {
   // Bilateral joints with a label (same set the asymmetry flags always covered).
-  // Gap rounded to 1 decimal like My Body / My Protocol (19 - 17.9 = 1.1, not 1.1000000000000014);
-  // unit as measured (Ankle DF = knee-to-wall cm, everything else degrees).
+  // Unit as measured (Ankle DF = knee-to-wall cm, everything else degrees).
+  // Skipped sides and differences within measurement noise are never flagged.
   return ASSESSMENT_JOINTS
     .filter(j => j.l && j.r && JOINT_LABELS[j.key] && !isUnscoredJoint(j.key))
     .map(j => {
-      const l = assessment[j.l!], r = assessment[j.r!]
-      if (l == null || r == null) return null
-      const gap = Math.round(Math.abs(Number(l) - Number(r)) * 10) / 10
-      return { joint: JOINT_LABELS[j.key], gap, left: Number(l), right: Number(r), unit: jointUnit(j.key) }
+      const c = compareSides(j.key, assessment[j.l!], assessment[j.r!])
+      if (!c || !c.significant) return null
+      return { joint: JOINT_LABELS[j.key], gap: c.gap, pct: c.pct, left: c.left, right: c.right, unit: jointUnit(j.key) }
     })
     .filter((x): x is AsymmetryFlag => x !== null)
-    // Reid field #3: a 0 gap is not an asymmetry, never list it.
-    .filter(x => x.gap > 0)
-    .sort((a, b) => b.gap - a.gap)
+    // Relative difference keeps centimeters and degrees comparable.
+    .sort((a, b) => (b.pct - a.pct) || (b.gap - a.gap))
     .slice(0, 3)
 }
 
@@ -228,8 +226,14 @@ export function ResultsPreview() {
           <p className="text-xs font-bold text-cobalt-light uppercase tracking-widest mb-4">Mobility band</p>
           <div className={cn('inline-flex items-center justify-center w-32 h-32 rounded-full border-4 mb-4', tier.bg, tier.ring)}>
             <div>
-              <span className={cn('font-display font-bold text-5xl leading-none block', tier.color)}>{prs}</span>
-              <span className={cn('text-xs font-bold uppercase tracking-wide', tier.color)}>/ 100</span>
+              {prs != null ? (
+                <>
+                  <span className={cn('font-display font-bold text-5xl leading-none block', tier.color)}>{prs}</span>
+                  <span className={cn('text-xs font-bold uppercase tracking-wide', tier.color)}>/ 100</span>
+                </>
+              ) : (
+                <span className={cn('font-display font-bold text-base leading-tight block px-2', tier.color)}>{NOT_MEASURED}</span>
+              )}
             </div>
           </div>
           <div className={cn('inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold mb-3', tier.bg, tier.color)}>
@@ -247,12 +251,12 @@ export function ResultsPreview() {
               <p className="text-sm font-bold text-yellow-400">Top Asymmetry Flags</p>
             </div>
             {asymmetries.map((a, i) => (
-              <div key={i} className="flex items-center justify-between">
+              <div key={i} className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                 <span className="text-sm text-white/80">{a.joint}</span>
-                <div className="flex items-center gap-2">
-                  <span className="text-xs text-white/50">L {formatMeasure(a.left)}{a.unit} / R {formatMeasure(a.right)}{a.unit}</span>
-                  <span className={cn('text-xs font-bold px-2 py-0.5 rounded-full', a.gap >= 15 ? 'bg-red-500/20 text-red-400' : 'bg-yellow-500/20 text-yellow-400')}>
-                    {formatMeasure(a.gap)}{a.unit} gap
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs text-white/50">L {formatMeasured(a.left, a.unit)} / R {formatMeasured(a.right, a.unit)}</span>
+                  <span className={cn('text-xs font-bold px-2 py-0.5 rounded-full', (a.unit === 'cm' ? a.pct >= 30 : a.gap >= 15) ? 'bg-red-500/20 text-red-400' : 'bg-yellow-500/20 text-yellow-400')}>
+                    {formatMeasured(a.gap, a.unit)} gap ({a.pct}%)
                   </span>
                 </div>
               </div>
