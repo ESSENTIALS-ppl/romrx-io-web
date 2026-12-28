@@ -68,8 +68,8 @@ export const SURVEY_B_COPY = {
     noHealth: "Please don't include health details.",
     byCycle: {
       2: {
-        q1: { id: 'q1', prompt: 'How easy was this check-in to film?', options: ['Easy', 'Okay', 'Hard'] },
-        q2: { id: 'q2', prompt: 'Which part felt least clear?', options: ['Camera setup', 'Instructions', 'My results', 'Nothing'] },
+        q1: { id: 'q1', prompt: 'How easy was this check-in to complete?', options: ['Easy', 'Okay', 'Hard'] },
+        q2: { id: 'q2', prompt: 'Which part felt least clear?', options: ['Phone placement', 'Instructions', 'My results', 'Nothing'] },
         text: 'Anything else to tell us?',
       },
       3: {

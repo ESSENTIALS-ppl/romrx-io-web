@@ -67,7 +67,7 @@ describe('SurveyCardB', () => {
     act(() => root.render(createElement(SurveyCardB, props(2))))
     await flush()
     expect(host.textContent).toContain('Help shape ROMRx')
-    expect(host.textContent).toContain('How easy was this check-in to film?')
+    expect(host.textContent).toContain('How easy was this check-in to complete?')
     expect(host.textContent).toContain(C.cycles.noHealth)
     expect(host.querySelector('[data-testid="survey-b-chat-note"]')).toBeNull()
   })
