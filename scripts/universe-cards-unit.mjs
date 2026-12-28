@@ -30,7 +30,12 @@ for (const [k, line] of Object.entries(FINAL)) {
   ok(!/\bbase\b/i.test(d || ''), k + ': no word "base"');
   ok(!/[\u2013\u2014]/.test(d || ''), k + ': no em or en dash');
   ok(!/generator|mesocycle/i.test(d || ''), k + ': no generator or mesocycle (BB alt on HOLD)');
-  ok(sites[k] && /^https:\/\/romrx[a-z]+\.com$/.test(sites[k].url) && sites[k].live, k + ': pack site url is https apex, live');
+  ok(sites[k] && /^https:\/\/romrx[a-z]+\.com$/.test(sites[k].url), k + ': pack site url is https apex');
+  if (k === 'yoga') {
+    ok(sites[k].live === false, 'yoga: Decision 4b, public +Yoga preview link hidden until public launch');
+  } else {
+    ok(sites[k].live, k + ': pack site live');
+  }
 }
 ok(sites.bb.url === 'https://romrxbodybuilding.com' && sites.bb.live, 'bb: button goes to romrxbodybuilding.com');
 ok(Object.keys(C.packs).length === 9 && C.order.length === 9, '9 packs, 9 in order');
