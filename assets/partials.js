@@ -88,7 +88,7 @@ const RX_NAV_MINIMAL = `
    Keys: pl, mma, mil, fr, cali, hyb, yoga, bjj, bb (bjj and bb are the live-beta packs; same flag and button). All words (names,
    descriptions, grid sub lines) are in RX_PACK_COPY below, not here.
    +Yoga has a link only (no sign-up, no waitlist); its grid row keeps its Protocol line.
-   Decision 4b (Jim, Dec 28 2026): +Yoga is live:false until public +Yoga launch, so its card and footer row stay listed with no link. */
+   Jim (Dec 28 2026): +Yoga is public, so its card and footer row link to romrxyoga.com. */
 const RX_PACK_SITES = {
   pl:   { url: 'https://romrxpowerlifting.com', live: true },
   mma:  { url: 'https://romrxmma.com', live: true },
@@ -96,7 +96,7 @@ const RX_PACK_SITES = {
   fr:   { url: 'https://romrxfirstresponder.com', live: true },
   cali: { url: 'https://romrxcalisthenics.com', live: true },
   hyb:  { url: 'https://romrxhybrid.com', live: true },
-  yoga: { url: 'https://romrxyoga.com', live: false }, // Decision 4b (Jim, Dec 28 2026): hide the public +Yoga preview link until public launch
+  yoga: { url: 'https://romrxyoga.com', live: true },
   bjj:  { url: 'https://romrxbjj.com', live: true },
   bb:   { url: 'https://romrxbodybuilding.com', live: true },
 };
@@ -224,7 +224,7 @@ function ensureConsentScript() {
   document.head.appendChild(s);
 }
 
-/** Meta Pixel/CAPI marketing stub — hard-gated OFF in assets/meta-attribution.js. */
+/** Meta Pixel/CAPI marketing stub: hard-gated OFF in assets/meta-attribution.js. */
 function ensureMetaAttributionScript() {
   if (document.querySelector('script[data-rx-meta-js]')) return;
   const s = document.createElement('script');

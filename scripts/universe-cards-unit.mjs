@@ -32,7 +32,7 @@ for (const [k, line] of Object.entries(FINAL)) {
   ok(!/generator|mesocycle/i.test(d || ''), k + ': no generator or mesocycle (BB alt on HOLD)');
   ok(sites[k] && /^https:\/\/romrx[a-z]+\.com$/.test(sites[k].url), k + ': pack site url is https apex');
   if (k === 'yoga') {
-    ok(sites[k].live === false, 'yoga: Decision 4b, public +Yoga preview link hidden until public launch');
+    ok(sites[k].live === true && sites[k].url === 'https://romrxyoga.com', 'yoga: public +Yoga link goes to https://romrxyoga.com');
   } else {
     ok(sites[k].live, k + ': pack site live');
   }
@@ -49,5 +49,54 @@ for (const f of ['bjj.html', 'bodybuilding.html']) {
   ok(page.includes('<p class="rx-bridge-status ' + cls + '">Coming Spring 2027</p>'), f + ': status is Jim\'s exact Coming Spring 2027 (L1019)');
 }
 ok(C.betaStatus === 'Coming Spring 2027', "betaStatus is Jim's exact 'Coming Spring 2027' (L1019)");
+// Render the actual /universe cards and shared footer grid to check public links.
+const parked = ['pl', 'mma', 'mil', 'fr', 'cali', 'hyb'];
+const footerSource = src.match(/const RX_UNIVERSE = ([\s\S]*?\n\});/)[1];
+const renderFooter = vm.runInNewContext('(' + footerSource + ')', { RX_PACK_COPY: C, RX_PACK_SITES: sites });
+
+function renderUniverse() {
+  const node = (tag, cls, text) => ({
+    tag, className: cls || '', textContent: text == null ? '' : String(text), children: [], attrs: {},
+    setAttribute(k, v) { this.attrs[k] = v; },
+    appendChild(child) { this.children.push(child); return child; },
+  });
+  const grid = node('div');
+  let ready;
+  const document = {
+    addEventListener(name, fn) { if (name === 'DOMContentLoaded') ready = fn; },
+    querySelector() { return grid; },
+    querySelectorAll() { return []; },
+    createElement(tag) { return node(tag); },
+  };
+  const script = [...uni.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x => x[1]).find(x => x.includes('RX_PACK_SITES'));
+  vm.runInNewContext(script, { document, window: { RX_PACK_COPY: C, RX_PACK_SITES: sites } });
+  ready();
+  return Object.fromEntries(grid.children.map(card => [card.attrs['data-pack-site'], card]));
+}
+const cards = renderUniverse();
+const yogaLinks = cards.yoga.children.filter(n => n.tag === 'a');
+ok(yogaLinks.length === 1 && yogaLinks[0].href === 'https://romrxyoga.com', '/universe: +Yoga card links to https://romrxyoga.com');
+
+for (const headline of [false, true]) {
+  const footer = renderFooter({ here: 'romrx', headline });
+  const rows = footer.split(/(?=<(?:a|div) (?:href="[^"]*" )?class="rx-uni-row)/).slice(1);
+  const label = headline ? 'featured footer' : 'shared footer';
+  ok(rows.length === 9, label + ': renders all 9 packs');
+  for (const k of C.order) {
+    const row = rows.find(r => r.split('</span>\n    </div>')[0].includes('+' + C.packs[k].name + '</span>'));
+    if (k === 'yoga') {
+      ok(row && row.startsWith('<a href="https://romrxyoga.com" class="rx-uni-row">'), label + ': +Yoga links to https://romrxyoga.com');
+    }
+    if (parked.includes(k)) {
+      ok(row && row.includes('>Coming soon</span>'), label + ': ' + k + ' remains Coming soon');
+    }
+  }
+}
+for (const k of parked) {
+  const status = cards[k].children.find(n => n.className.startsWith('rx-uni-status'));
+  ok(C.packs[k].beta === false && cards[k].className === 'rx-uni-card coming' && status && status.textContent === 'COMING SOON', '/universe: ' + k + ' remains COMING SOON');
+  ok(sites[k].live === true, k + ': existing coming-soon site link flag unchanged');
+}
+
 if (fails) { console.error(`\n${fails} failed`); process.exit(1); }
 console.log('\nuniverse-cards: all passed');
