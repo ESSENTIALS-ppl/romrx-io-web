@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "app": "base",
+  "status": "approved-v3",
+  "questions": [
+    {
+      "id": "body",
+      "mapsTo": "body",
+      "shortLabel": "Body",
+      "prompt": "How do your muscles and body feel today?",
+      "choices": [
+        {
+          "label": "Stiff",
+          "score": 1,
+          "icon": "<svg data-icon=\"body-C-0\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7.16 24.84A12.5 12.5 0 1 1 14.04 28.35\" style=\"opacity:.22\"/><path d=\"M16 16L7.16 24.84A12.5 12.5 0 0 1 7.16 7.16Z\" style=\"fill:currentColor;fill-opacity:.18;stroke:none\"/><path d=\"M7.16 24.84A12.5 12.5 0 0 1 7.16 7.16\"/><path d=\"M13.53 18.47L7.16 24.84\"/><path d=\"M13.53 13.53L7.16 7.16\"/><circle cx=\"16\" cy=\"16\" r=\"2.2\" style=\"fill:currentColor\"/></svg>"
+        },
+        {
+          "label": "A bit stiff",
+          "score": 2,
+          "icon": "<svg data-icon=\"body-C-1\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7.16 24.84A12.5 12.5 0 1 1 14.04 28.35\" style=\"opacity:.22\"/><path d=\"M16 16L7.16 24.84A12.5 12.5 0 0 1 24.84 7.16Z\" style=\"fill:currentColor;fill-opacity:.18;stroke:none\"/><path d=\"M7.16 24.84A12.5 12.5 0 0 1 24.84 7.16\"/><path d=\"M13.53 18.47L7.16 24.84\"/><path d=\"M18.47 13.53L24.84 7.16\"/><circle cx=\"16\" cy=\"16\" r=\"2.2\" style=\"fill:currentColor\"/></svg>"
+        },
+        {
+          "label": "A bit mobile",
+          "score": 3,
+          "icon": "<svg data-icon=\"body-C-2\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7.16 24.84A12.5 12.5 0 1 1 14.04 28.35\" style=\"opacity:.22\"/><path d=\"M16 16L7.16 24.84A12.5 12.5 0 1 1 24.84 24.84Z\" style=\"fill:currentColor;fill-opacity:.18;stroke:none\"/><path d=\"M7.16 24.84A12.5 12.5 0 1 1 24.84 24.84\"/><path d=\"M13.53 18.47L7.16 24.84\"/><path d=\"M18.47 18.47L24.84 24.84\"/><circle cx=\"16\" cy=\"16\" r=\"2.2\" style=\"fill:currentColor\"/></svg>"
+        },
+        {
+          "label": "Mobile",
+          "score": 4,
+          "icon": "<svg data-icon=\"body-C-3\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7.16 24.84A12.5 12.5 0 1 1 14.04 28.35\" style=\"opacity:.22\"/><path d=\"M16 16L7.16 24.84A12.5 12.5 0 1 1 14.04 28.35Z\" style=\"fill:currentColor;fill-opacity:.18;stroke:none\"/><path d=\"M7.16 24.84A12.5 12.5 0 1 1 14.04 28.35\"/><path d=\"M13.53 18.47L7.16 24.84\"/><path d=\"M15.45 19.46L14.04 28.35\"/><circle cx=\"16\" cy=\"16\" r=\"2.2\" style=\"fill:currentColor\"/></svg>"
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "mapsTo": "energy",
+      "shortLabel": "Energy",
+      "prompt": "How is your energy today?",
+      "choices": [
+        {
+          "label": "Drained",
+          "score": 1,
+          "icon": "<svg data-icon=\"energy-0\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"8\" width=\"23\" height=\"16\" rx=\"3\"/><path d=\"M29 13.5V18.5\"/><rect x=\"6\" y=\"11.5\" width=\"3\" height=\"9\" rx=\"1\" style=\"fill:currentColor;stroke:none\"/></svg>"
+        },
+        {
+          "label": "Low",
+          "score": 2,
+          "icon": "<svg data-icon=\"energy-1\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"8\" width=\"23\" height=\"16\" rx=\"3\"/><path d=\"M29 13.5V18.5\"/><rect x=\"6\" y=\"11.5\" width=\"7\" height=\"9\" rx=\"1\" style=\"fill:currentColor;stroke:none\"/></svg>"
+        },
+        {
+          "label": "Good",
+          "score": 3,
+          "icon": "<svg data-icon=\"energy-2\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"8\" width=\"23\" height=\"16\" rx=\"3\"/><path d=\"M29 13.5V18.5\"/><rect x=\"6\" y=\"11.5\" width=\"12\" height=\"9\" rx=\"1\" style=\"fill:currentColor;stroke:none\"/></svg>"
+        },
+        {
+          "label": "Energized",
+          "score": 4,
+          "icon": "<svg data-icon=\"energy-3\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"8\" width=\"23\" height=\"16\" rx=\"3\"/><path d=\"M29 13.5V18.5\"/><rect x=\"6\" y=\"11.5\" width=\"17\" height=\"9\" rx=\"1\" style=\"fill:currentColor;stroke:none\"/></svg>"
+        }
+      ]
+    },
+    {
+      "id": "sleep",
+      "mapsTo": "sleep",
+      "shortLabel": "Sleep",
+      "prompt": "How did you sleep?",
+      "choices": [
+        {
+          "label": "Poorly",
+          "score": 1,
+          "icon": "<svg data-icon=\"sleep-0\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 9H23L9 23H23\"/></svg>"
+        },
+        {
+          "label": "Fairly well",
+          "score": 2,
+          "icon": "<svg data-icon=\"sleep-1\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.5 10.5H13.5L2.5 21.5H13.5\"/><path d=\"M18.5 10.5H29.5L18.5 21.5H29.5\"/></svg>"
+        },
+        {
+          "label": "Well",
+          "score": 3,
+          "icon": "<svg data-icon=\"sleep-2\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10.5 2.5H21.5L10.5 13.5H21.5\"/><path d=\"M3.5 18.5H14.5L3.5 29.5H14.5\"/><path d=\"M17.5 18.5H28.5L17.5 29.5H28.5\"/></svg>"
+        },
+        {
+          "label": "Very well",
+          "score": 4,
+          "icon": "<svg data-icon=\"sleep-3\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 3.5H13.5L3.5 13.5H13.5\"/><path d=\"M18.5 3.5H28.5L18.5 13.5H28.5\"/><path d=\"M3.5 18.5H13.5L3.5 28.5H13.5\"/><path d=\"M18.5 18.5H28.5L18.5 28.5H28.5\"/></svg>"
+        }
+      ]
+    },
+    {
+      "id": "focus",
+      "mapsTo": "focus",
+      "shortLabel": "Focus",
+      "prompt": "How clear is your head today?",
+      "choices": [
+        {
+          "label": "Foggy",
+          "score": 1,
+          "icon": "<svg data-icon=\"focus-0\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21.07 5.12A12 12 0 0 1 25.83 22.88\"/><path d=\"M22.88 25.83A12 12 0 0 1 5.12 21.07\"/><path d=\"M4.05 17.05A12 12 0 0 1 17.05 4.05\"/><circle cx=\"10.5\" cy=\"12\" r=\"1.2\"/><circle cx=\"21\" cy=\"13.5\" r=\"1.2\"/><circle cx=\"14.5\" cy=\"21.5\" r=\"1.2\"/></svg>"
+        },
+        {
+          "label": "Distracted",
+          "score": 2,
+          "icon": "<svg data-icon=\"focus-1\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"16\" cy=\"16\" r=\"12\"/><circle cx=\"14.5\" cy=\"17.5\" r=\"5\"/><circle cx=\"22\" cy=\"10\" r=\"1.2\"/></svg>"
+        },
+        {
+          "label": "Focused",
+          "score": 3,
+          "icon": "<svg data-icon=\"focus-2\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"16\" cy=\"16\" r=\"12\"/><circle cx=\"16\" cy=\"16\" r=\"6\"/><circle cx=\"16\" cy=\"16\" r=\"1.2\"/></svg>"
+        },
+        {
+          "label": "Sharp",
+          "score": 4,
+          "icon": "<svg data-icon=\"focus-3\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"16\" cy=\"16\" r=\"10\"/><circle cx=\"16\" cy=\"16\" r=\"4.5\"/><path d=\"M16 2.5V6M16 26V29.5M2.5 16H6M26 16H29.5\"/><circle cx=\"16\" cy=\"16\" r=\"1.2\" style=\"fill:currentColor;stroke:none\"/></svg>"
+        }
+      ]
+    }
+  ]
+}

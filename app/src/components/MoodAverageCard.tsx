@@ -1,3 +1,5 @@
+import { ReadinessTipText } from './ReadinessTipText'
+import { ReadinessTipIcon } from './ReadinessTipIcon'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
@@ -6,10 +8,7 @@ import {
   createReadinessStorageAdapter,
   gaugeStateFromSummary,
   localDateKey,
-  loadDailyChecklistTicks,
   selectDailySuggestions,
-  suggestionDisplayText,
-  toggleDailyChecklistTick,
   type ReadinessAveragesSummary,
   type GaugeLevel,
 } from '../lib/unifiedReadiness'
@@ -60,7 +59,7 @@ export function MoodEmpty() {
   return (
     <div className="rounded-xl border border-dashed border-cyan-300 bg-cyan-50 p-4 text-center" data-testid="mood-average-empty">
       <p className="text-sm font-semibold text-slate-800">Check in 3 days to see your 7-day average</p>
-      <Link to="/dashboard/protocol" className="btn-primary text-sm inline-block mt-2">Go to My Protocol</Link>
+      <Link to="/dashboard/my-protocol" className="btn-primary text-sm inline-block mt-2">Go to My Protocol</Link>
     </div>
   )
 }
@@ -76,7 +75,6 @@ export function MoodAverageCard({
   const today = useMemo(() => localDateKey(), [])
   const [summary, setSummary] = useState<ReadinessAveragesSummary | null>(null)
   const [loaded, setLoaded] = useState(false)
-  const [ticks, setTicks] = useState<string[]>([])
 
   useEffect(() => {
     if (!userId) return
@@ -85,7 +83,6 @@ export function MoodAverageCard({
     fetcher(userId, today).then((res) => {
       if (!active) return
       setSummary(res)
-      setTicks(loadDailyChecklistTicks('base', userId, today))
       setLoaded(true)
     })
     return () => {
@@ -100,9 +97,6 @@ export function MoodAverageCard({
     ? selectDailySuggestions(GAUGE_SUGGESTIONS.entries, state.level, userId, today, 3, state.driver)
     : []
 
-  const handleTick = (id: string) => {
-    setTicks(toggleDailyChecklistTick('base', userId, id, today))
-  }
 
   return (
     <section
@@ -110,7 +104,7 @@ export function MoodAverageCard({
       data-testid="mood-average"
       aria-label="How you've been checking in"
     >
-      <div className="flex justify-between items-center text-left">
+      <div className="flex flex-wrap justify-between items-center gap-x-3 gap-y-1 text-left">
         <span className="text-xs font-bold tracking-wider uppercase text-cobalt">How you've been checking in</span>
         <span className="text-[10px] text-slate-500">Separate from your body score</span>
       </div>
@@ -134,23 +128,15 @@ export function MoodAverageCard({
 
           {tips.length > 0 && (
             <div className="border-t border-slate-100 pt-3 text-left space-y-2" data-testid="readiness-suggestions">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Small habits to try today</p>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Tips for today</p>
               <ul className="space-y-2">
                 {tips.map((tip) => {
-                  const checked = ticks.includes(tip.id)
                   return (
                     <li key={tip.id}>
-                      <label className="flex items-start gap-2.5 text-sm text-slate-700 cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={() => handleTick(tip.id)}
-                          className="mt-1 rounded border-slate-300 text-cobalt focus:ring-cobalt"
-                        />
-                        <span className={checked ? 'line-through text-slate-400' : ''}>
-                          {suggestionDisplayText(tip)}
-                        </span>
-                      </label>
+                      <div className="flex items-start gap-2.5 text-sm text-slate-700">
+<ReadinessTipIcon entry={tip} />
+<span className="min-w-0"><ReadinessTipText entry={tip} /></span>
+</div>
                     </li>
                   )
                 })}

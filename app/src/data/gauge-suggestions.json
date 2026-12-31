@@ -84,7 +84,7 @@
       "id": "sug-l7",
       "level": 1,
       "driver": "focus",
-      "text": "Maybe take five quiet minutes to settle before training.",
+      "text": "Maybe take five quiet minutes before you start My Protocol.",
       "sportText": null,
       "citation": {
         "source": "Tang YY, Ma Y, Wang J, et al. 2007. PNAS 104(43):17152-17156.",
@@ -104,20 +104,22 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/22190027/",
         "note": "Mild dehydration of about 1.4% worsened mood, concentration, and perceived task difficulty in healthy young women."
       },
-      "active": true
+      "active": true,
+      "topic": "water"
     },
     {
       "id": "sug-l9",
       "level": 1,
       "driver": "energy",
-      "text": "Maybe check that you're eating enough to fuel your training.",
+      "text": "Consider checking your Zone Fuel plan for your meals today.",
       "sportText": null,
       "citation": {
         "source": "Thomas DT, Erdman KA, Burke LM. 2016. Medicine and Science in Sports and Exercise 48(3):543-568.",
         "url": "https://pubmed.ncbi.nlm.nih.gov/26891166/",
         "note": "The joint nutrition position stand says athletes should match energy and carbohydrate intake to their training so fuel isn't limiting performance."
       },
-      "active": true
+      "active": true,
+      "topic": "food"
     },
     {
       "id": "sug-l10",
@@ -130,7 +132,8 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/36870101/",
         "note": "A meta-analysis found caffeine reduces total sleep and deep sleep, and estimated coffee should be finished about 9 hours before bed to avoid losing sleep."
       },
-      "active": true
+      "active": true,
+      "topic": "food"
     },
     {
       "id": "sug-l11",
@@ -149,7 +152,7 @@
       "id": "sug-l12",
       "level": 1,
       "driver": "body",
-      "text": "A little easy movement might help sore muscles feel better.",
+      "text": "Consider a little easy movement if your muscles and body feel stiff today.",
       "sportText": null,
       "citation": {
         "source": "Dupuy O, Douzi W, Theurot D, Bosquet L, Dugué B. 2018. Frontiers in Physiology 9:403.",
@@ -242,14 +245,15 @@
       "id": "sug-f5",
       "level": 2,
       "driver": "sleep",
-      "text": "Consider easing off alcohol on nights before training.",
+      "text": "Consider easing off alcohol before days you do My Protocol.",
       "sportText": null,
       "citation": {
         "source": "Gardiner C, Weakley J, Burke LM, et al. 2025. Sleep Medicine Reviews 80:102030.",
         "url": "https://pubmed.ncbi.nlm.nih.gov/39631226/",
         "note": "A meta-analysis found even a low dose of alcohol reduces REM sleep, and the disruption grows with higher doses."
       },
-      "active": true
+      "active": true,
+      "topic": "food"
     },
     {
       "id": "sug-f6",
@@ -288,7 +292,8 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/21736786/",
         "note": "Mild dehydration in men reduced vigilance and working memory and increased fatigue."
       },
-      "active": true
+      "active": true,
+      "topic": "water"
     },
     {
       "id": "sug-f9",
@@ -301,20 +306,22 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/23459753/",
         "note": "A trial found 20 g of protein every 3 hours stimulated muscle building better than the same protein taken as many small sips or two large servings."
       },
-      "active": true
+      "active": true,
+      "topic": "food"
     },
     {
       "id": "sug-f10",
       "level": 2,
       "driver": "energy",
-      "text": "Consider refueling with a balanced meal after training.",
+      "text": "Consider checking Zone Fuel for your next meal in My Fuel.",
       "sportText": null,
       "citation": {
         "source": "Burke LM, Hawley JA, Wong SH, Jeukendrup AE. 2011. Journal of Sports Sciences 29(Suppl 1):S17-S27.",
         "url": "https://pubmed.ncbi.nlm.nih.gov/21660838/",
         "note": "Carbohydrate eaten in the hours after training helps refill muscle fuel between sessions."
       },
-      "active": true
+      "active": true,
+      "topic": "food"
     },
     {
       "id": "sug-f11",
@@ -465,14 +472,15 @@
       "id": "sug-g8",
       "level": 3,
       "driver": "energy",
-      "text": "Consider keeping water close on training days.",
+      "text": "Consider keeping to your Zone Sweat plan today.",
       "sportText": null,
       "citation": {
         "source": "American College of Sports Medicine, Sawka MN, Burke LM, et al. 2007. Medicine and Science in Sports and Exercise 39(2):377-390.",
         "url": "https://pubmed.ncbi.nlm.nih.gov/17277604/",
         "note": "The ACSM position stand recommends drinking to limit fluid loss during exercise and replacing fluid afterward."
       },
-      "active": true
+      "active": true,
+      "topic": "water"
     },
     {
       "id": "sug-g9",
@@ -485,7 +493,8 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/28642676/",
         "note": "The ISSN protein position stand recommends spreading protein across the day, about every 3 to 4 hours, to support muscle."
       },
-      "active": true
+      "active": true,
+      "topic": "food"
     },
     {
       "id": "sug-g10",
@@ -498,7 +507,8 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/24235903/",
         "note": "Caffeine taken even 6 hours before bed measurably disrupted sleep."
       },
-      "active": true
+      "active": true,
+      "topic": "food"
     },
     {
       "id": "sug-g11",
@@ -531,7 +541,7 @@
       "level": 3,
       "driver": "body",
       "sourceTag": "load",
-      "text": "Consider keeping hard days balanced with easier ones.",
+      "text": "Consider making room for both easier days and more active days during your week.",
       "sportText": null,
       "citation": {
         "source": "Bosquet L, Montpetit J, Arvisais D, Mujika I. 2007. Medicine and Science in Sports and Exercise 39(8):1358-1365.",
@@ -683,7 +693,8 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/28985128/",
         "note": "The NATA position statement recommends steady fluid habits before, during, and after activity."
       },
-      "active": true
+      "active": true,
+      "topic": "food"
     },
     {
       "id": "sug-h10",
@@ -696,7 +707,8 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/28698222/",
         "note": "A meta-analysis found higher daily protein intake added to gains in muscle size and strength from resistance training."
       },
-      "active": true
+      "active": true,
+      "topic": "food"
     },
     {
       "id": "sug-h11",
@@ -709,13 +721,14 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/33388079/",
         "note": "Caffeine can support alertness and performance, while later caffeine can cut into sleep."
       },
-      "active": true
+      "active": true,
+      "topic": "food"
     },
     {
       "id": "sug-h12",
       "level": 4,
       "driver": "body",
-      "text": "Consider keeping the mobility work that helps you feel loose.",
+      "text": "Consider keeping the mobility work that helps you move comfortably.",
       "sportText": null,
       "citation": {
         "source": "Konrad A, Alizadeh S, Daneshjoo A, et al. 2024. Journal of Sport and Health Science 13(2):186-194.",
@@ -728,7 +741,7 @@
       "id": "sug-h13",
       "level": 4,
       "driver": "body",
-      "text": "Maybe keep easy recovery habits after harder sessions.",
+      "text": "Maybe keep easy habits that help you wind down after moving today.",
       "sportText": null,
       "citation": {
         "source": "Dupuy O, Douzi W, Theurot D, Bosquet L, Dugué B. 2018. Frontiers in Physiology 9:403.",
@@ -742,7 +755,7 @@
       "level": 4,
       "driver": "body",
       "sourceTag": "load",
-      "text": "Consider staying with the training rhythm that's serving you.",
+      "text": "Consider keeping your usual My Protocol routine.",
       "sportText": null,
       "citation": {
         "source": "Lally P, van Jaarsveld CHM, Potts HWW, Wardle J. 2010. European Journal of Social Psychology 40(6):998-1009.",

@@ -1,0 +1,71 @@
+{
+  "priority": [
+    "topic",
+    "sourceTag",
+    "text",
+    "driver"
+  ],
+  "sourceTags": {
+    "load": "training",
+    "training": "training",
+    "practice": "training",
+    "food": "food",
+    "water": "water",
+    "sleep": "sleep",
+    "focus": "focus",
+    "body": "body"
+  },
+  "textRuleDrivers": [
+    "energy",
+    "none"
+  ],
+  "textRules": [
+    {
+      "topic": "water",
+      "patterns": [
+        "\\bwater\\b",
+        "\\bhydrat\\w*",
+        "\\bzone sweat\\b",
+        "\\bthirst\\w*"
+      ]
+    },
+    {
+      "topic": "food",
+      "patterns": [
+        "\\bmeals?\\b",
+        "\\bfood\\b",
+        "\\bprotein\\b",
+        "\\bcoffee\\b",
+        "\\bcaffeine\\b",
+        "\\balcohol\\b",
+        "\\bzone fuel\\b",
+        "\\bsnacks?\\b",
+        "\\bdinner\\b",
+        "\\bbreakfast\\b"
+      ]
+    }
+  ],
+  "drivers": {
+    "sleep": "sleep",
+    "energy": "training",
+    "body": "body",
+    "focus": "focus",
+    "none": "body"
+  },
+  "icons": {
+    "sleep": "<svg data-icon=\"base-tip-sleep\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 4C12 4 5 10.5 5 17.5C5 24.5 10.5 28.5 16.5 28.5C22 28.5 26.5 25 28 21C17 23 12 13 22 4Z\"/></svg>",
+    "food": "<svg data-icon=\"base-tip-food\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 15H28C28 23 23 28 16 28S4 23 4 15Z\"/><path d=\"M11 28H21M11 11C11 8 14 8 13 4M19 11C19 8 22 8 21 4\"/></svg>",
+    "water": "<svg data-icon=\"base-tip-water\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 3C16 3 6.5 14 6.5 20A9.5 9.5 0 0 0 25.5 20C25.5 14 16 3 16 3Z\"/><path d=\"M11.5 20Q11.5 24 15 24.5\"/></svg>",
+    "training": "<svg data-icon=\"base-tip-training\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 13V19M7 9V23M11 6V26M21 6V26M25 9V23M29 13V19M11 16H21\"/></svg>",
+    "focus": "<svg data-icon=\"base-tip-focus\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"16.00\" cy=\"16.00\" r=\"11.00\"/><circle cx=\"16.00\" cy=\"16.00\" r=\"5.00\"/><circle cx=\"16.00\" cy=\"16.00\" r=\"1.00\"/></svg>",
+    "body": "<svg data-icon=\"base-tip-body\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7.16 24.84L16 16L24.84 24.84Z\" style=\"fill:currentColor;fill-opacity:.16;stroke:none\"/><path d=\"M7.16 24.84A12.5 12.5 0 1 1 24.84 24.84\"/><path d=\"M13.53 18.47L7.16 24.84\"/><path d=\"M18.47 18.47L24.84 24.84\"/><circle cx=\"16.00\" cy=\"16.00\" r=\"1.50\"/></svg>"
+  },
+  "labels": {
+    "sleep": "Sleep",
+    "food": "Food",
+    "water": "Water",
+    "training": "Training",
+    "focus": "Focus",
+    "body": "Body"
+  }
+}

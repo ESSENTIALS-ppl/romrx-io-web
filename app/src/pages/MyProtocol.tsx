@@ -1270,7 +1270,19 @@ export function MyProtocol() {
           ) : (
             user && (
               <>
-                <BaseReadinessCheckin userId={user?.id} />
+                <BaseReadinessCheckin userId={user?.id} protocolExercises={(() => {
+                  const allowed = ['ankle_df', 'hip_flex', 'hip_er', 'hip_ir', 'hip_abd', 'shoulder_flex', 'shoulder_er', 'cervical_lat', 'cervical_flex', 'cervical_ext']
+                  const ordered = [ranked[ROTATION[new Date().getDay()]], ...ranked].filter(Boolean)
+                  for (const item of ordered) {
+                    if (!item || !allowed.includes(item.def.key)) continue
+                    const current = new Set((areaLibrary[item.def.rxKey]?.exercises ?? []).map(e => e.id))
+                    const names = (rxLibrary[item.def.rxKey]?.exercises ?? [])
+                      .filter(e => current.has(e.id) && !/low.?back|lumbar/i.test(e.name))
+                      .slice(0, 2).map(e => e.name)
+                    if (names.length) return names
+                  }
+                  return []
+                })()} />
                 <TodayCard
                 ranked={ranked}
                 rxLibrary={rxLibrary}
