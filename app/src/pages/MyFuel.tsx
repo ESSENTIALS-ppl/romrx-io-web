@@ -5,6 +5,7 @@ import { cn } from '../lib/cn'
 import { Utensils, Droplets } from 'lucide-react'
 import { useAuth } from '../hooks/useAuth'
 import { loadLatestFuelBody, saveFuelLog } from '../lib/fuelLogs'
+import { Disclosure, DisclosureSummary } from '../components/DisclosureChevron'
 
 // =============================================================================
 // My Fuel (Base / HQ)
@@ -223,12 +224,12 @@ function BodyCard({ body, onChange, showHydrationFields }: { body: Body; onChang
             </div>
           </div>
         )}
-        <details className="border-t border-slate-100 pt-1">
-          <summary className="flex min-h-[44px] cursor-pointer items-center text-sm font-medium text-cobalt">How this is calculated</summary>
+        <Disclosure className="border-t border-slate-100 pt-1">
+          <DisclosureSummary className="flex min-h-[44px] cursor-pointer items-center text-sm font-medium text-cobalt">How this is calculated</DisclosureSummary>
         <p className="text-sm text-slate-600 bg-surface rounded-card p-3 leading-relaxed">
           We preserve your current lean mass and project it to a healthy target operating composition (default 12% men / 22% women) to set your resting energy, never your total current weight. If you are already leaner than that target, we fuel your current weight.
         </p>
-        </details>
+        </Disclosure>
       </div>
     </SectionCard>
   )

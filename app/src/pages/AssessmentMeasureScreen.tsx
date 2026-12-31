@@ -1,7 +1,7 @@
 import { directionForField } from '../lib/meterDirection'
 import { StepVideo } from '../components/StepVideo'
 import { SAVE_STATUS_FAILED, SAVE_STATUS_SAVED } from '../lib/assessmentDraftCopy'
-import { Loader2, ChevronLeft, ChevronRight, ChevronDown, CheckCircle2, AlertTriangle, SkipForward } from 'lucide-react'
+import { Loader2, ChevronLeft, ChevronRight, CheckCircle2, AlertTriangle, SkipForward } from 'lucide-react'
 import { cn } from '../lib/cn'
 import { STEPS as ALL_STEPS } from './assessmentSteps'
 import { MeasureInput } from './AssessmentMeasure'
@@ -12,6 +12,7 @@ import { meterLikelyAvailable } from '../lib/meterSensor'
 import { METER_COPY, MEASUREMENTS_HEADER, MORE_HELP_LABEL } from '../lib/meterCopy'
 import type { Field, Step } from './assessmentMeta'
 import { STOP_LINE } from '../lib/stopLine'
+import { DisclosureChevron } from '../components/DisclosureChevron'
 /** Whole-flow count (Jim, Oct 26 2026 8:10 PM ET): setup (1) and ROMood (2) come before the measure steps. */
 const STEPS_BEFORE_MEASURE = 2
 const DEFAULT_BEFORE_MEASURE = STEPS_BEFORE_MEASURE
@@ -209,7 +210,7 @@ export function AssessmentMeasureScreen(p: {
                 aria-expanded={helpOpen} aria-controls="more-help" data-more-help
                 className="flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-cobalt hover:underline">
                 {MORE_HELP_LABEL}
-                <ChevronDown size={16} aria-hidden className={cn('transition-transform', helpOpen && 'rotate-180')} />
+                <DisclosureChevron open={helpOpen} />
               </button>
             )}
             {(!moreHelp || helpOpen) && (<div id={moreHelp ? 'more-help' : undefined} className="space-y-5" data-help-body>

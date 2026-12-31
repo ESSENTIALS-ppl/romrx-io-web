@@ -4,7 +4,7 @@
 // side 2; start tone, 3-2-1 beeps, end tone and vibration where supported, with a saved mute toggle; finishing a
 // movement checks it off on the Today card (same records, lib/todayCompletions.ts).
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { X, ChevronDown, ChevronUp, Volume2, VolumeX, CheckCircle2 } from 'lucide-react'
+import { X, Volume2, VolumeX, CheckCircle2 } from 'lucide-react'
 import { track } from '../lib/track'
 import { STOP_LINE } from '../lib/stopLine'
 import {
@@ -12,6 +12,7 @@ import {
   onTimerEnd, lastStepById, COUNTDOWN_BEEPS, SWITCH_PAUSE_MS, DONE_HOLD_MS, PLAYER_EXTRA_COPY,
 } from '../lib/guidedPlayer'
 import { playerCue, readPlayerMuted, writePlayerMuted, unlockPlayerAudio, type PlayerCue } from '../lib/playerSound'
+import { DisclosureChevron } from './DisclosureChevron'
 
 type Phase = 'ready' | 'running' | 'paused' | 'switch' | 'done'
 
@@ -177,7 +178,8 @@ export function GuidedPlayer({ copy, movements, completedToday, onMarkComplete, 
               <div className="w-full max-w-sm" data-testid="player-howto">
                 <button type="button" onClick={() => setHowToOpen(o => !o)} aria-expanded={howToOpen}
                   className="mx-auto flex items-center gap-1 text-sm font-semibold text-white/80 underline-offset-2 hover:underline">
-                  {extra.howTo}{howToOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                  {extra.howTo}
+                  <DisclosureChevron open={howToOpen} />
                 </button>
                 {howToOpen && (
                   // Nov 30 2026 (Grant 5:09 PM ET, iPhone 14): a long how-to (the neck cards) scrolls inside its own box so the

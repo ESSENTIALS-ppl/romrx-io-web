@@ -50,10 +50,11 @@ import {
 import { skipQuick } from '../lib/assessmentReads'
 import { compareSides, formatMeasured, measuredValue, NOT_MEASURED } from '../lib/asymmetry'
 import {
-  AlertTriangle, ChevronDown, ChevronUp, CheckCircle2, Circle,
+  AlertTriangle, CheckCircle2, Circle,
   ClipboardList, Dumbbell, Flame, StretchHorizontal,
   RefreshCw, CheckCircle, Clock, TrendingUp,
 } from 'lucide-react'
+import { DisclosureChevron } from '../components/DisclosureChevron'
 
 // =============================================================================
 // My Protocol (Base / HQ)
@@ -385,7 +386,7 @@ function WhyStatement({ heading, body }: { heading: string; body: string }) {
         className="inline-flex min-h-[44px] items-center justify-start gap-2 text-sm font-medium text-cobalt underline underline-offset-4"
       >
         {heading}
-        <ChevronDown size={14} className={cn('transition-transform', open && 'rotate-180')} />
+        <DisclosureChevron open={open} />
       </button>
       {open && (
         <p className="text-sm text-cobalt-ink leading-relaxed mt-3">
@@ -434,7 +435,7 @@ function TodayMovementCard({ rx, index, checked, onToggle }: { rx: Rx; index: nu
               aria-label={(open ? 'Hide details for ' : 'Show details for ') + rx.name}
               className="-my-1 shrink-0 inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-600 hover:text-cobalt hover:bg-cobalt-light transition-colors"
             >
-              {open ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+              <DisclosureChevron open={open} />
             </button>
           </div>
           {rx.dose && (
@@ -759,7 +760,7 @@ export function TodayCard({ ranked, rxLibrary, areaLibrary, assessedAt, userId, 
         >
           <span>{SESSION_LENGTH_COPY ? SESSION_LENGTH_COPY[sessionLength] + ' session' : 'Session settings'}</span>
           <span className="inline-flex items-center gap-1 font-semibold text-cobalt">
-            Change <ChevronDown size={16} aria-hidden="true" className={cn('transition-transform', sessionSettingsOpen && 'rotate-180')} />
+            Change <DisclosureChevron open={sessionSettingsOpen} />
           </span>
         </button>
         <div id="today-session-settings" hidden={!sessionSettingsOpen} className="mt-3 space-y-4 rounded-lg bg-slate-50 p-4">
@@ -918,7 +919,7 @@ function RxItem({
                     {rx.name}
                   </p>
                   <button type="button" onClick={() => toggle(i)} aria-expanded={openIdx === i} aria-label={(openIdx === i ? 'Hide details for ' : 'Show details for ') + rx.name} className="-my-1 shrink-0 inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-600 hover:text-cobalt hover:bg-cobalt-light transition-colors">
-                    {openIdx === i ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+                    <DisclosureChevron open={openIdx === i} />
                   </button>
                 </div>
                 {rx.dose && (
@@ -1016,8 +1017,8 @@ function IssueCard({ ranked, rxLibrary }: {
             <h3 className="font-display font-bold text-cobalt-ink text-base leading-snug">{def.label}</h3>
             <p className="text-xs text-slate-500 mt-0.5">{def.why}</p>
           </div>
-          <div className="shrink-0 text-slate-400 mt-1">
-            {open ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+          <div className="shrink-0 mt-1">
+            <DisclosureChevron open={open} />
           </div>
         </div>
 

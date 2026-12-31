@@ -36,6 +36,7 @@ import { computeStreak } from '../lib/localDate'
 import { ProgressCalendar } from '../components/ProgressCalendar'
 import { fullJointName } from '../lib/fullJointNames'
 import { JOINT_SCORE_TARGETS } from '../lib/mobilityBands'
+import { Disclosure, DisclosureSummary } from '../components/DisclosureChevron'
 
 // Local helper: BJJ's lib/utils.ts had formatJoint(); HQ's lib/ is locked, so
 // we keep a small local copy here instead of touching app/src/lib/.
@@ -295,8 +296,8 @@ export function MyBody() {
           <p className="text-xs text-slate-500">Retest every 6 weeks to track progress</p>
         </div>
         {/* Band legend: always show Needs focus · Building · Steady */}
-        <details className="mt-3 border-t border-slate-100 pt-1">
-        <summary className="mx-auto flex min-h-[44px] w-fit min-w-[44px] cursor-pointer items-center justify-center px-3 text-sm font-medium text-cobalt">What these mean</summary>
+        <Disclosure className="mt-3 border-t border-slate-100 pt-1">
+        <DisclosureSummary inline className="mx-auto flex min-h-[44px] w-fit min-w-[44px] cursor-pointer items-center justify-center px-3 text-sm font-medium text-cobalt">What these mean</DisclosureSummary>
         <div className="flex flex-wrap justify-center gap-2 mt-1 pb-1">
           {BAND_LEGEND.map(entry => (
             <span
@@ -312,7 +313,7 @@ export function MyBody() {
           ))}
         </div>
         <p className="pb-1 text-sm text-slate-600 leading-relaxed">Each joint is compared with its Base target. Steady means at or above target, Building means at least 90% of target, and Needs focus means below 90%.</p>
-        </details>
+        </Disclosure>
       </div>
 
 
@@ -471,8 +472,8 @@ export function MyBody() {
           {hideLumbar && <p className="py-2 text-xs text-slate-500" data-low-back-not-measured>{LOW_BACK_NOT_MEASURED}</p>}
         </div>
         {(startedVsNow || trendRows.length > 0) && (
-        <details className="mt-5 border-t border-slate-100 pt-2" data-testid="mybody-progress-disclosure">
-          <summary className="flex min-h-[44px] cursor-pointer items-center text-sm font-semibold text-cobalt">See your progress over time</summary>
+        <Disclosure className="mt-5 border-t border-slate-100 pt-2" data-testid="mybody-progress-disclosure">
+          <DisclosureSummary className="flex min-h-[44px] cursor-pointer items-center text-sm font-semibold text-cobalt">See your progress over time</DisclosureSummary>
           <div className="pt-3">
         {/* FG-08: Where you started (first assessment) vs Where you are now (latest), Body score and each joint. Only with 2+ assessments. */}
         {startedVsNow && <StartedVsNowTable data={startedVsNow} />}
@@ -483,7 +484,7 @@ export function MyBody() {
           </div>
         )}
           </div>
-        </details>
+        </Disclosure>
         )}
       </SectionCard>
     </div>
