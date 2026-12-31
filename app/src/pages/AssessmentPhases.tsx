@@ -72,7 +72,7 @@ if (phase === 'setup') {
             ))}
           </div>
 
-          <button onClick={() => { track('assessment_started'); p.setPhase('mood') }} className="btn-primary w-full flex items-center justify-center gap-2 text-base py-3">
+          <button onClick={() => { track('assessment_started'); p.setPhase('measure') }} className="btn-primary w-full flex items-center justify-center gap-2 text-base py-3">
             I'm ready - Start assessment <ChevronRight size={18} />
           </button>
           <p className="text-center text-sm text-slate-600">You can skip any measurement you can't do and retest later. Sport results that need a skipped joint will show as Unrated.</p>

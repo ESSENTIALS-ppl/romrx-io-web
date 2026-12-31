@@ -1,0 +1,61 @@
+{
+  "version": 2,
+  "app": "base",
+  "status": "quinn-review-draft",
+  "rows": {
+    "l1-sleep": {
+      "summary": "Lighter session. Gentler day; warm up slowly."
+    },
+    "l1-body": {
+      "summary": "Lighter session. Longer, gentle warm-up; easier session."
+    },
+    "l1-energy": {
+      "summary": "Lighter session. Easy pace; check Zone Fuel and Zone Sweat."
+    },
+    "l1-focus": {
+      "summary": "Lighter session. One cue to start; familiar movements."
+    },
+    "l2-sleep": {
+      "summary": "Keep to plan. Steady session; no extra work."
+    },
+    "l2-body": {
+      "summary": "Keep to plan. Extra mobility; steady session."
+    },
+    "l2-energy": {
+      "summary": "Keep to plan. Gradual build; check Zone Fuel."
+    },
+    "l2-focus": {
+      "summary": "Keep to plan. Short breathing pause; one cue."
+    },
+    "l3-sleep": {
+      "summary": "Keep to plan. Gradual warm-up; usual plan."
+    },
+    "l3-body": {
+      "summary": "Keep to plan. Full warm-up with extra mobility."
+    },
+    "l3-energy": {
+      "summary": "Keep to plan. Usual plan; check Zone Fuel and Zone Sweat."
+    },
+    "l3-focus": {
+      "summary": "Keep to plan. Breathing pause; one cue."
+    },
+    "l3-none": {
+      "summary": "Keep to plan. Usual warm-up; usual plan."
+    },
+    "l4-sleep": {
+      "summary": "Keep to plan. Gradual start; usual plan."
+    },
+    "l4-body": {
+      "summary": "Keep to plan. Keep the full mobility warm-up."
+    },
+    "l4-energy": {
+      "summary": "Keep to plan. Gradual build; keep Zone Fuel steady."
+    },
+    "l4-focus": {
+      "summary": "Keep to plan. One breathing pause; one cue."
+    },
+    "l4-none": {
+      "summary": "Push. Optional extra effort; keep your own plan."
+    }
+  }
+}

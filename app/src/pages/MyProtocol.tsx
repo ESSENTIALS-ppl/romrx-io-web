@@ -1,3 +1,4 @@
+import { BaseReadinessCheckin } from '../components/BaseReadinessCheckin'
 // Quinn F1-F5 copy (QUINN-COPY-F1-F5.md): Stacy PASS Oct 19 2026.
 import { useEffect, useState, useCallback, useMemo } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
@@ -1268,7 +1269,9 @@ export function MyProtocol() {
             <div className="py-8 flex justify-center"><Spinner /></div>
           ) : (
             user && (
-              <TodayCard
+              <>
+                <BaseReadinessCheckin userId={user?.id} />
+                <TodayCard
                 ranked={ranked}
                 rxLibrary={rxLibrary}
                 areaLibrary={areaLibrary}
@@ -1276,6 +1279,7 @@ export function MyProtocol() {
                 userId={user.id}
                 assessmentId={assessmentId}
               />
+              </>
             )
           )}
           {/* P1-21: solo 14-day challenge on the #1 problem area (any logged session counts) */}
