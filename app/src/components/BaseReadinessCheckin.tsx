@@ -19,7 +19,7 @@ import {
   type UnifiedCheckinRecord,
 } from '../lib/unifiedReadiness'
 
-const SPORT_COPY = sportCopyData as { rows: Record<string, { summary: string }> }
+const SPORT_COPY = sportCopyData as { rows: Record<string, { headline: string; caption: string; summary: string; tipDisplay: string; actualTime: string }> }
 
 type FlowStep = 'checkin' | 'result' | 'prep' | 'done'
 
@@ -167,7 +167,11 @@ export function BaseReadinessCheckin({ userId }: { userId?: string }) {
 
   if (!todayRow) return null
   const entry = lookupMatrixResult(todayRow.overall_level, todayRow.driver)
-  const sportSummary = SPORT_COPY.rows[entry.resultId]?.summary ?? entry.trainingAdjustment
+  const baseRow = SPORT_COPY.rows[entry.resultId]
+  const sportSummary = baseRow?.summary ?? entry.trainingAdjustment
+  const baseHeadline = baseRow?.headline || entry.headline
+  const baseCaption = baseRow?.caption || entry.caption
+  const baseTime = baseRow?.actualTime || `${entry.getReadyMinutes || 3} min`
   const tips = selectDailySuggestions(
     GAUGE_SUGGESTIONS.entries,
     todayRow.overall_level,
@@ -192,14 +196,14 @@ export function BaseReadinessCheckin({ userId }: { userId?: string }) {
         </div>
 
         <div className="space-y-1">
-          <h2 className="text-xl font-bold text-slate-900">{entry.headline}</h2>
-          <p className="text-sm text-slate-600">{entry.caption}</p>
+          <h2 className="text-xl font-bold text-slate-900">{baseHeadline}</h2>
+          <p className="text-sm text-slate-600">{baseCaption}</p>
         </div>
 
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-sm font-bold text-slate-900">{entry.getReadyBlock}</h3>
-            <span className="text-xs font-semibold text-slate-600">{entry.getReadyMinutes} min</span>
+            <span className="text-xs font-semibold text-slate-600">{baseTime}</span>
           </div>
           <p className="text-xs text-slate-600">{sportSummary}</p>
         </div>
@@ -263,7 +267,7 @@ export function BaseReadinessCheckin({ userId }: { userId?: string }) {
           <p className="text-xs font-bold uppercase tracking-wider text-cobalt">Get ready</p>
           <h2 className="text-lg font-bold text-slate-900 mt-0.5">{entry.getReadyBlock}</h2>
         </div>
-        <span className="text-xs font-semibold text-slate-600">{entry.getReadyMinutes} min</span>
+        <span className="text-xs font-semibold text-slate-600">{baseTime}</span>
       </div>
 
       <ol className="list-decimal list-inside space-y-2 text-sm text-slate-700">

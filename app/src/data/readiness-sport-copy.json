@@ -1,61 +1,133 @@
 {
-  "version": 2,
+  "version": 3,
   "app": "base",
-  "status": "quinn-review-draft",
+  "status": "v3-reviewed",
   "rows": {
     "l1-sleep": {
-      "summary": "Lighter session. Gentler day; warm up slowly."
+      "headline": "Start slow, take it easy",
+      "caption": "Given how you slept, consider starting gently and keeping My Protocol light today.",
+      "summary": "Lighter session. Gentler day; warm up slowly.",
+      "tipDisplay": "{\"L9\":\"Consider checking your Zone Fuel plan for your meals today.\"}",
+      "actualTime": "6 to 9 min"
     },
     "l1-body": {
-      "summary": "Lighter session. Longer, gentle warm-up; easier session."
+      "headline": "Give yourself a longer warm-up",
+      "caption": "Your body stood out in today's check-in. Consider easy movement and a lighter session.",
+      "summary": "Lighter session. Longer, gentle warm-up; easier session.",
+      "tipDisplay": "{\"L12\":\"Consider a little easy movement if your muscles and body feel stiff today.\",\"L9\":\"Consider checking your Zone Fuel plan for your meals today.\"}",
+      "actualTime": "7 to 9 min"
     },
     "l1-energy": {
-      "summary": "Lighter session. Easy pace; check Zone Fuel and Zone Sweat."
+      "headline": "Take an easy pace today",
+      "caption": "Energy stood out in today's check-in. Consider an easy warm-up and a lighter session.",
+      "summary": "Lighter session. Easy pace; check Zone Fuel and Zone Sweat.",
+      "tipDisplay": "{\"L9\":\"Consider checking your Zone Fuel plan for your meals today.\"}",
+      "actualTime": "6 to 9 min"
     },
     "l1-focus": {
-      "summary": "Lighter session. One cue to start; familiar movements."
+      "headline": "Breathe, then take it easy",
+      "caption": "Focus stood out in today's check-in. Consider slow breathing before a lighter session.",
+      "summary": "Lighter session. Start with a slow breathing pause, then do My Protocol at an easy pace using movements you know.",
+      "tipDisplay": "{\"L9\":\"Consider checking your Zone Fuel plan for your meals today.\",\"L7\":\"Maybe take five quiet minutes before you start My Protocol.\"}",
+      "actualTime": "9 min"
     },
     "l2-sleep": {
-      "summary": "Keep to plan. Steady session; no extra work."
+      "headline": "Gentle start, steady session",
+      "caption": "Sleep stood out in today's check-in. Warm up gently and keep today steady.",
+      "summary": "Keep to plan. Steady session; no extra work.",
+      "tipDisplay": "{\"F10\":\"Consider checking Zone Fuel for your next meal in My Fuel.\",\"F5\":\"Consider easing off alcohol before days you do My Protocol.\"}",
+      "actualTime": "3 to 9 min"
     },
     "l2-body": {
-      "summary": "Keep to plan. Extra mobility; steady session."
+      "headline": "Ease in with gentle mobility",
+      "caption": "Your body stood out in today's check-in. Consider a few minutes of easy mobility.",
+      "summary": "Keep to plan. Take the longer, gentle warm-up, then do My Protocol with nothing added.",
+      "tipDisplay": "{\"F10\":\"Consider checking Zone Fuel for your next meal in My Fuel.\"}",
+      "actualTime": "6 to 9 min"
     },
     "l2-energy": {
-      "summary": "Keep to plan. Gradual build; check Zone Fuel."
+      "headline": "Build up at an easy pace",
+      "caption": "Energy stood out in today's check-in. Build up gradually and keep today steady.",
+      "summary": "Keep to plan. Gradual build; check Zone Fuel.",
+      "tipDisplay": "{\"F10\":\"Consider checking Zone Fuel for your next meal in My Fuel.\"}",
+      "actualTime": "5 to 9 min"
     },
     "l2-focus": {
-      "summary": "Keep to plan. Short breathing pause; one cue."
+      "headline": "Pause, breathe, and begin",
+      "caption": "Focus stood out in today's check-in. Consider a short breathing pause before you begin.",
+      "summary": "Keep to plan. Consider a short breathing pause, then do My Protocol as planned.",
+      "tipDisplay": "{\"F10\":\"Consider checking Zone Fuel for your next meal in My Fuel.\"}",
+      "actualTime": "4 to 9 min"
     },
     "l3-sleep": {
-      "summary": "Keep to plan. Gradual warm-up; usual plan."
+      "headline": "Ease in and stay steady",
+      "caption": "Sleep stood out in today's check-in. Warm up gradually and stay with your plan.",
+      "summary": "Keep to plan. Gradual warm-up; usual plan.",
+      "tipDisplay": "{\"G8\":\"Consider keeping to your Zone Sweat plan today.\"}",
+      "actualTime": "3 to 6 min"
     },
     "l3-body": {
-      "summary": "Keep to plan. Full warm-up with extra mobility."
+      "headline": "Keep your mobility work today",
+      "caption": "Your body stood out in today's check-in. Consider keeping a fuller warm-up today.",
+      "summary": "Keep to plan. Take the longer, gentle warm-up before your usual My Protocol.",
+      "tipDisplay": "{\"G8\":\"Consider keeping to your Zone Sweat plan today.\"}",
+      "actualTime": "6 to 8 min"
     },
     "l3-energy": {
-      "summary": "Keep to plan. Usual plan; check Zone Fuel and Zone Sweat."
+      "headline": "Warm up and keep steady",
+      "caption": "Energy stood out in today's check-in. Consider checking Zone Fuel in ROMRx Base.",
+      "summary": "Keep to plan. Usual plan; check Zone Fuel and Zone Sweat.",
+      "tipDisplay": "{\"G8\":\"Consider keeping to your Zone Sweat plan today.\"}",
+      "actualTime": "5 to 8 min"
     },
     "l3-focus": {
-      "summary": "Keep to plan. Breathing pause; one cue."
+      "headline": "Pause and breathe to begin",
+      "caption": "Focus stood out in today's check-in. Consider a short breathing pause before warming up.",
+      "summary": "Keep to plan. Consider a short breathing pause, then do your usual My Protocol.",
+      "tipDisplay": "{\"G8\":\"Consider keeping to your Zone Sweat plan today.\"}",
+      "actualTime": "4 to 7 min"
     },
     "l3-none": {
-      "summary": "Keep to plan. Usual warm-up; usual plan."
+      "headline": "Enjoy your usual movement",
+      "caption": "All four answers are toward the top. Keep your usual warm-up and follow your plan.",
+      "summary": "Keep to plan. Usual warm-up; usual plan.",
+      "tipDisplay": "{\"G8\":\"Consider keeping to your Zone Sweat plan today.\",\"G13\":\"Consider making room for both easier days and more active days during your week.\"}",
+      "actualTime": "3 min"
     },
     "l4-sleep": {
-      "summary": "Keep to plan. Gradual start; usual plan."
+      "headline": "Ease in, keep your plan",
+      "caption": "You slept fairly well, and the rest are at the top. Warm up gradually and keep to your plan.",
+      "summary": "Keep to plan. Gradual start; usual plan.",
+      "tipDisplay": "{}",
+      "actualTime": "3 min"
     },
     "l4-body": {
-      "summary": "Keep to plan. Keep the full mobility warm-up."
+      "headline": "Warm up well before starting",
+      "caption": "You feel a bit stiff, and the rest are at the top. Keep your warm-up and your plan.",
+      "summary": "Keep to plan. Keep the full mobility warm-up.",
+      "tipDisplay": "{\"H12\":\"Consider keeping the mobility work that helps you move comfortably.\",\"H13\":\"Maybe keep easy habits that help you wind down after moving today.\"}",
+      "actualTime": "6 min"
     },
     "l4-energy": {
-      "summary": "Keep to plan. Gradual build; keep Zone Fuel steady."
+      "headline": "Build steadily into today",
+      "caption": "Your energy is the one lower answer. Build up gradually and keep to your plan.",
+      "summary": "Keep to plan. Gradual build; keep Zone Fuel steady.",
+      "tipDisplay": "{}",
+      "actualTime": "5 min"
     },
     "l4-focus": {
-      "summary": "Keep to plan. One breathing pause; one cue."
+      "headline": "Settle in and enjoy today",
+      "caption": "Your focus is the one lower answer. Take a short breathing pause before you begin.",
+      "summary": "Keep to plan. Consider a short breathing pause, then enjoy your usual My Protocol.",
+      "tipDisplay": "{}",
+      "actualTime": "4 min"
     },
     "l4-none": {
-      "summary": "Push. Optional extra effort; keep your own plan."
+      "headline": "Feeling good today",
+      "caption": "All four answers are near or at the top. Warm up, then add a little if you choose.",
+      "summary": "Optional extra. Do your usual My Protocol, or add a little effort within it if you feel like it.",
+      "tipDisplay": "{\"H12\":\"Consider keeping the mobility work that helps you move comfortably.\",\"H14\":\"Consider keeping your usual My Protocol routine.\",\"H13\":\"Maybe keep easy habits that help you wind down after moving today.\"}",
+      "actualTime": "3 min"
     }
   }
 }
