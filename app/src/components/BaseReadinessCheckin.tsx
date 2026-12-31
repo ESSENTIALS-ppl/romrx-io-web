@@ -145,7 +145,7 @@ export function BaseReadinessCheckin({ userId, protocolExercises = [] }: { userI
             data-testid="base-readiness-submit"
             className="btn-primary w-full sm:w-auto disabled:opacity-40"
           >
-            {saving ? 'Saving...' : 'See your result'}
+            {saving ? 'Saving...' : 'See my results'}
           </button>
           <button
             type="button"
