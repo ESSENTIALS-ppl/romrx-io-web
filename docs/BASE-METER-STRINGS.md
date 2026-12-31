@@ -685,7 +685,7 @@ Meter: NO (typed entry only)
 - **Skip is always OK:** If a position is too difficult, tap Skip. Your score is based on what you completed. You can always come back and fill in any skipped measurements later.
 
 ### Bottom tip on each step
-- **Old (all steps):** 📸 Can't tap the screen? Say "Hey Siri, take a screenshot" (iPhone) or "Hey Google, take a screenshot" (Android).
+- **Old (all steps):** Can't tap the screen? Say "Hey Siri, take a screenshot" (iPhone) or "Hey Google, take a screenshot" (Android).
 - **New (meter steps on a phone):** 🔒 Can't see the screen at the end? Hold still. The number locks and chimes, so you can read it after.
 - **New (typed-only degree steps, or desktop):** the old screenshot tip (unchanged). Ankle (cm): no tip.
 
