@@ -1,4 +1,3 @@
-import { ReadinessPrepList } from './ReadinessPrepList'
 import { ReadinessTipText } from './ReadinessTipText'
 import { ReadinessTipIcon } from './ReadinessTipIcon'
 import { buildBasePrep } from '../lib/basePrep'
@@ -195,13 +194,22 @@ export function BaseReadinessCheckin({ userId, protocolExercises = [] }: { userI
           <p className="text-sm text-slate-600" data-result-part="caption">{baseCaption}</p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3" data-result-part="prep">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-sm font-bold text-slate-900">{basePrep.title}</h3>
             <span className="text-xs font-semibold text-slate-600">{baseTime}</span>
           </div>
-          <ReadinessPrepList steps={basePrep.blocks.map((block) => block.title + ' · ' + block.minutes + ' min')} />
-          <p className="text-xs text-slate-600 border-t border-slate-200 pt-2" data-result-part="training">{sportSummary}</p>
+          {basePrep.title === 'Standard warm-up' && (
+            <p className="text-xs text-slate-600" data-result-part="prep-detail">30 sec of easy walking or marching in place, 2 min of Base exercises, 30 sec trying the first movement in My Protocol.</p>
+          )}
+
+          <div className="border-t border-slate-200 pt-3 space-y-1" data-result-part="training-row">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Today's Protocol</span>
+            <h3 className="text-sm font-bold text-slate-900">{sportSummary.split('. ')[0]}</h3>
+          </div>
+          <p className="text-xs text-slate-600" data-result-part="training">{sportSummary.split('. ').slice(1).join('. ')}</p>
+        </div>
         </div>
 
         {tips.length > 0 && (

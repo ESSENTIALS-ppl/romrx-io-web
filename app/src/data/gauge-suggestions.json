@@ -19,7 +19,7 @@
       "id": "sug-l2",
       "level": 1,
       "driver": "sleep",
-      "text": "Maybe aim for a steadier bedtime and wake time.",
+      "text": "Consider aiming for a steadier bedtime and wake time.",
       "sportText": null,
       "citation": {
         "source": "Windred DP, Burns AC, Lane JM, et al. 2024. Sleep 47(1):zsad253.",
@@ -180,7 +180,7 @@
       "level": 1,
       "driver": "body",
       "sourceTag": "load",
-      "text": "Maybe swap one hard session this week for something easier.",
+      "text": "Consider swapping one hard session this week for something easier.",
       "sportText": null,
       "citation": {
         "source": "Bell L, Strafford BW, Coleman M, Androulakis Korakakis P, Nolan D. 2023. Sports Medicine - Open 9:87.",
@@ -206,7 +206,7 @@
       "id": "sug-f2",
       "level": 2,
       "driver": "sleep",
-      "text": "Maybe put your phone down a little sooner tonight.",
+      "text": "Consider putting your phone down a little sooner tonight.",
       "sportText": null,
       "citation": {
         "source": "Exelmans L, Van den Bulck J. 2016. Social Science and Medicine 148:93-101.",
@@ -272,7 +272,7 @@
       "id": "sug-f7",
       "level": 2,
       "driver": "focus",
-      "text": "Maybe step outside for a few minutes during the day.",
+      "text": "Consider stepping outside for a few minutes during the day.",
       "sportText": null,
       "citation": {
         "source": "Burns AC, Saxena R, Vetter C, et al. 2021. Journal of Affective Disorders 295:347-352.",
@@ -299,7 +299,7 @@
       "id": "sug-f9",
       "level": 2,
       "driver": "energy",
-      "text": "Maybe include some protein with your next meal.",
+      "text": "Consider including some protein with your next meal.",
       "sportText": null,
       "citation": {
         "source": "Areta JL, Burke LM, Ross ML, et al. 2013. Journal of Physiology 591(9):2319-2331.",
@@ -340,7 +340,7 @@
       "id": "sug-f12",
       "level": 2,
       "driver": "body",
-      "text": "Maybe add a few gentle stretches on days you feel stiff.",
+      "text": "Consider adding a few gentle stretches on days you feel stiff.",
       "sportText": null,
       "citation": {
         "source": "Takeuchi K, Nakamura M, Konrad A, Mizuno T. 2023. Scandinavian Journal of Medicine and Science in Sports 33(8):1294-1306.",
@@ -368,7 +368,7 @@
       "level": 2,
       "driver": "body",
       "sourceTag": "load",
-      "text": "Maybe plan one easier day into this week.",
+      "text": "Consider planning one easier day into this week.",
       "sportText": null,
       "citation": {
         "source": "Kellmann M. 2010. Scandinavian Journal of Medicine and Science in Sports 20(Suppl 2):95-102.",
@@ -394,7 +394,7 @@
       "id": "sug-g2",
       "level": 3,
       "driver": "sleep",
-      "text": "Maybe keep weekends close to your usual sleep rhythm.",
+      "text": "Consider keeping weekends close to your usual sleep rhythm.",
       "sportText": null,
       "citation": {
         "source": "Phillips AJK, Clerx WM, O'Brien CS, et al. 2017. Scientific Reports 7:3216.",
@@ -446,7 +446,7 @@
       "id": "sug-g6",
       "level": 3,
       "driver": "focus",
-      "text": "Maybe keep a little outdoor time in your week.",
+      "text": "Consider keeping a little outdoor time in your week.",
       "sportText": null,
       "citation": {
         "source": "White MP, Alcock I, Grellier J, et al. 2019. Scientific Reports 9:7730.",
@@ -486,7 +486,7 @@
       "id": "sug-g9",
       "level": 3,
       "driver": "energy",
-      "text": "Maybe keep protein spread across your meals.",
+      "text": "Consider keeping protein spread across your meals.",
       "sportText": null,
       "citation": {
         "source": "Jäger R, Kerksick CM, Campbell BI, et al. 2017. Journal of the International Society of Sports Nutrition 14:20.",
@@ -527,7 +527,7 @@
       "id": "sug-g12",
       "level": 3,
       "driver": "body",
-      "text": "Maybe keep a few minutes of mobility in your routine.",
+      "text": "Consider keeping a few minutes of mobility in your routine.",
       "sportText": null,
       "citation": {
         "source": "Konrad A, Alizadeh S, Daneshjoo A, et al. 2024. Journal of Sport and Health Science 13(2):186-194.",
@@ -555,7 +555,7 @@
       "level": 3,
       "driver": "body",
       "sourceTag": "load",
-      "text": "Maybe keep regular movement in your week, which can support sleep.",
+      "text": "Consider keeping regular movement in your week, which can support sleep.",
       "sportText": null,
       "citation": {
         "source": "Kredlow MA, Capozzoli MC, Hearon BA, Calkins AW, Otto MW. 2015. Journal of Behavioral Medicine 38(3):427-449.",
@@ -608,7 +608,7 @@
       "id": "sug-h3",
       "level": 4,
       "driver": "sleep",
-      "text": "Maybe keep morning light as part of your routine.",
+      "text": "Consider keeping morning light as part of your routine.",
       "sportText": null,
       "citation": {
         "source": "Brown TM, Brainard GC, Cajochen C, et al. 2022. PLoS Biology 20(3):e3001571.",
@@ -647,7 +647,7 @@
       "id": "sug-h6",
       "level": 4,
       "driver": "focus",
-      "text": "Maybe keep making time for people who matter to you.",
+      "text": "Consider keeping making time for people who matter to you.",
       "sportText": null,
       "citation": {
         "source": "Holt-Lunstad J. 2022. Annual Review of Public Health 43:193-213.",
@@ -673,7 +673,7 @@
       "id": "sug-h8",
       "level": 4,
       "driver": "focus",
-      "text": "Maybe keep a short walk outside in your week.",
+      "text": "Consider keeping a short walk outside in your week.",
       "sportText": null,
       "citation": {
         "source": "Hanson S, Jones A. 2015. British Journal of Sports Medicine 49(11):710-715.",
@@ -700,7 +700,7 @@
       "id": "sug-h10",
       "level": 4,
       "driver": "energy",
-      "text": "Maybe keep protein as a regular part of your meals.",
+      "text": "Consider keeping protein as a regular part of your meals.",
       "sportText": null,
       "citation": {
         "source": "Morton RW, Murphy KT, McKellar SR, et al. 2018. British Journal of Sports Medicine 52(6):376-384.",
