@@ -51,7 +51,7 @@ import { skipQuick } from '../lib/assessmentReads'
 import { compareSides, formatMeasured, measuredValue, NOT_MEASURED } from '../lib/asymmetry'
 import {
   AlertTriangle, ChevronDown, ChevronUp, CheckCircle2, Circle,
-  ClipboardList, Dumbbell, Flame, PersonStanding,
+  ClipboardList, Dumbbell, Flame, StretchHorizontal,
   RefreshCw, CheckCircle, Clock, TrendingUp,
 } from 'lucide-react'
 
@@ -1080,7 +1080,7 @@ function IssueCard({ ranked, rxLibrary }: {
       {open && rx && (
         <div className="px-5 pb-5 border-t border-cobalt/10 pt-4 space-y-5">
           <RxItem label={`Exercises (${rx.exercises.length})`} icon={Dumbbell} color="text-cobalt" items={rx.exercises} />
-          <RxItem label={`Stretches (${rx.stretches.length})`} icon={PersonStanding} color="text-cobalt/70" items={rx.stretches} />
+          <RxItem label={`Stretches (${rx.stretches.length})`} icon={StretchHorizontal} color="text-cobalt/70" items={rx.stretches} />
           <RxItem label={`Foam Rolling (${rx.foam.length})`} icon={Flame} color="text-slate-500" items={rx.foam} />
         </div>
       )}
