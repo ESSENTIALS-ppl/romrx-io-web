@@ -41,7 +41,7 @@
       "actualTime": "9 min",
       "tips": {
         "sug-l9": "Consider checking your Zone Fuel plan for your meals today.",
-        "sug-l7": "Maybe take five quiet minutes before you start My Protocol."
+        "sug-l7": "Consider taking five quiet minutes before you start My Protocol."
       },
       "levelName": "Rough"
     },
@@ -152,7 +152,7 @@
       "actualTime": "6 min",
       "tips": {
         "sug-h12": "Consider keeping the mobility work that helps you move freely.",
-        "sug-h13": "Maybe keep easy habits that help you wind down after moving today."
+        "sug-h13": "Consider keeping easy habits that help you wind down after moving today."
       },
       "levelName": "Great"
     },
@@ -180,7 +180,7 @@
       "tips": {
         "sug-h12": "Consider keeping the mobility work that helps you move freely.",
         "sug-h14": "Consider keeping your usual My Protocol routine.",
-        "sug-h13": "Maybe keep easy habits that help you wind down after moving today."
+        "sug-h13": "Consider keeping easy habits that help you wind down after moving today."
       },
       "levelName": "Great"
     }
@@ -217,7 +217,7 @@
     "sug-l4": "A short afternoon nap might help if last night was light.",
     "sug-l5": "Consider a few minutes of slow breathing before you start.",
     "sug-l6": "A short walk outside might help clear your head.",
-    "sug-l7": "Maybe take five quiet minutes before you start My Protocol.",
+    "sug-l7": "Consider taking five quiet minutes before you start My Protocol.",
     "sug-l8": "Consider following your Zone Sweat plan today.",
     "sug-l9": "Consider checking your Zone Fuel plan for your meals today.",
     "sug-l10": "Consider moving your last coffee a bit earlier in the day.",
@@ -266,7 +266,7 @@
     "sug-h10": "Consider keeping to your Zone Fuel plan this week.",
     "sug-h11": "Consider keeping caffeine where it is, earlier in the day.",
     "sug-h12": "Consider keeping the mobility work that helps you move freely.",
-    "sug-h13": "Maybe keep easy habits that help you wind down after moving today.",
+    "sug-h13": "Consider keeping easy habits that help you wind down after moving today.",
     "sug-h14": "Consider keeping your usual My Protocol routine."
   }
 }
