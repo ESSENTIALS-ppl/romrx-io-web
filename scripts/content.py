@@ -190,7 +190,7 @@ ARTICLES_LIST += [
             ("How many degrees should my knee bend?", "A typical knee bends to roughly 135 degrees of flexion and straightens to 0 degrees. Some people reach 140 to 150 degrees; the key is full, pain-free extension."),
             ("What is normal neck rotation?", "About 60 degrees of rotation to each side is a common reference value. Rotation tends to decrease with age, so compare left to right and track your own trend."),
             ("Is it bad if I do not reach the textbook number?", "Not necessarily. Norms are population guides, not cutoffs. A stable, pain-free range that meets your daily and training needs matters more than a chart."),
-            ("How do I measure my own range of motion at home?", "Use a consistent method such as a tape test, a phone goniometer app, or photos from the same angle, warm up the same way each time, and compare against your own baseline."),
+            ("How do I measure my own range of motion at home?", "Use a consistent method such as a tape test, the ROMeter using your phone's motion and tilt sensors, or a manual goniometer, warm up the same way each time, and compare against your own baseline."),
         ],
         "related": ["mobility-vs-flexibility", "how-to-measure-range-of-motion-progress", "beighton-score-explained", "knee-range-of-motion"],
     },
@@ -384,15 +384,15 @@ ARTICLES_LIST += [
         "kw": "measure range of motion",
         "title": "How to Measure Range of Motion and Track Progress",
         "card": "Measure and Track Range of Motion",
-        "meta": "Learn how to measure range of motion at home with tape tests, photos, and goniometer apps, then track active and passive range against your own baseline.",
+        "meta": "Learn how to measure range of motion at home with tape tests, goniometers, or phone sensors, then track active and passive range against your baseline.",
         "h1": "How to Measure Range of Motion and Track Your Progress",
         "excerpt": "Reliable at-home ways to put a number on your range, from tape tests to goniometer apps, and how to make the measurement repeatable.",
-        "llm": "How-to for measuring range of motion at home with tape tests, photos, and goniometer apps, standardizing conditions and tracking active and passive range.",
-        "answer": "<strong>You can measure range of motion at home reliably without a lab.</strong> Distance tests such as the knee-to-wall test (about 1 cm of toe-to-wall distance equals roughly 3.6 degrees of ankle dorsiflexion), consistent photos or video, and a goniometer or phone app in degrees all work. The keys are standardizing conditions, recording both active and passive range, and comparing against your own baseline and side to side rather than a population chart.",
+        "llm": "How-to for measuring range of motion at home with tape tests, phone motion sensors, and goniometer apps, standardizing conditions and tracking active and passive range.",
+        "answer": "<strong>You can measure range of motion at home reliably without a lab.</strong> Distance tests such as the knee-to-wall test (about 1 cm of toe-to-wall distance equals roughly 3.6 degrees of ankle dorsiflexion) and a goniometer or phone app that reads degrees are both reliable options. ROMRx uses your phone's built-in motion and tilt sensors to measure range of motion. The keys are standardizing conditions, recording both active and passive range, and comparing against your own baseline and side to side rather than a population chart.",
         "howto": {
             "name": "Measure and track your range of motion at home",
             "steps": [
-                {"name": "Pick one method per joint", "text": "Choose a tape test, a photo from a fixed angle, or a goniometer app, and use the same one every time."},
+                {"name": "Pick one method per joint", "text": "Choose a tape test, a phone app that reads motion and tilt sensors, or a goniometer, and use the same one every time."},
                 {"name": "Standardize the setup", "text": "Warm up the same way, use the same position, and measure at a similar time of day."},
                 {"name": "Record active then passive", "text": "Measure how far you move the joint yourself, then how far it goes with gentle help, and note both."},
                 {"name": "Compare left to right", "text": "Measure both sides so you track asymmetry, not just a single number."},
@@ -407,8 +407,8 @@ ARTICLES_LIST += [
 <p>Reliability studies show even novice raters can get consistent numbers with basic tools. A study on <a href="%(dorsi)s">three ankle dorsiflexion measures</a> found goniometer, inclinometer, and tape methods were all reliable, and that 1 cm of toe-to-wall distance equals about 3.6 degrees.</p>
 <h3>Distance and tape tests</h3>
 <p>Toe-touch reach, a pancake distance, or the <a href="%(wblt)s">weight-bearing lunge test</a> (measure toe-to-wall in centimeters) give repeatable field numbers.</p>
-<h3>Photo and video from a fixed angle</h3>
-<p>Mark where the camera and your body sit, then compare frames over time. Community trackers note that video often reveals less progress than it feels like, which is exactly why it is useful.</p>
+<h3>Phone motion and tilt sensors</h3>
+<p>The ROMeter measures range of motion using your phone's built-in motion and tilt sensors. Use the same starting position and movement each time, then compare the angle readings over time.</p>
 <h3>Goniometer and phone apps</h3>
 <p>A goniometer or a phone goniometer app reads joint angles in degrees, which you can compare against the <a href="%(aaos)s">normal range of motion reference chart</a> while treating norms as a guide, not a cutoff.</p>
 """ % {"dorsi": L_DORSI, "wblt": L_WBLT, "aaos": L_AAOS}),
@@ -427,7 +427,7 @@ ARTICLES_LIST += [
 """),
         ],
         "faq": [
-            ("How do I measure range of motion at home?", "Use a repeatable method per joint: a tape or distance test, a photo from a fixed angle, or a goniometer app in degrees. Standardize your warm-up and position so readings compare fairly."),
+            ("How do I measure range of motion at home?", "Use a repeatable method per joint: a tape or distance test, a phone app that reads motion and tilt sensors, or a goniometer that reads degrees. Standardize your warm-up and position so readings compare fairly."),
             ("Are goniometer phone apps accurate enough?", "For tracking your own trend, yes. Reliability studies show basic tools give consistent readings when used the same way each time. Consistency matters more than the specific tool."),
             ("Should I measure active or passive range?", "Both. Active range shows what you control; passive range shows what is available. The gap between them tells you whether to strengthen or stretch."),
             ("How much change is meaningful?", "Look for a trend across several re-tests rather than one session. Day-to-day wobble is normal, so a consistent shift in your baseline is the signal."),

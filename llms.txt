@@ -10,7 +10,7 @@
 - [ROMRx Base Article Library](https://romrx.io/articles): Hub of evidence-based range of motion, mobility, and flexibility guides.
 - [Mobility vs Flexibility](https://romrx.io/articles/mobility-vs-flexibility): Defines range of motion, flexibility (passive), and mobility (active, controlled range) and how the distinction guides training.
 - [Normal Range of Motion by Joint](https://romrx.io/articles/what-is-normal-range-of-motion): Joint-by-joint reference values in degrees. Values are published averages.
-- [Measure and Track Range of Motion](https://romrx.io/articles/how-to-measure-range-of-motion-progress): How-to for measuring range of motion at home with tape tests, photos, and goniometer apps, standardizing conditions and tracking active and passive range.
+- [Measure and Track Range of Motion](https://romrx.io/articles/how-to-measure-range-of-motion-progress): How-to for measuring range of motion at home with tape tests, phone motion sensors, and goniometer apps, standardizing conditions and tracking active and passive range.
 - [How Long to Hold a Stretch](https://romrx.io/articles/how-long-to-hold-a-stretch): Evidence-based stretching dosage: about 30 to 60 second holds, roughly 4 minutes per muscle per session, about 10 minutes per muscle per week.
 - [Static vs Dynamic Stretching](https://romrx.io/articles/static-vs-dynamic-stretching): Compares static and dynamic stretching: short static holds barely affect performance, long holds reduce strength, dynamic work fits pre-training.
 - [Do You Need to Warm Up](https://romrx.io/articles/do-you-need-to-warm-up): Explains what a warm up does, cites FIFA 11+ injury reduction, and gives a general to dynamic to ramp-up structure; long static holds fit later.
