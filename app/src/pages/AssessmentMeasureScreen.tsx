@@ -299,7 +299,7 @@ export function AssessmentMeasureScreen(p: {
                 the lock tip lives under More help (item 9). */}
             {moreHelp ? null : step.fields.some(f => f.unit === '°') ? (
               <p className="text-center text-xs text-slate-500">
-                📸 Can't tap the screen? Say <span className="font-semibold">&ldquo;Hey Siri, take a screenshot&rdquo;</span> (iPhone) or <span className="font-semibold">&ldquo;Hey Google, take a screenshot&rdquo;</span> (Android).
+                Can't tap the screen? Say <span className="font-semibold">&ldquo;Hey Siri, take a screenshot&rdquo;</span> (iPhone) or <span className="font-semibold">&ldquo;Hey Google, take a screenshot&rdquo;</span> (Android).
               </p>
             ) : null}
 
