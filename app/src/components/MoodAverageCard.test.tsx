@@ -54,6 +54,7 @@ describe('MoodAverageCard (Base daily readiness average)', () => {
     expect(r.host.querySelector('[data-testid="mood-average-gauge"]')).not.toBeNull()
     expect(r.host.querySelector('[data-testid="mood-average-name"]')?.textContent).toBe('Good')
     expect(r.host.querySelector('[data-testid="readiness-suggestions"]')).not.toBeNull()
+    expect(r.host.querySelector('[data-testid="mood-average-reflection"]')?.textContent?.trim()).toBe('For your own reflection. Not medical advice.')
     expect(r.host.textContent).not.toContain('67')
     r.unmount()
   })

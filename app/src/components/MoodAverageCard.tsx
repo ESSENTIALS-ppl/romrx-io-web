@@ -157,7 +157,7 @@ export function MoodAverageCard({
       )}
 
       <p className="text-[10px] text-slate-500" data-testid="mood-average-reflection">
-        Self-reported check-ins for your own reference. Not medical advice.
+        For your own reflection. Not medical advice.
       </p>
     </section>
   )
