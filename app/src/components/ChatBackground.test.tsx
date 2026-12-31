@@ -32,10 +32,23 @@ describe('hidden +Yoga chat background', () => {
     expect(visibleChatContent('Hello\nthere')).toBe('Hello\nthere')
     const quoted = 'What does this mean? ' + wrapped
     expect(visibleChatContent(quoted)).toBe(quoted)
-    expect(visibleChatContent(background.slice(0, 80))).toBe(background.slice(0, 80))
     expect(visibleChatTitle(wrapped.slice(0, 60))).toBe('')
     expect(visibleChatTitle('My chat')).toBe('My chat')
     expect(visibleChatTitle(null)).toBe('')
+  })
+
+  it('never returns background when there is no question or no end marker', () => {
+    const start = '[Background for this answer only. Follow it.]'
+    expect(visibleChatContent(background)).toBe('')
+    expect(visibleChatContent(background + '\n\n')).toBe('')
+    expect(visibleChatContent(background + ' \n\t ')).toBe('')
+    expect(visibleChatContent(background.slice(0, 80))).toBe('')
+    expect(visibleChatContent(start)).toBe('')
+    expect(visibleChatContent(start + ' truncated background')).toBe('')
+    expect(visibleChatContent(background + 'What is Mountain?')).toBe('What is Mountain?')
+    expect(visibleChatContent(background + '\n\nWhat is Mountain?')).toBe('What is Mountain?')
+    expect(visibleChatContent('  An ordinary message\n')).toBe('  An ordinary message\n')
+    expect(visibleChatContent('')).toBe('')
   })
 
   it('hides old background in recent chat titles and opened messages', async () => {
@@ -50,6 +63,12 @@ describe('hidden +Yoga chat background', () => {
         : { messages: [
             { role: 'user', content: wrapped },
             { role: 'assistant', content: 'An answer.' },
+            { role: 'user', content: background },
+            { role: 'assistant', content: 'Answer without a question.' },
+            { role: 'user', content: background.slice(0, 80) },
+            { role: 'assistant', content: 'Answer to truncated background.' },
+            { role: 'user', content: '' },
+            { role: 'assistant', content: 'Answer to saved empty message.' },
             { role: 'user', content: 'Another question' },
           ] }
       return new Response(JSON.stringify(data), { status: 200 })
@@ -69,6 +88,9 @@ describe('hidden +Yoga chat background', () => {
     expect(buttons.length).toBe(2)
     await act(async () => { (buttons[0] as HTMLButtonElement).click() })
     expect(opened).toHaveLength(1)
-    expect(opened[0].messages.map(m => m.content)).toEqual(['What is Mountain?', 'An answer.', 'Another question'])
+    expect(opened[0].messages.map(m => m.content)).toEqual([
+      'What is Mountain?', 'An answer.', 'Answer without a question.',
+      'Answer to truncated background.', 'Answer to saved empty message.', 'Another question',
+    ])
   })
 })

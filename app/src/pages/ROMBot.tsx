@@ -103,7 +103,8 @@ export function ROMBot() {
             setConvId(convo.id)
             setMessages(rows.reverse()
               .filter(r => r.role === 'user' || r.role === 'assistant')
-              .map(r => ({ role: r.role as 'user' | 'assistant', content: r.role === 'user' ? visibleChatContent(r.content as string) : r.content as string })))
+              .map(r => ({ role: r.role as 'user' | 'assistant', content: r.role === 'user' ? visibleChatContent(r.content as string) : r.content as string }))
+              .filter(r => !(r.role === 'user' && r.content === '')))
             if (c && ckUnread && convo.id === c.conversationId) {
               markCheckinRead(user.id, c.conversationId)
               track('rombot_checkin_opened', { branch: c.branch })
