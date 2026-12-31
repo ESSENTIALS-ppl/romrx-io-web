@@ -67,7 +67,7 @@ describe('Back navigation (Quinn Oct 26)', () => {
       setPhase, setStepIdx, handleNext: noop, handleChange: noop,
     }))
     act(() => { back().click() })
-    expect(setPhase).toHaveBeenCalledWith('mood')
+    expect(setPhase).toHaveBeenCalledWith('setup')
     expect(setStepIdx).not.toHaveBeenCalled()
   })
   it('Back on a later measure screen goes to the previous measure', () => {

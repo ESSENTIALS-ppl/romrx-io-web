@@ -153,9 +153,9 @@ describe('wiring and copy rules', () => {
     const i = app.indexOf('path="/dashboard/mood"')
     expect(i).toBeGreaterThan(app.indexOf('<Route element={<ProtectedRoute />}>'))
   })
-  it('My Body has the button to the quick check-in', () => {
+  it('My Body unlinks QuickMood (route kept in App.tsx, daily readiness check-in lives on My Protocol)', () => {
     const mb = readFileSync(resolve(__dirname, '../pages/MyBody.tsx'), 'utf8')
-    expect(mb).toContain('to="/dashboard/mood"')
+    expect(mb).not.toContain('to="/dashboard/mood"')
   })
   it('final Stacy copy, no placeholder marker, no em dashes, no clinical words, no coach', () => {
     const all = Object.values(Q).join(' ')

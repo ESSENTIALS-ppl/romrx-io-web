@@ -351,7 +351,7 @@ export function AssessmentMeasureScreen(p: {
                 onClick={() => {
                   if (review) { setReview(null); return }
                   setUndoSkip(null)
-                  if (stepIdx > 0) { p.setStepIdx(s => s - 1); window.scrollTo({ top: 0 }) } else if (p.onBackFirst) p.onBackFirst(); else p.setPhase('mood')
+                  if (stepIdx > 0) { p.setStepIdx(s => s - 1); window.scrollTo({ top: 0 }) } else if (p.onBackFirst) p.onBackFirst(); else p.setPhase('setup')
                 }}
                 className="flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 text-sm text-slate-600 hover:text-cobalt px-3 py-2 rounded-card hover:bg-cobalt-light transition-colors"
               >

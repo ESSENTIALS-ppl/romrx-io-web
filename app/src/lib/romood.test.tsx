@@ -159,7 +159,7 @@ describe('ROMood placement', () => {
     const base = { stepIdx: 0, values: {}, email: '', fullName: '', loading: false, error: '', setPhase, setStepIdx: vi.fn(), setEmail: vi.fn(), setFullName: vi.fn(), handleChange: vi.fn(), handleNext: vi.fn(), handleLeadSubmit: vi.fn() }
     act(() => root.render(createElement(MemoryRouter, null, createElement(AssessmentPhases, { ...base, phase: 'setup' }))))
     const start = [...host.querySelectorAll('button')].find(b => /Start assessment/.test(b.textContent ?? ''))!
-    await click(start); expect(setPhase).toHaveBeenCalledWith('mood')
+    await click(start); expect(setPhase).toHaveBeenCalledWith('measure')
     await act(async () => { root.render(createElement(MemoryRouter, null, createElement(AssessmentPhases, { ...base, phase: 'mood' }))) })
     for (let i = 0; i < 20 && !q('romood-screen'); i++) await act(async () => { await new Promise(r => setTimeout(r, 10)) })
     expect(q('romood-screen')).toBeTruthy()
